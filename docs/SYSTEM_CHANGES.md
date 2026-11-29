@@ -12,6 +12,8 @@ This document tracks system configurations, power management tweaks, window mana
 5. [⚡ Shell Startup Optimization (Zsh & Fish)](#5--shell-startup-optimization-zsh--fish)
 6. [🌙 Raycast Sleep & Wake Automation](#6--raycast-sleep--wake-automation)
 7. [📐 Raycast Notion LaTeX & Markdown Clipboard Cleaner](#7--raycast-notion-latex--markdown-clipboard-cleaner)
+8. [⌨️ Neovim: Clean Tabline, Prefix Keymaps, Harpoon, Snacks Explorer & Bottom Terminal](#8--neovim-clean-tabline-prefix-keymaps-harpoon-snacks-explorer--bottom-terminal)
+9. [🛡️ Raycast Sleep: Quit LuLu & Lingering `agy` Processes](#9--raycast-sleep-quit-lulu--lingering-agy-processes)
 
 ---
 
@@ -266,4 +268,82 @@ Created `raycast/.local/bin/raycast-clean-latex.sh`, a standalone Raycast script
 ```bash
 # Test inline and display math cleaning
 ./raycast/.local/bin/raycast-clean-latex.sh --test "Inline: \( x^2 \) and display: \[ \int_0^1 f(x) dx \]"
+```
+
+---
+
+## 8. ⌨️ Neovim: Clean Tabline, Prefix Keymaps, Harpoon, Snacks Explorer & Bottom Terminal
+
+> **Git status:** Committed and pushed to `origin/macos` in commit `27aac19` (`fix(nvim): clean tabline with icons, fix prefix delays, harpoon, snacks explorer, and bottom terminal`).
+
+### Problems Solved
+1. **Laggy `<leader>tn` and prefix-key delays:** `<leader>tn` (`tabnew`) was a prefix of `<leader>tnt` (`tabnew %`), causing Neovim to stall for the default `timeoutlen` (`1000ms`) on every `<leader>tn`. Similar prefix conflicts existed across `<leader>tw`/`twq`, `<leader>tq`/`tqa`, `<leader>th`/`ths`, `<leader>a`/`ast`, `<leader>f`/`fp`, `<leader>s`/`sm`, `<leader>x`/`xw`..., `<leader>l`/`lx`/`lg`, and `<leader>d`/`dB`/`db`/`dc`.
+2. **Cluttered Top Tabline:** Neovim's default `tabline` displayed shortened directory paths (e.g. `~/d/n/.c/n/a/f/python.lua`) without file icons.
+3. **Harpoon `<C-e>` closing immediately & non-working bindings:**
+   - `auto-save.nvim` (`debounce_delay = 135ms`) auto-saved *all* modifiable buffers on `TextChanged`, including Harpoon's menu buffer (`buftype = "acwrite"`), which triggered Harpoon's `BufWriteCmd` autocmd and immediately closed the menu right after opening.
+   - `harpoon.lua` used Harpoon v1's `global_settings` table instead of Harpoon v2's `settings` table, so `save_on_toggle` was ignored.
+   - `<C-i>` was shadowed by `<Tab>` (`:tabnext`) in terminal Neovim, and `<C-S-P>` / `<C-S-N>` were collapsed by `tmux` without `extended-keys`.
+4. **Sidebar Tree Explorer & `oil.nvim` coexistence:** Needed a VS Code-style tree explorer on `<leader>-` via `snacks.nvim`, removing `nvim-tree`, while keeping `oil.nvim` as the `-` directory editor.
+5. **Bottom Terminal on `<leader>/`:** `<leader>/` (`<space>/`) previously opened a centered floating terminal instead of a VS Code-style bottom horizontal split.
+
+### Changes Made (12 files in `nvim/.config/nvim/`)
+* **Custom Tabline (`nvim/.config/nvim/lua/sethy/core/tabline.lua`, required from `core/init.lua`)**:
+  - Sets `vim.o.tabline = "%!v:lua.CustomTabline()"`.
+  - Displays `tab_number + colored nvim-web-devicons icon + filename` (plus `[+]` when modified) for each tab, with special handling for `oil://` and `terminal` buffers and a `ColorScheme` autocmd to refresh icon background highlights.
+* **Prefix-Conflict Keymap Cleanup (0 normal-mode `<Space>` prefix conflicts remaining)**:
+
+| Old Keymap | New Keymap | Action | File |
+| --- | --- | --- | --- |
+| `<leader>tnt` | `<leader>tN` | Open current buffer in new tab (`tabnew %`) | `lua/sethy/core/keymaps.lua` |
+| `<leader>twq` | `<leader>tW` | `:wq!` | `lua/sethy/core/keymaps.lua` |
+| `<leader>tqa` | `<leader>tQ` | `:qa!` | `lua/sethy/core/keymaps.lua` |
+| `<leader>ast` | `<leader>ta` | Toggle AutoSave (`:ASToggle`) | `lua/sethy/core/keymaps.lua` |
+| `<leader>f` | `<leader>fm` | Format buffer via LSP | `lua/sethy/core/keymaps.lua` |
+| `<leader>s` | `<leader>sr` | Global search & replace word | `lua/sethy/core/keymaps.lua` |
+| `<leader>x` | `<leader>cx` | `chmod +x %` | `lua/sethy/core/keymaps.lua` |
+| `<leader>l` | `<leader>ll` | Trigger linting for current file | `lua/sethy/plugins/linting.lua` |
+| `<leader>ths` | `<leader>tT` | Telescope themes switcher | `lua/sethy/plugins/telescope.lua` |
+| `<leader>dB` | `<leader>bd` | Delete buffer (`Snacks.bufdelete()`) | `lua/sethy/plugins/snacks.lua` |
+| `<Leader>db` / `dc` | `<Leader>bb` / `bc` | DAP toggle breakpoint / continue | `lua/sethy/plugins/debugging.lua` |
+
+* **Harpoon & AutoSave Fix (`lua/sethy/plugins/auto-save.lua`, `lua/sethy/plugins/harpoon.lua`)**:
+  - Updated `auto-save.nvim` `condition` to only save normal modifiable buffers (`&buftype == ""`) and exclude `harpoon` and `oil` filetypes.
+  - Updated `harpoon:setup()` to Harpoon v2's `settings = { save_on_toggle = true, sync_on_ui_close = true }`.
+  - Added reliable terminal/tmux-safe Harpoon bindings alongside `<C-y>`, `<C-n>`, `<C-s>`:
+    - `<leader>1` – `<leader>4` $\rightarrow$ `harpoon:list():select(1..4)` (replacing `<C-i>` which collides with `<Tab>`)
+    - `<leader>hp` / `<leader>hn` $\rightarrow$ `harpoon:list():prev()` / `next()` (replacing `<C-S-P>` / `<C-S-N>`)
+* **Snacks Tree Explorer & Removed `nvim-tree` (`lua/sethy/plugins/snacks.lua`, `lua/sethy/plugins/oil.lua`)**:
+  - Deleted `nvim/.config/nvim/lua/sethy/plugins/nvim-tree.lua`.
+  - Added `explorer = { replace_netrw = false }` (preserving `oil.nvim` as default directory explorer) and bound `<leader>-` to `Snacks.explorer()` in `snacks.lua`.
+  - Remapped `oil.toggle_float` from `<leader>-` to `<leader>_` in `oil.lua` (`-` still opens Oil in-place).
+* **Bottom VS Code-Style Terminal (`lua/sethy/terminalpop.lua`)**:
+  - Replaced floating window creation (`relative = "editor"`) with a full-width bottom split (`split = "below"`, `win = -1`, 30% height, `winfixheight = true`, no line numbers/signcolumn) toggled via `<space>/` (`<leader>/`) or `:Terminalpop`, keeping the shell buffer persistent when hidden.
+
+### How to Revert
+```bash
+git -C ~/dotfiles revert 27aac19
+```
+
+---
+
+## 9. 🛡️ Raycast Sleep: Quit LuLu & Lingering `agy` Processes
+
+> **Git status:** Committed and pushed to `origin/macos` in commit `ede4b0d` (`more stuff added, lulu and agy process killing`, which also included `raycast/.local/bin/raycast-wakeup.sh` and `zsh/.zshrc`).
+
+### Problems Solved
+1. **LuLu stayed running on sleep:** `/Applications/LuLu.app` (`com.objective-see.lulu.app`) is an `LSUIElement = 1` menu bar app, so the AppleScript `every application process whose background only is false` filter in `raycast-sleep.sh` skipped it.
+2. **Lingering `agy` processes consuming RAM:** Opening Antigravity extensions in VS Code or elsewhere left `/Users/milinda/.gemini/bin/agy` processes running. On macOS, full-path invocation truncates `comm`, so `pgrep -x "agy"` missed it.
+
+### Changes Made
+* **`raycast/.local/bin/raycast-sleep.sh`** (lines 83–116, runs after closing GUI apps and before disabling Bluetooth):
+  1. **Quit LuLu:** Checks `pgrep -x "LuLu"`, sends AppleScript `tell application id "com.objective-see.lulu.app" to quit`, waits up to 2s, and falls back to `pkill -TERM -x "LuLu"` / `pkill -KILL -x "LuLu"`. *(Targets only the user-space menu bar app; does not touch the root `com.objective-see.lulu.extension` system extension. `raycast-wakeup.sh` already runs `open -a "Lulu"` on wake.)*
+  2. **Stop `agy` processes:** Uses `find_agy_pids()` (`ps -axo pid=,args= | awk -v self="$$" '$1 != self && $2 ~ /(^|\/)agy$/ { print $1 }'`) to match both `agy` and full-path invocations like `/Users/milinda/.gemini/bin/agy`, sending `TERM`, waiting up to 2s, and falling back to `KILL`. Guarded against `set -e` failures when no matching process is running.
+
+### Verification
+- `bash -n ~/dotfiles/raycast/.local/bin/raycast-sleep.sh` passed (exit `0`).
+- Read-only matcher checks matched running `LuLu` and `/Users/milinda/.gemini/bin/agy` PIDs (full sleep script not executed live during verification).
+
+### How to Revert
+```bash
+git -C ~/dotfiles checkout ede4b0d~1 -- raycast/.local/bin/raycast-sleep.sh
 ```
