@@ -80,6 +80,41 @@ APPLESCRIPT
 
 echo "Applications closed."
 
+# Quit LuLu firewall menu bar app (LSUIElement=1 apps are skipped by System Events' background-only filter)
+if pgrep -x "LuLu" >/dev/null 2>&1; then
+    echo "Quitting LuLu..."
+    osascript -e 'tell application id "com.objective-see.lulu.app" to quit' >/dev/null 2>&1 || true
+    for _ in {1..10}; do
+        pgrep -x "LuLu" >/dev/null 2>&1 || break
+        sleep 0.2
+    done
+    if pgrep -x "LuLu" >/dev/null 2>&1; then
+        pkill -TERM -x "LuLu" 2>/dev/null || true
+        sleep 0.5
+        pkill -KILL -x "LuLu" 2>/dev/null || true
+    fi
+fi
+
+# Kill any lingering Antigravity (agy) processes (matches both `agy` and full-path invocations)
+find_agy_pids() {
+    ps -axo pid=,args= | awk -v self="$$" '$1 != self && $2 ~ /(^|\/)agy$/ { print $1 }'
+}
+
+agy_pids="$(find_agy_pids || true)"
+if [ -n "$agy_pids" ]; then
+    echo "Stopping agy processes..."
+    echo "$agy_pids" | xargs kill -TERM 2>/dev/null || true
+    for _ in {1..10}; do
+        agy_pids="$(find_agy_pids || true)"
+        [ -z "$agy_pids" ] && break
+        sleep 0.2
+    done
+    agy_pids="$(find_agy_pids || true)"
+    if [ -n "$agy_pids" ]; then
+        echo "$agy_pids" | xargs kill -KILL 2>/dev/null || true
+    fi
+fi
+
 # Disable Bluetooth
 if command -v blueutil >/dev/null 2>&1; then
     blueutil --power 0

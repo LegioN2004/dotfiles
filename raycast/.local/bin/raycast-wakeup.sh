@@ -26,5 +26,6 @@ open -a "Brave Browser"
 open -a "Time Out"
 open -a "Ghostty"
 open -a "Stats"
+open -a "Lulu"
 
 echo "Workspace restored."
