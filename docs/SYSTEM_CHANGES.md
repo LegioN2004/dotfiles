@@ -388,8 +388,8 @@ git -C ~/dotfiles checkout ede4b0d~1 -- raycast/.local/bin/raycast-sleep.sh
   - Enabled `:term vterm` for in-editor terminal emulation (`SPC o t` / `SPC o T`).
   - Enabled `:tools tree-sitter` (which automatically sets `treesit-font-lock-level` to `4`) and added `+tree-sitter` for `java`, `python`, `javascript`, `cc`, `rust`, and `go` (switching `java` from `+lsp` to `+tree-sitter`).
 * **`doom/.config/doom/config.el`**:
-  - Removed left/right popup margins (`(setq +popup-margin-width nil)`), enabled pixelwise window sizing (`(setq window-resize-pixelwise t)`), and zeroed frame internal border (`internal-border-width . 0`).
-  - Added `+vterm-zero-padding-h` on `vterm-mode-hook` to set fringes and margins to `0` so the terminal uses the full available space, with a 35%-height bottom popup rule.
+  - Removed left/right popup margins (`(setq +popup-margin-width nil)`), snapped split heights to exact rows (`(setq window-resize-pixelwise nil)` while keeping `frame-resize-pixelwise t` for `yabai`) to prevent fractional bottom gaps, and zeroed frame internal border (`internal-border-width . 0`).
+  - Added `+vterm-zero-padding-h` on `vterm-mode-hook` and `+popup-buffer-mode-hook` (`left-fringe=0`, `right-fringe=1` so Emacs doesn't reserve a full character column on the right edge, and `margins=0`), plus a 35% persistent bottom popup rule matching both `*vterm*` and `*doom:vterm-popup*`.
 
 ### How to Revert
 1. Remove the zero-padding / `vterm` settings from `doom/.config/doom/config.el`.

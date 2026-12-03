@@ -92,17 +92,23 @@
       "s-x" (cmds! (doom-region-active-p) #'clipboard-kill-region
                    #'execute-extended-command))
 
-;; Remove all padding/margins around terminal and popup windows so terminal fills full space
+;; Remove all padding/margins around terminal and popup windows so terminal fills full space.
+;; Keep window-resize-pixelwise nil (row-snapped) so vterm doesn't leave a fractional gap at bottom,
+;; while frame-resize-pixelwise stays t for yabai tiling.
 (setq +popup-margin-width nil
-      window-resize-pixelwise t)
+      window-resize-pixelwise nil)
 (add-to-list 'default-frame-alist '(internal-border-width . 0))
 
 (after! vterm
-  (add-hook! 'vterm-mode-hook
-    (defun +vterm-zero-padding-h ()
-      (set-window-fringes nil 0 0)
+  (defun +vterm-zero-padding-h ()
+    (when (derived-mode-p 'vterm-mode)
+      ;; 0px left fringe, 1px right fringe so Emacs puts truncation glyph in the 1px fringe
+      ;; instead of stealing a full character column on the right edge.
+      (set-window-fringes nil 0 1)
       (set-window-margins nil 0 0)))
-  (set-popup-rule! "^\\*vterm" :size 0.35 :vslot -4 :select t :quit nil :ttl 0))
+  (add-hook 'vterm-mode-hook #'+vterm-zero-padding-h)
+  (add-hook '+popup-buffer-mode-hook #'+vterm-zero-padding-h 'append)
+  (set-popup-rule! "^\\*\\(?:doom:\\)?vterm" :size 0.35 :vslot -5 :select t :modeline nil :quit nil :ttl nil))
 
 ;; Java LSP (`lsp-java` + Eclipse JDT.LS)
 ;; JDT.LS 1.57+ requires Java 21+ to launch the server, while system `java` is 17.
