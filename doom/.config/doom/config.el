@@ -93,21 +93,52 @@
                    #'execute-extended-command))
 
 ;; Remove all padding/margins around terminal and popup windows so terminal fills full space.
-;; Keep window-resize-pixelwise nil (row-snapped) so vterm doesn't leave a fractional gap at bottom,
-;; while frame-resize-pixelwise stays t for yabai tiling.
+;; Keep window-resize-pixelwise nil (row-snapped) and explicitly trim remainder pixels on vterm
+;; windows so frame-resize-pixelwise (needed by yabai) doesn't leave a blank strip at the bottom.
 (setq +popup-margin-width nil
       window-resize-pixelwise nil)
 (add-to-list 'default-frame-alist '(internal-border-width . 0))
+(dolist (f (frame-list))
+  (set-frame-parameter f 'internal-border-width 0))
+
+(defvar +vterm--adjusting-p nil
+  "Non-nil while snapping a `vterm' window to prevent recursive resize hooks.")
+
+(defun +vterm--apply-zero-padding (win)
+  "Keep 1px fringes, 0 margins, and row-exact pixel height on `vterm' window WIN."
+  (when (window-live-p win)
+    ;; 1px left/right fringes satisfy `window-max-chars-per-line' (requires both > 0 with
+    ;; `overflow-newline-into-fringe') so Emacs doesn't reserve an entire text column on
+    ;; the right edge for truncation glyphs. Must run after `+popup-adjust-fringes-h'.
+    (let ((fr (window-fringes win)))
+      (unless (and (eql (car fr) 1) (eql (cadr fr) 1))
+        (set-window-fringes win 1 1)))
+    (let ((mg (window-margins win)))
+      (when (or (car mg) (cdr mg))
+        (set-window-margins win 0 0)))
+    (unless (or +vterm--adjusting-p (window-full-height-p win))
+      (let* ((ch (frame-char-height (window-frame win)))
+             (rem (% (window-body-height win t) ch)))
+        (when (> rem 0)
+          (let ((+vterm--adjusting-p t)
+                (window-resize-pixelwise t))
+            (window-resize win (- rem) nil 'preserved t))
+          (when (and (fboundp '+popup-window-p) (+popup-window-p win))
+            (window-preserve-size win nil t)))))))
+
+(defun +vterm-zero-padding-h (&optional frame)
+  "Enforce zero padding and row-exact height on all `vterm' windows in FRAME."
+  (dolist (win (window-list (if (framep frame) frame (selected-frame)) 'no-minibuf))
+    (when (with-current-buffer (window-buffer win)
+            (derived-mode-p 'vterm-mode))
+      (+vterm--apply-zero-padding win))))
+
+(add-hook '+popup-create-window-hook #'+vterm-zero-padding-h 90)
+(add-hook 'vterm-mode-hook #'+vterm-zero-padding-h 90)
+(add-hook 'window-size-change-functions #'+vterm-zero-padding-h -10)
+(+vterm-zero-padding-h)
 
 (after! vterm
-  (defun +vterm-zero-padding-h ()
-    (when (derived-mode-p 'vterm-mode)
-      ;; 0px left fringe, 1px right fringe so Emacs puts truncation glyph in the 1px fringe
-      ;; instead of stealing a full character column on the right edge.
-      (set-window-fringes nil 0 1)
-      (set-window-margins nil 0 0)))
-  (add-hook 'vterm-mode-hook #'+vterm-zero-padding-h)
-  (add-hook '+popup-buffer-mode-hook #'+vterm-zero-padding-h 'append)
   (set-popup-rule! "^\\*\\(?:doom:\\)?vterm" :size 0.35 :vslot -5 :select t :modeline nil :quit nil :ttl nil))
 
 ;; Java LSP (`lsp-java` + Eclipse JDT.LS)
