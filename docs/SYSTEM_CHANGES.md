@@ -15,6 +15,7 @@ This document tracks system configurations, power management tweaks, window mana
 8. [⌨️ Neovim: Clean Tabline, Prefix Keymaps, Harpoon, Snacks Explorer & Bottom Terminal](#8--neovim-clean-tabline-prefix-keymaps-harpoon-snacks-explorer--bottom-terminal)
 9. [🛡️ Raycast Sleep: Quit LuLu & Lingering `agy` Processes](#9--raycast-sleep-quit-lulu--lingering-agy-processes)
 10. [☕ Doom Emacs: Java LSP (`lsp-java` + JDT.LS) & Clipboard Isolation](#10--doom-emacs-java-lsp-lsp-java--jdtls--clipboard-isolation)
+11. [🎨 Doom Emacs: Tree-sitter Highlighting & Zero-Padding `vterm`](#11--doom-emacs-tree-sitter-highlighting--zero-padding-vterm)
 
 ---
 
@@ -377,3 +378,19 @@ git -C ~/dotfiles checkout ede4b0d~1 -- raycast/.local/bin/raycast-sleep.sh
 1. Remove the clipboard and `lsp-java` blocks from `doom/.config/doom/config.el`.
 2. Comment out `lsp` in `doom/.config/doom/init.el` and run `~/.config/emacs/bin/doom sync`.
 3. Optionally remove the server cache: `rm -rf ~/.config/emacs/.local/etc/lsp/eclipse.jdt.ls`.
+
+---
+
+## 11. 🎨 Doom Emacs: Tree-sitter Highlighting & Zero-Padding `vterm`
+
+### Changes Made
+* **`doom/.config/doom/init.el`**:
+  - Enabled `:term vterm` for in-editor terminal emulation (`SPC o t` / `SPC o T`).
+  - Enabled `:tools tree-sitter` (which automatically sets `treesit-font-lock-level` to `4`) and added `+tree-sitter` for `java`, `python`, `javascript`, `cc`, `rust`, and `go` (switching `java` from `+lsp` to `+tree-sitter`).
+* **`doom/.config/doom/config.el`**:
+  - Removed left/right popup margins (`(setq +popup-margin-width nil)`), enabled pixelwise window sizing (`(setq window-resize-pixelwise t)`), and zeroed frame internal border (`internal-border-width . 0`).
+  - Added `+vterm-zero-padding-h` on `vterm-mode-hook` to set fringes and margins to `0` so the terminal uses the full available space, with a 35%-height bottom popup rule.
+
+### How to Revert
+1. Remove the zero-padding / `vterm` settings from `doom/.config/doom/config.el`.
+2. Revert module flags in `doom/.config/doom/init.el` and run `~/.config/emacs/bin/doom sync`.
