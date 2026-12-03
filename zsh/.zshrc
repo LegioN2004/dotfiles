@@ -1,4 +1,5 @@
-# Ensure PATH includes user binaries
+# Ensure PATH includes user binaries (deduplicated across reloads)
+typeset -U path
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
 
 # History Configuration
@@ -42,11 +43,15 @@ alias folders="cd (fd --type directory -d=3 | fzf)"
 alias ff="nvim (fzf)"
 
 # eza aliases
-alias ll="eza -al --color=always --group-directories-first --icons"
-alias la="eza -l --color=always --group-directories-first --icons"
-alias lt="eza -aT --color=always --group-directories-first --icons"
-alias l="eza -lah --color=always --group-directories-first --icons"
-alias tree="eza --tree -g"
+if [ -x /opt/homebrew/bin/eza ] || [ -x /usr/local/bin/eza ] || command -v eza >/dev/null 2>&1; then
+  alias ls="eza -aG --color=always --group-directories-first --icons"
+  alias ll="eza -al --color=always --group-directories-first --icons"
+  alias la="eza -l --color=always --group-directories-first --icons"
+  alias lt="eza -aT --color=always --group-directories-first --icons"
+  alias l="eza -lah --color=always --group-directories-first --icons"
+  alias tree="eza --tree -g"
+  alias lr="eza -aR --color=always --group-directories-first --icons"
+fi
 alias srcvenv="source venv/bin/activate"
 
 # rust aliases
@@ -135,12 +140,47 @@ bindkey -s '\es' "tmux-sessionizer -s 3\n"
 # tmux alias
 alias cleartmux="tmux clearhist"
 
-# Auto-attach to existing tmux session on Ghostty startup
-if [[ -z "$TMUX" ]] && [[ "$TERM_PROGRAM" == "ghostty" || "$TERM_PROGRAM" == "herdr" ]] && [[ -t 0 ]] && [[ -z "$VSCODE_PID" ]] && [[ -z "$ANTIGRAVITY_PID" ]]; then
-  if tmux has-session 2>/dev/null; then
-    tmux attach-session 2>/dev/null
+# Auto-attach to existing tmux session on Ghostty/Herdr startup (once per shell)
+if [[ -z "$_TMUX_AUTO_ATTACHED" ]]; then
+  typeset -g _TMUX_AUTO_ATTACHED=1
+  if [[ -z "$TMUX" ]] && [[ "$TERM_PROGRAM" == "ghostty" || "$TERM_PROGRAM" == "herdr" ]] && [[ -t 0 ]] && [[ -z "$VSCODE_PID" ]] && [[ -z "$ANTIGRAVITY_PID" ]]; then
+    if tmux has-session 2>/dev/null; then
+      tmux attach-session 2>/dev/null
+    fi
   fi
 fi
+
+# Reload ~/.zshrc across all active interactive zsh shells via `reloadzsh`
+typeset -g _ZSH_PID_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh-pids"
+if [[ -o interactive ]]; then
+  mkdir -p "$_ZSH_PID_DIR" 2>/dev/null
+  : > "$_ZSH_PID_DIR/$$"
+  TRAPUSR1() {
+    source ~/.zshrc
+    { zle && zle reset-prompt; } 2>/dev/null || true
+  }
+  _zsh_cleanup_pid() {
+    rm -f "$_ZSH_PID_DIR/$$" 2>/dev/null
+  }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook zshexit _zsh_cleanup_pid
+fi
+
+reloadzsh() {
+  local pid_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh-pids"
+  local count=1 pidfile pid
+  for pidfile in "$pid_dir"/*(N); do
+    pid="${pidfile:t}"
+    [[ "$pid" == "$$" ]] && continue
+    if kill -0 "$pid" 2>/dev/null && ps -p "$pid" -o comm= 2>/dev/null | grep -qE 'zsh$'; then
+      kill -USR1 "$pid" 2>/dev/null && ((count++))
+    else
+      rm -f "$pidfile" 2>/dev/null
+    fi
+  done
+  source ~/.zshrc
+  echo "Reloaded ~/.zshrc in $count active zsh shell(s)."
+}
 
 # claude code nvidia nim 
 export ANTHROPIC_AUTH_TOKEN="freecc"
