@@ -168,7 +168,7 @@ fi
 
 reloadzsh() {
   local pid_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh-pids"
-  local count=1 pidfile pid
+  local count=1 pidfile pid pane_id pane_pid pane_cmd
   for pidfile in "$pid_dir"/*(N); do
     pid="${pidfile:t}"
     [[ "$pid" == "$$" ]] && continue
@@ -178,6 +178,18 @@ reloadzsh() {
       rm -f "$pidfile" 2>/dev/null
     fi
   done
+
+  # Bootstrap any older idle tmux zsh panes that haven't registered TRAPUSR1 yet
+  if command -v tmux >/dev/null 2>&1 && tmux list-sessions >/dev/null 2>&1; then
+    while read -r pane_id pane_pid pane_cmd; do
+      [[ "$pane_cmd" == "zsh" ]] || continue
+      [[ "$pane_pid" == "$$" ]] && continue
+      if [[ ! -f "$pid_dir/$pane_pid" ]]; then
+        tmux send-keys -t "$pane_id" 'source ~/.zshrc' Enter 2>/dev/null && ((count++))
+      fi
+    done < <(tmux list-panes -a -F '#{pane_id} #{pane_pid} #{pane_current_command}' 2>/dev/null)
+  fi
+
   source ~/.zshrc
   echo "Reloaded ~/.zshrc in $count active zsh shell(s)."
 }
