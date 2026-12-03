@@ -14,6 +14,7 @@ This document tracks system configurations, power management tweaks, window mana
 7. [📐 Raycast Notion LaTeX & Markdown Clipboard Cleaner](#7--raycast-notion-latex--markdown-clipboard-cleaner)
 8. [⌨️ Neovim: Clean Tabline, Prefix Keymaps, Harpoon, Snacks Explorer & Bottom Terminal](#8--neovim-clean-tabline-prefix-keymaps-harpoon-snacks-explorer--bottom-terminal)
 9. [🛡️ Raycast Sleep: Quit LuLu & Lingering `agy` Processes](#9--raycast-sleep-quit-lulu--lingering-agy-processes)
+10. [☕ Doom Emacs: Java LSP (`lsp-java` + JDT.LS) & Clipboard Isolation](#10--doom-emacs-java-lsp-lsp-java--jdtls--clipboard-isolation)
 
 ---
 
@@ -347,3 +348,29 @@ git -C ~/dotfiles revert 27aac19
 ```bash
 git -C ~/dotfiles checkout ede4b0d~1 -- raycast/.local/bin/raycast-sleep.sh
 ```
+
+---
+
+## 10. ☕ Doom Emacs: Java LSP (`lsp-java` + JDT.LS) & Clipboard Isolation
+
+### Problems Solved
+1. **Java LSP not starting in Doom Emacs:** `:lang (java +lsp)` was enabled in `doom/.config/doom/init.el`, but `:tools lsp` was commented out, so `lsp-mode` and `lsp-java` were never installed or loaded. Additionally, `jdtls` 1.57+ requires Java 21+ to launch the server while `/usr/bin/java` resolved to Zulu 17, and upstream `lsp-java-9-args` passed `"--add-opens java.base/..."` as a single space-separated argv token rejected by OpenJDK 21.
+2. **Vim-style copy/cut overwriting macOS system clipboard:** Evil's `y`, `d`, `c`, `x`, `s`, `p` synced with the macOS clipboard via `select-enable-clipboard = t`.
+
+### Changes Made
+* **`doom/.config/doom/init.el`**:
+  - Enabled `:tools lsp` (alongside `:tools pdf`, `:lang (java +lsp)`, and `:lang latex`) and ran `~/.config/emacs/bin/doom sync`.
+* **Eclipse JDT.LS `1.57.0` Installation**:
+  - Installed `jdt-language-server-1.57.0-202602261110.tar.gz` into `~/.config/emacs/.local/etc/lsp/eclipse.jdt.ls/`.
+* **`doom/.config/doom/config.el`**:
+  - Set `(setq select-enable-clipboard nil)` so Evil copy/cut stays inside Emacs's `kill-ring` (`"+y` / `"+p` and `s-c` / `s-v` / `s-x` still access the system clipboard).
+  - Configured `lsp-java`:
+    - `lsp-java-java-path` $\rightarrow$ `/opt/homebrew/opt/openjdk@21/bin/java`
+    - Fixed `lsp-java-9-args` (`"--add-opens=..."` syntax)
+    - Set `lsp-java-server-config-dir` to `config_mac_arm` on Apple Silicon
+    - Registered `JavaSE-17` (`/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home`, default) and `JavaSE-21` (`/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home`) in `lsp-java-configuration-runtimes`.
+
+### How to Revert
+1. Remove the clipboard and `lsp-java` blocks from `doom/.config/doom/config.el`.
+2. Comment out `lsp` in `doom/.config/doom/init.el` and run `~/.config/emacs/bin/doom sync`.
+3. Optionally remove the server cache: `rm -rf ~/.config/emacs/.local/etc/lsp/eclipse.jdt.ls`.
