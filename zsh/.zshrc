@@ -1,5 +1,5 @@
-# Ensure PATH includes user binaries (deduplicated across reloads)
-typeset -U path
+# Ensure PATH includes user binaries (global unique flag so function reloads preserve PATH)
+typeset -gU path
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
 
 # History Configuration
