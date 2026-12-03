@@ -83,3 +83,42 @@
 
 ;; Exit insert mode with C-c (matching Neovim)
 (map! :i "C-c" #'evil-normal-state)
+
+;; Keep vim-style copy/cut/paste (y, d, c, x, p) inside Emacs instead of the system clipboard.
+;; Use "+y / "+p (or Cmd+C / Cmd+V / Cmd+X) when you explicitly want the system clipboard.
+(setq select-enable-clipboard nil)
+(map! "s-c" #'clipboard-kill-ring-save
+      "s-v" #'clipboard-yank
+      "s-x" (cmds! (doom-region-active-p) #'clipboard-kill-region
+                   #'execute-extended-command))
+
+;; Java LSP (`lsp-java` + Eclipse JDT.LS)
+;; JDT.LS 1.57+ requires Java 21+ to launch the server, while system `java` is 17.
+(after! lsp-java
+  (let ((java21 "/opt/homebrew/opt/openjdk@21/bin/java")
+        (jdk17-home "/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home")
+        (jdk21-home "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"))
+    (when (file-executable-p java21)
+      (setq lsp-java-java-path java21))
+
+    ;; Fix upstream lsp-java-9-args passing "--add-opens ..." as a single argv token
+    (setq lsp-java-9-args
+          '("--add-modules=ALL-SYSTEM"
+            "--add-opens=java.base/java.util=ALL-UNNAMED"
+            "--add-opens=java.base/java.lang=ALL-UNNAMED"))
+
+    ;; Use macOS ARM config directory when running on Apple Silicon
+    (when (and (eq system-type 'darwin)
+               (string-match-p "arm64\\|aarch64" system-configuration))
+      (let ((arm-cfg (expand-file-name "config_mac_arm" lsp-java-server-install-dir)))
+        (when (file-directory-p arm-cfg)
+          (setq lsp-java-server-config-dir arm-cfg))))
+
+    ;; Register installed JDKs so Java 17 & Java 21 projects both resolve cleanly
+    (let ((runtimes '()))
+      (when (file-directory-p jdk17-home)
+        (push `(:name "JavaSE-17" :path ,jdk17-home :default t) runtimes))
+      (when (file-directory-p jdk21-home)
+        (push `(:name "JavaSE-21" :path ,jdk21-home) runtimes))
+      (when runtimes
+        (setq lsp-java-configuration-runtimes (vconcat (nreverse runtimes)))))))
