@@ -94,6 +94,27 @@
 
 ;; Java LSP (`lsp-java` + Eclipse JDT.LS)
 ;; JDT.LS 1.57+ requires Java 21+ to launch the server, while system `java` is 17.
+(after! lsp-mode
+  ;; Avoid prompting on huge mono-repos or watching thousands of directories
+  (setq lsp-auto-guess-root t
+        lsp-enable-file-watchers nil)
+
+  ;; For standalone Java files (outside Maven/Gradle/Eclipse projects), scope LSP
+  ;; to the file's own directory instead of climbing to an outer mono-repo .git root.
+  (defadvice! +java-lsp-scope-root-a (fn)
+    :around #'lsp--suggest-project-root
+    (if (derived-mode-p 'java-mode 'java-ts-mode)
+        (or (cl-some (lambda (marker)
+                       (locate-dominating-file default-directory marker))
+                     '("pom.xml" "build.gradle" "build.gradle.kts"
+                       "settings.gradle" "settings.gradle.kts" "gradlew" ".project"))
+            default-directory)
+      (funcall fn))))
+
+;; Prevent transient LSP startup/cancellation errors from popping Corfu debug tracebacks
+(after! cape
+  (advice-add #'lsp-completion-at-point :around #'cape-wrap-silent))
+
 (after! lsp-java
   (let ((java21 "/opt/homebrew/opt/openjdk@21/bin/java")
         (jdk17-home "/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home")

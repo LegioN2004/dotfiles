@@ -356,6 +356,7 @@ git -C ~/dotfiles checkout ede4b0d~1 -- raycast/.local/bin/raycast-sleep.sh
 ### Problems Solved
 1. **Java LSP not starting in Doom Emacs:** `:lang (java +lsp)` was enabled in `doom/.config/doom/init.el`, but `:tools lsp` was commented out, so `lsp-mode` and `lsp-java` were never installed or loaded. Additionally, `jdtls` 1.57+ requires Java 21+ to launch the server while `/usr/bin/java` resolved to Zulu 17, and upstream `lsp-java-9-args` passed `"--add-opens java.base/..."` as a single space-separated argv token rejected by OpenJDK 21.
 2. **Vim-style copy/cut overwriting macOS system clipboard:** Evil's `y`, `d`, `c`, `x`, `s`, `p` synced with the macOS clipboard via `select-enable-clipboard = t`.
+3. **Java LSP importing giant mono-repo (`Programs`) & Corfu traceback:** Opening a standalone `.java` file inside `~/ghq/github.com/legion2004/Programs` climbed to `Programs/.git`, prompting to watch 1,100 directories and triggering Android Gradle downloads (`kotlin-gradle-plugin-api`) from unrelated subprojects, which also caused `corfu--debug` errors on `lsp-completion-at-point` during the multi-minute import.
 
 ### Changes Made
 * **`doom/.config/doom/init.el`**:
@@ -364,6 +365,8 @@ git -C ~/dotfiles checkout ede4b0d~1 -- raycast/.local/bin/raycast-sleep.sh
   - Installed `jdt-language-server-1.57.0-202602261110.tar.gz` into `~/.config/emacs/.local/etc/lsp/eclipse.jdt.ls/`.
 * **`doom/.config/doom/config.el`**:
   - Set `(setq select-enable-clipboard nil)` so Evil copy/cut stays inside Emacs's `kill-ring` (`"+y` / `"+p` and `s-c` / `s-v` / `s-x` still access the system clipboard).
+  - Scoped Java LSP roots cleanly (`lsp-auto-guess-root t`, `lsp-enable-file-watchers nil`, and `+java-lsp-scope-root-a` advice on `lsp--suggest-project-root`): uses Maven/Gradle/Eclipse root markers (`pom.xml`, `build.gradle`, `settings.gradle`, `gradlew`, `.project`) when present, and falls back to `default-directory` for standalone Java files instead of climbing up to a mono-repo `.git` root.
+  - Advised `cape-wrap-silent` around `lsp-completion-at-point` so transient LSP startup/cancellation errors do not trigger `corfu--debug` backtraces.
   - Configured `lsp-java`:
     - `lsp-java-java-path` $\rightarrow$ `/opt/homebrew/opt/openjdk@21/bin/java`
     - Fixed `lsp-java-9-args` (`"--add-opens=..."` syntax)
