@@ -92,6 +92,18 @@
       "s-x" (cmds! (doom-region-active-p) #'clipboard-kill-region
                    #'execute-extended-command))
 
+;; Remove all padding/margins around terminal and popup windows so terminal fills full space
+(setq +popup-margin-width nil
+      window-resize-pixelwise t)
+(add-to-list 'default-frame-alist '(internal-border-width . 0))
+
+(after! vterm
+  (add-hook! 'vterm-mode-hook
+    (defun +vterm-zero-padding-h ()
+      (set-window-fringes nil 0 0)
+      (set-window-margins nil 0 0)))
+  (set-popup-rule! "^\\*vterm" :size 0.35 :vslot -4 :select t :quit nil :ttl 0))
+
 ;; Java LSP (`lsp-java` + Eclipse JDT.LS)
 ;; JDT.LS 1.57+ requires Java 21+ to launch the server, while system `java` is 17.
 (after! lsp-mode
