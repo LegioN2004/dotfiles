@@ -99,6 +99,7 @@ I3_X11_PKGS=(
   xorg-xkill
   i3-wm
   i3lock
+  i3status-rust
   xss-lock
   polybar
   picom

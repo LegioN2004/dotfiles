@@ -172,3 +172,10 @@ This document records, in chronological order, the changes made to this `dotfile
   - Backed up `~/.config/i3/config` to `~/.local/state/i3-config.bak-20261204` and added `exec --no-startup-id /usr/lib/pam_kwallet_init` before browser startup in `i3/.config/i3/config`.
   - Created Stow-managed `brave/.config/brave-flags.conf` and `brave/.config/brave-origin-flags.conf` with `--password-store=kwallet6` (stowed into `~/.config/`), and added `kwallet-pam` + `brave` Stow package to `crossInstall.sh` and `setup-nix.sh`.
 - **Why**: Without `/usr/lib/pam_kwallet_init` and `--password-store=kwallet6`, Chromium/Brave falls back to a different encryption backend in i3wm than KDE Plasma, invalidating Google session cookies when switching between sessions.
+
+### 8.14 Native `i3bar` + `i3status-rust` Status Bar
+- **What changed**:
+  - Added Stow-managed `i3/.config/i3status-rust/config.toml` with a Catppuccin Mocha theme (`plain` + color overrides), FontAwesome/Nerd Font icons, Wi-Fi/wired network (`net`), CPU, memory, thermal sensor, `amdgpu_bl1` backlight (`brightnessctl` scroll), PipeWire sound (`pavucontrol` right-click), `BAT0` battery, and date/time.
+  - Switched `i3/.config/i3/config` from `polybar/launch.sh` to native `i3bar` (`status_command i3status-rs ~/.config/i3status-rust/config.toml`) with matching Catppuccin Mocha workspace colors.
+  - Added `i3status-rust` to `crossInstall.sh`, `nix/.config/nix/packages.nix`, and `README.md`.
+- **Why**: Lightweight, zero-IPC native `i3bar` setup that reloads cleanly with i3 (`$mod+Shift+r`) and matches the Catppuccin Mocha look.

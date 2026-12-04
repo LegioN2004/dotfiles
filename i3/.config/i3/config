@@ -33,8 +33,8 @@ exec --no-startup-id nm-applet
 exec --no-startup-id dunst
 exec --no-startup-id kitty
 exec --no-startup-id brave
-## polybar launch
-exec_always --no-startup-id ~/.config/polybar/launch.sh
+## Status bar: native i3bar + i3status-rust (commented polybar below)
+# exec_always --no-startup-id ~/.config/polybar/launch.sh
 # i3 font for all the titles, tabs etc
 font pango:JetBrainsMono Nerd Font 9
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the screen before suspend. Use loginctl lock-session to lock your screen.
@@ -350,12 +350,28 @@ client.urgent           $urgent-bg-color    $urgent-bg-color   $text-color      
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
 for_window [title=".*"] title_format | %title
-# Polybar is launched above via ~/.config/polybar/launch.sh
-# Fallback i3bar block (commented out in favor of Polybar):
-# bar {
-#   status_command i3status
-#   position top
-# }
+# Native i3bar + i3status-rust (Catppuccin Mocha)
+bar {
+    status_command i3status-rs ~/.config/i3status-rust/config.toml
+    position top
+    tray_output primary
+    tray_padding 2
+    font pango:JetBrainsMono Nerd Font 9.5
+    separator_symbol " "
+
+    colors {
+        background #1e1e2e
+        statusline #cdd6f4
+        separator  #45475a
+
+        #                  border  backgr. text
+        focused_workspace  #cba6f7 #313244 #cdd6f4
+        active_workspace   #45475a #1e1e2e #cdd6f4
+        inactive_workspace #1e1e2e #1e1e2e #6c7086
+        urgent_workspace   #f38ba8 #f38ba8 #1e1e2e
+        binding_mode       #f9e2af #f9e2af #1e1e2e
+    }
+}
 
 ## hide title bar 
 default_border pixel 1

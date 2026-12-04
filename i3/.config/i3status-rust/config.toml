@@ -1,0 +1,86 @@
+# i3status-rust configuration (Catppuccin Mocha, tailored for AMD laptop)
+# Docs: https://github.com/greshake/i3status-rust/blob/master/doc/blocks.md
+
+icons_format = "{icon}"
+
+[theme]
+theme = "plain"
+
+[theme.overrides]
+idle_bg = "#1e1e2e"
+idle_fg = "#cdd6f4"
+info_bg = "#1e1e2e"
+info_fg = "#89b4fa"
+good_bg = "#1e1e2e"
+good_fg = "#a6e3a1"
+warning_bg = "#1e1e2e"
+warning_fg = "#f9e2af"
+critical_bg = "#1e1e2e"
+critical_fg = "#f38ba8"
+alternating_tint_bg = "#1e1e2e"
+alternating_tint_fg = "#1e1e2e"
+separator = " │ "
+separator_bg = "#1e1e2e"
+separator_fg = "#45475a"
+
+[icons]
+icons = "awesome6"
+
+[[block]]
+block = "net"
+device = "^(wlan|wlp|en|eth)"
+format = " $icon {$ssid $signal_strength|Wired} "
+format_alt = " $icon {$ip|} "
+inactive_format = " $icon down "
+interval = 5
+
+[[block]]
+block = "cpu"
+format = " $icon $utilization "
+interval = 2
+
+[[block]]
+block = "memory"
+format = " $icon $mem_used_percents.eng(w:2) "
+format_alt = " $icon $mem_used.eng(prefix:Gi)/$mem_total.eng(prefix:Gi) "
+interval = 5
+
+[[block]]
+block = "temperature"
+format = " $icon $max "
+interval = 5
+good = 55
+info = 65
+warning = 78
+
+[[block]]
+block = "backlight"
+device = "amdgpu_bl1"
+format = " $icon $brightness "
+[[block.click]]
+button = "up"
+cmd = "brightnessctl set +5%"
+[[block.click]]
+button = "down"
+cmd = "brightnessctl set 5%-"
+
+[[block]]
+block = "sound"
+format = " $icon {$volume|muted} "
+[[block.click]]
+button = "right"
+cmd = "pavucontrol"
+
+[[block]]
+block = "battery"
+device = "BAT0"
+format = " $icon $percentage {$time |}"
+full_format = " $icon $percentage "
+charging_format = " $icon $percentage ($time) "
+not_charging_format = " $icon $percentage "
+interval = 10
+
+[[block]]
+block = "time"
+interval = 10
+format = " $icon $timestamp.datetime(f:'%a %d %b %H:%M') "
