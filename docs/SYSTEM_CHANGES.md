@@ -158,7 +158,8 @@ This document records, in chronological order, the changes made to this `dotfile
   - Moved `tmux-sessionizer` and `tmux-cht.sh` into `tmux/.local/bin/` and re-stowed `tmux` so `stow tmux` manages `~/.local/bin/tmux-*` alongside `~/.tmux*`, removing manual `ln -sf` calls from `scripts-laptop/arch-cleanup-and-setup.sh` and `nix/.config/nix/setup-nix.sh`.
 - **Why**: Keeps all dotfiles and user scripts managed consistently through GNU Stow (`stow zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux nix`).
 
-### 8.12 Consolidated Bootstrap into `crossInstall.sh`
+### 8.12 Consolidated Bootstrap into `crossInstall.sh` (`3c14e5d`)
+- **Commit**: `3c14e5d`
 - **What changed**:
   - Rewrote root [`crossInstall.sh`](../crossInstall.sh) with the full Arch (`pacman` + `yay`) bootstrap, Stow linking, Doom Emacs setup, and Zsh setup, plus `--nix` / automatic non-Arch fallback to [`nix/.config/nix/setup-nix.sh`](../nix/.config/nix/setup-nix.sh).
   - Removed the temporary `scripts-laptop/arch-cleanup-and-setup.sh` script and updated [`README.md`](../README.md).
