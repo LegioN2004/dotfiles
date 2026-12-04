@@ -187,3 +187,8 @@ This document records, in chronological order, the changes made to this `dotfile
   - Enabled `i3bar_command i3bar --transparency`, `#00000000` transparent bar background, `padding 4px 8px`, and Catppuccin Mocha Mauve/Surface workspace pills in `i3/.config/i3/config`.
   - Updated `i3/.config/i3status-rust/config.toml` to wrap each module as a `#1e1e2e` floating rounded pill (`start_separator = "\ue0b6"`, `separator = "\ue0b4 \ue0b6"`, `end_separator = "\ue0b4"`, `separator_bg = "#00000000"`, `separator_fg = "#1e1e2e"`).
 - **Why**: Brings the Option 1 Catppuccin Mocha floating pill island look natively to `i3bar` without Polybar.
+
+### 8.16 Picom v13 Config Deprecation Cleanup (`1626fa1`)
+- **Commit**: `1626fa1`
+- **What changed**: Commented out `glx-no-stencil = true` and changed `"_GTK_FRAME_EXTENTS@:c"` to `"_GTK_FRAME_EXTENTS@"` in `picom/.config/picom/picom.conf.main`.
+- **Why**: `picom 13-2` deprecated `glx-no-stencil` and the `:c` target type specifier, causing startup warnings/errors in i3.
