@@ -91,10 +91,10 @@ bindsym $mod+j focus down
 bindsym $mod+k focus up
 bindsym $mod+l focus right
 ## shift fullscreen focus using the mod4
-bindsym $mod2+h fullscreen disable, focus right, fullscreen enable
-bindsym $mod2+j fullscreen disable, focus down, fullscreen enable
-bindsym $mod2+k fullscreen disable, focus up, fullscreen enable
-bindsym $mod2+l fullscreen disable, focus left, fullscreen enable
+# bindsym $mod2+h fullscreen disable, focus right, fullscreen enable
+# bindsym $mod2+j fullscreen disable, focus down, fullscreen enable
+# bindsym $mod2+k fullscreen disable, focus up, fullscreen enable
+# bindsym $mod2+l fullscreen disable, focus left, fullscreen enable
 # TODO: make better use of the mod+arrow key bindings here, for now it is used as an alternative to change focus.
 bindsym $mod+Left focus left
 bindsym $mod+Down focus down
@@ -247,13 +247,13 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 ## sxhkd stuff added here spawn stuff with keybinds using mod4 as the launcher mod
-bindsym $mod2+g exec floorp
+# bindsym $mod2+g exec floorp
 bindsym $mod2+t exec kitty
 bindsym $mod2+f exec dolphin
-bindsym $mod2+r exec kitty -e ranger
+# bindsym $mod2+r exec kitty -e ranger
 bindsym $mod2+b exec brave-origin
-bindsym $mod2+m exec firefox
-bindsym $mod2+e exec emacs
+# bindsym $mod2+m exec firefox
+# bindsym $mod2+e exec emacs
 bindsym $mod2+c exec code
 
 
@@ -283,8 +283,8 @@ bindsym $mod2+2 exec xrandr --output HDMI-1 --auto --output eDP-1 --off
 # set $ws8 "8."
 # set $ws9 "9"
 # set $ws10 "10"
-# TODO: set workspace layout as tabbed set this when there is no catching distractions
-workspace_layout tabbed
+# Use default tiling layout so i3 does not draw a top tab bar on every workspace
+workspace_layout default
 
 ## workspace with no only
 set $ws1 "1" 
@@ -372,6 +372,7 @@ bar {
 ## hide title bar 
 default_border pixel 1
 default_floating_border pixel 1
+hide_edge_borders smart
 for_window [class="^.*"] border pixel 1
 
 ## gaps
