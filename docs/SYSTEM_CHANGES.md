@@ -116,3 +116,7 @@ This document records, in chronological order, the major changes made to this `d
 - **What changed**: Added [`scripts-laptop/arch-cleanup-and-setup.sh`](../scripts-laptop/arch-cleanup-and-setup.sh) to remove the Nov 8 ML4W/Hyprland packages (`pacman -Rns`), remove `/usr/share/fonts/{FiraCode,Fira_Sans,Material-Icons}` copied by ML4W's `_fonts.sh`, and install minimal i3wm, Emacs, Fish, `zoxide`, and `tree-sitter-cli` (`pacman -S --needed`), followed by `doom sync`.
 - **Why**: `pacman` requires interactive `sudo` authentication; providing an audited script prevents accidental removal of KDE Plasma or shared tools (`kitty`, `rofi`, `xclip`, `brightnessctl`, `network-manager-applet`, `eza`, Nerd Fonts).
 
+### 8.7 Kitty Wayland/KWin Background Blur
+- **What changed**: Updated `kitty/.config/kitty/kitty.conf` to set `background_opacity 0.78` and `background_blur 32`.
+- **Why**: Transparent Kitty (`0.7`) without compositor blur made text hard to read over underlying windows on KDE Plasma Wayland (`kwin_wayland` blur). Enabling `background_blur` triggers KWin's background blur extension while keeping the translucent aesthetic.
+
