@@ -337,13 +337,13 @@ git -C ~/dotfiles revert 27aac19
 2. **Lingering `agy` processes consuming RAM:** Opening Antigravity extensions in VS Code or elsewhere left `/Users/milinda/.gemini/bin/agy` processes running. On macOS, full-path invocation truncates `comm`, so `pgrep -x "agy"` missed it.
 
 ### Changes Made
-* **`raycast/.local/bin/raycast-sleep.sh`** (lines 83–116, runs after closing GUI apps and before disabling Bluetooth):
-  1. **Quit LuLu:** Checks `pgrep -x "LuLu"`, sends AppleScript `tell application id "com.objective-see.lulu.app" to quit`, waits up to 2s, and falls back to `pkill -TERM -x "LuLu"` / `pkill -KILL -x "LuLu"`. *(Targets only the user-space menu bar app; does not touch the root `com.objective-see.lulu.extension` system extension. `raycast-wakeup.sh` already runs `open -a "Lulu"` on wake.)*
-  2. **Stop `agy` processes:** Uses `find_agy_pids()` (`ps -axo pid=,args= | awk -v self="$$" '$1 != self && $2 ~ /(^|\/)agy$/ { print $1 }'`) to match both `agy` and full-path invocations like `/Users/milinda/.gemini/bin/agy`, sending `TERM`, waiting up to 2s, and falling back to `KILL`. Guarded against `set -e` failures when no matching process is running.
+* **`raycast/.local/bin/raycast-sleep.sh`** (runs after closing GUI apps and before disabling Bluetooth):
+  1. **Quit LuLu:** Checks `pgrep -x "LuLu"`, sends AppleScript `tell application id "com.objective-see.lulu.app" to quit`, waits up to 2s, and falls back to `pkill -TERM -x "LuLu"` / `pkill -KILL -x "LuLu"`. *(Note: `com.objective-see.lulu.extension` is a root-owned macOS Network System Extension managed by `launchd`, so an unprivileged Raycast script cannot kill it and `launchd` respawns active SystemExtensions. `raycast-wakeup.sh` already runs `open -a "Lulu"` on wake.)*
+  2. **Stop lingering `agy`, `java`, and LSP processes:** `find_lingering_dev_pids()` scans `ps -u "$USER" -o pid=,ppid=,args=` with `/usr/bin/awk` (skipping macOS system daemons, Raycast, and the script itself) to catch `agy` / `Antigravity.app` / `language_server_*`, `java` / `jdtls`, and native or Node/Python-wrapped LSP servers (`clangd`, `rust-analyzer`, `gopls`, `pyright`, `marksman`, `emmet-ls`, `eslint_d`, `deno lsp`, `ruff server`, Mason LSPs, `*-language-server` / `*-langserver`), sending `TERM`, polling up to 2s, and falling back to `KILL`.
 
 ### Verification
 - `bash -n ~/dotfiles/raycast/.local/bin/raycast-sleep.sh` passed (exit `0`).
-- Read-only matcher checks matched running `LuLu` and `/Users/milinda/.gemini/bin/agy` PIDs (full sleep script not executed live during verification).
+- Read-only `find_lingering_dev_pids` dry-run verified matched processes cleanly with zero false positives (full sleep script not executed live during verification).
 
 ### How to Revert
 ```bash
