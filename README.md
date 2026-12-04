@@ -48,7 +48,7 @@ sudo pacman -S --needed fish zsh kitty neovim emacs tmux zoxide eza fzf ripgrep 
 
 **Option B — Any Linux Distro / NixOS (`nix/`)**
 
-Use [`nix/setup-nix.sh`](./nix/setup-nix.sh) and [`nix/packages.nix`](./nix/packages.nix) for a distro-agnostic Nix environment (see [`nix/README.md`](./nix/README.md) for `nix-shell`, `nix profile`, and NixOS `configuration.nix` usage).
+Use [`nix/.config/nix/setup-nix.sh`](./nix/.config/nix/setup-nix.sh) and [`nix/.config/nix/packages.nix`](./nix/.config/nix/packages.nix) for a distro-agnostic Nix environment (see [`nix/README.md`](./nix/README.md) for `nix-shell`, `nix profile`, `stow nix`, and NixOS `configuration.nix` usage).
 
 ### 2. Clone the Repository
 
@@ -69,10 +69,11 @@ stow zsh
 stow fish
 stow kitty
 
-# 2. Editors & Multiplexer
+# 2. Editors, Multiplexer & Nix
 stow nvim
 stow doom
 stow tmux
+stow nix
 
 # 3. i3wm (X11) Desktop Stack
 stow i3 polybar picom rofi dunst

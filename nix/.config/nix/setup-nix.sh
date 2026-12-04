@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Cross-distro Nix bootstrap script for LegioN2004's dotfiles.
+# Cross-distro Nix bootstrap script for LegioN2004's dotfiles (Stow-managed).
 # Works on Arch, Ubuntu/Debian, Fedora, and NixOS.
-# Installs Nix (if missing), enables flakes + unfree packages, installs the
-# portable package bundle from ~/dotfiles/nix, and stows dotfiles.
+# Installs Nix (if missing), installs the portable package bundle from
+# dotfiles/nix/.config/nix, and symlinks everything cleanly with GNU Stow.
 
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
-NIX_DIR="$DOTFILES_DIR/nix"
+NIX_DIR="$DOTFILES_DIR/nix/.config/nix"
+STOW_PKGS=(zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux nix)
 
 echo "==> Checking environment..."
 if [ -f /etc/NIXOS ]; then
@@ -37,16 +38,7 @@ if ! command -v nix >/dev/null 2>&1; then
   fi
 fi
 
-# 2. Ensure flakes & unfree packages are enabled for the user
-mkdir -p "$HOME/.config/nix" "$HOME/.config/nixpkgs"
-if ! grep -qs "experimental-features" "$HOME/.config/nix/nix.conf" 2>/dev/null; then
-  echo "experimental-features = nix-command flakes" >> "$HOME/.config/nix/nix.conf"
-fi
-if [ ! -f "$HOME/.config/nixpkgs/config.nix" ]; then
-  echo "{ allowUnfree = true; }" > "$HOME/.config/nixpkgs/config.nix"
-fi
-
-# 3. Install packages
+# 2. Install packages (also provides `stow` on fresh machines)
 if [ "$IS_NIXOS" -eq 1 ]; then
   cat <<EOF
 
@@ -74,22 +66,21 @@ else
   fi
 fi
 
-# 4. Refresh font cache for Nix-installed fonts
+# 3. Refresh font cache for Nix-installed fonts
 if command -v fc-cache >/dev/null 2>&1; then
   fc-cache -f >/dev/null 2>&1 || true
 fi
 
-# 5. Stow dotfiles
+# 4. Symlink all dotfiles (including ~/.config/nix and ~/.config/nixpkgs) via GNU Stow
 if command -v stow >/dev/null 2>&1 && [ -d "$DOTFILES_DIR" ]; then
-  echo "==> Stowing dotfiles from $DOTFILES_DIR..."
+  echo "==> Stowing dotfiles (${STOW_PKGS[*]})..."
   cd "$DOTFILES_DIR"
-  stow -t "$HOME" zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux
-  mkdir -p "$HOME/.local/bin"
-  ln -sf "$DOTFILES_DIR/bin/.local/bin/tmux-sessionizer" "$HOME/.local/bin/tmux-sessionizer"
-  ln -sf "$DOTFILES_DIR/bin/.local/bin/tmux-cht.sh" "$HOME/.local/bin/tmux-cht.sh"
+  stow -t "$HOME" --restow "${STOW_PKGS[@]}"
+else
+  echo "Warning: 'stow' not found or $DOTFILES_DIR missing; run 'stow ${STOW_PKGS[*]}' manually." >&2
 fi
 
-# 6. Bootstrap Doom Emacs
+# 5. Bootstrap Doom Emacs
 if [ ! -d "$HOME/.config/emacs" ] && command -v git >/dev/null 2>&1; then
   echo "==> Cloning Doom Emacs..."
   git clone --depth 1 https://github.com/doomemacs/doomemacs "$HOME/.config/emacs"
@@ -101,9 +92,9 @@ fi
 
 cat <<EOF
 
-==> Nix setup complete!
+==> Nix setup complete! All configs are stowed into ~/.config/nix and ~/.config/nixpkgs.
 Useful commands:
-  • Enter temporary shell without installing: nix-shell $NIX_DIR/shell.nix
-  • Update Nix packages (flake):              cd $NIX_DIR && nix flake update && NIXPKGS_ALLOW_UNFREE=1 nix profile upgrade --impure legion-dotfiles-env
-  • Note on non-NixOS GUI apps (Kitty/i3):    Host OpenGL drivers are used automatically by NixOS; on Arch/Ubuntu/Fedora, keep your host Xorg/i3/kitty or use nixGL if OpenGL apps need GPU passthrough.
+  • Enter temporary shell without installing: nix-shell ~/.config/nix/shell.nix
+  • Update Nix packages (flake):              cd ~/.config/nix && nix flake update && NIXPKGS_ALLOW_UNFREE=1 nix profile upgrade --impure legion-dotfiles-env
+  • Note on non-NixOS GUI apps (Kitty/i3):    Keep host Xorg/i3/kitty or wrap Nix OpenGL apps with nixGL if needed.
 EOF

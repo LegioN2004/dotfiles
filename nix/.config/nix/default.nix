@@ -6,3 +6,4 @@ pkgs.buildEnv {
   paths = import ./packages.nix pkgs;
   pathsToLink = [ "/bin" "/share" "/lib" "/etc" ];
 }
+

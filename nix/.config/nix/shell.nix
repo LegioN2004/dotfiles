@@ -16,3 +16,4 @@ pkgs.mkShell {
     echo "Loaded LegioN2004 Nix shell environment. Type 'exit' to leave."
   '';
 }
+

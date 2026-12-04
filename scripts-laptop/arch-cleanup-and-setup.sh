@@ -125,10 +125,7 @@ yay -S --needed "${AUR_PKGS[@]}"
 if [ -d "$DOTFILES_DIR" ]; then
   echo "==> Stowing dotfiles from $DOTFILES_DIR..."
   cd "$DOTFILES_DIR"
-  stow -t "$HOME" zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux
-  mkdir -p "$HOME/.local/bin"
-  ln -sf "$DOTFILES_DIR/bin/.local/bin/tmux-sessionizer" "$HOME/.local/bin/tmux-sessionizer"
-  ln -sf "$DOTFILES_DIR/bin/.local/bin/tmux-cht.sh" "$HOME/.local/bin/tmux-cht.sh"
+  stow -t "$HOME" --restow zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux nix
 fi
 
 # Prevent D-Bus from auto-launching dunst inside KDE Plasma (i3 launches dunst directly)
