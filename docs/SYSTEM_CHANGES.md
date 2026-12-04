@@ -151,7 +151,8 @@ This document records, in chronological order, the changes made to this `dotfile
   - Added [`nix/`](../nix/README.md) (`packages.nix`, `shell.nix`, `default.nix`, `flake.nix`, `setup-nix.sh`) providing a distro-independent Nix package bundle (`nix profile` / `nix-env`), temporary `nix-shell`, and NixOS `configuration.nix` reuse, plus Nix profile `PATH` guards in `zsh/.zprofile` and `fish/.config/fish/config.fish`.
 - **Why**: Allows reproducing the exact same environment cleanly on a fresh Arch Linux install or across any Linux distribution (including NixOS) without distro-specific package-manager differences.
 
-### 8.11 Full GNU Stow Refactor for `nix/` and `tmux/` Helpers
+### 8.11 Full GNU Stow Refactor for `nix/` and `tmux/` Helpers (`f9dd524`)
+- **Commit**: `f9dd524`
 - **What changed**:
   - Restructured `nix/` into a GNU Stow package (`nix/.config/nix/{nix.conf,packages.nix,shell.nix,default.nix,flake.nix,setup-nix.sh}` + `nix/.config/nixpkgs/config.nix`) and stowed it into `~/.config/nix` and `~/.config/nixpkgs`.
   - Moved `tmux-sessionizer` and `tmux-cht.sh` into `tmux/.local/bin/` and re-stowed `tmux` so `stow tmux` manages `~/.local/bin/tmux-*` alongside `~/.tmux*`, removing manual `ln -sf` calls from `scripts-laptop/arch-cleanup-and-setup.sh` and `nix/.config/nix/setup-nix.sh`.
