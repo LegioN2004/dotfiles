@@ -248,3 +248,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `f76a0b5`
 - **What changed**: Refactored `i3/.config/i3/scripts/clipboard.py` with shared `capture_current_clipboard()` and `prepend_entry()` helpers so `show_menu()` captures the active clipboard item immediately when invoked, in addition to the background `watch_loop()`, and restarted `i3` (`i3-msg restart`) so `exec_always` launched the watcher directly under `i3`.
 - **Why**: `i3-msg reload` does not launch `exec_always` daemons (`i3-msg restart` is required), and capturing on menu open guarantees the current clipboard text or PNG image always appears at the top of Rofi.
+
+### 8.27 Add Clipboard Delete/Clear Shortcuts & Enforce KDE Dark Mode (`f6cb15f`)
+- **Commit**: `f6cb15f`
+- **What changed**: Added `Del` (delete selected entry, tracking deleted/ignored keys in `ignored.json` and clearing matching live X11 clipboard content) and `Shift+Del` (clear clipboard history) keybinds plus a `-mesg` hint bar in `i3/.config/i3/scripts/clipboard.py` (remapped `kb-remove-char-forward` to `Control+d` to avoid `Delete` conflict); added `i3/.config/environment.d/90-kde-dark.conf` (`QT_QPA_PLATFORMTHEME=kde`) and passed `env QT_QPA_PLATFORMTHEME=kde` to Rofi, Dolphin, and Spectacle bindings in `i3/.config/i3/config`.
+- **Why**: Lets you remove or wipe clipboard items directly from `Super+v` Rofi, and ensures KDE/Qt6 apps launched in the live i3 session (whose root `i3` process started before `.xprofile` existed) inherit `QT_QPA_PLATFORMTHEME=kde` and load `KDEPlasmaPlatformTheme6.so` + `kdeglobals` dark colors immediately.
