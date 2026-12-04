@@ -32,7 +32,7 @@ exec --no-startup-id dbus-update-activation-environment --systemd QT_QPA_PLATFOR
 # NetworkManager is the most popular way to manage wireless networks on Linux, and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
 exec --no-startup-id dunst
-exec_always --no-startup-id ~/.config/i3/scripts/clipboard.py watch
+exec_always --no-startup-id sh -c 'pgrep -x vicinae-server >/dev/null || exec env QT_QPA_PLATFORMTHEME=kde vicinae server'
 exec --no-startup-id kitty
 ## Status bar: native i3bar + i3status-rust (commented polybar below)
 # exec_always --no-startup-id ~/.config/polybar/launch.sh
@@ -82,8 +82,8 @@ exec_always xset r rate 300 50
 bindsym $mod+Return exec $term 
 # kill focused window
 bindsym $mod+q kill
-# app launcher (propagate QT_QPA_PLATFORMTHEME=kde immediately even before re-login)
-bindsym $mod+space exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde rofi -show drun -columns 2
+# App launchers: Alt+Space opens Vicinae; Alt+d keeps Rofi available on the side
+bindsym $mod+space exec --no-startup-id vicinae toggle
 bindsym $mod+d exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde rofi -show drun -columns 2
 bindsym $mod+p exec --no-startup-id dmenu_run -i
 ## change focus
@@ -186,8 +186,8 @@ bindsym $mod+n exec redshift -P -O 3000
 bindsym $mod+shift+n exec redshift -x
 ## Screenshots (opens KDE Spectacle UI without taking automatic screenshots)
 bindsym --release Print exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde spectacle -l
-## Clipboard history (KDE Klipper history + i3 session copies via Super+v)
-bindsym $mod2+v exec --no-startup-id ~/.config/i3/scripts/clipboard.py
+## Clipboard history (Vicinae clipboard via Super+v)
+bindsym $mod2+v exec --no-startup-id vicinae cmd launch clipboard:history
 ## alt tab switcher for i3
 # bindsym $mod+Tab exec  ~/ghq/github.com/yoshimoto/i3-alt-tab.py next all
 # bindsym $mod+Shift+Tab exec ~/ghq/github.com/yoshimoto/i3-alt-tab.py all
