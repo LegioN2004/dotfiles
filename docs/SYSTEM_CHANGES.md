@@ -243,3 +243,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `3b43a0a`
 - **What changed**: Upgraded `i3/.config/i3/scripts/clipboard.py` to track both text and `image/png` clipboard items in `~/.local/state/i3-clipboard/` (with Rofi image thumbnail previews and PID-file replacement), switched `i3/.config/i3/config` to `exec_always` for `clipboard.py watch`, added `i3/.xprofile` (`QT_QPA_PLATFORMTHEME=kde`) and `dbus-update-activation-environment --systemd QT_QPA_PLATFORMTHEME=kde` in `i3/config`, and moved `antigravity-ide-flags.conf` into `brave/.config/` and stowed `i3` and `brave`.
 - **Why**: `clipboard.py watch` wasn't running on reload and only tracked text; `QT_QPA_PLATFORMTHEME` was unset in i3wm causing KDE/Qt apps to fall back to light mode despite `kdeglobals` using `CatppuccinMochaSaphhire` / `breezedark`.
+
+### 8.26 Capture Live Clipboard Immediately on `Super+v` Open (`f76a0b5`)
+- **Commit**: `f76a0b5`
+- **What changed**: Refactored `i3/.config/i3/scripts/clipboard.py` with shared `capture_current_clipboard()` and `prepend_entry()` helpers so `show_menu()` captures the active clipboard item immediately when invoked, in addition to the background `watch_loop()`, and restarted `i3` (`i3-msg restart`) so `exec_always` launched the watcher directly under `i3`.
+- **Why**: `i3-msg reload` does not launch `exec_always` daemons (`i3-msg restart` is required), and capturing on menu open guarantees the current clipboard text or PNG image always appears at the top of Rofi.
