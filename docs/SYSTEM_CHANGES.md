@@ -181,7 +181,8 @@ This document records, in chronological order, the changes made to this `dotfile
   - Added `i3status-rust` to `crossInstall.sh`, `nix/.config/nix/packages.nix`, and `README.md`.
 - **Why**: Lightweight, zero-IPC native `i3bar` setup that reloads cleanly with i3 (`$mod+Shift+r`) and matches the Catppuccin Mocha look.
 
-### 8.15 Catppuccin Mocha Floating Pill Islands in Native `i3bar`
+### 8.15 Catppuccin Mocha Floating Pill Islands in Native `i3bar` (`550220c`)
+- **Commit**: `550220c`
 - **What changed**:
   - Enabled `i3bar_command i3bar --transparency`, `#00000000` transparent bar background, `padding 4px 8px`, and Catppuccin Mocha Mauve/Surface workspace pills in `i3/.config/i3/config`.
   - Updated `i3/.config/i3status-rust/config.toml` to wrap each module as a `#1e1e2e` floating rounded pill (`start_separator = "\ue0b6"`, `separator = "\ue0b4 \ue0b6"`, `end_separator = "\ue0b4"`, `separator_bg = "#00000000"`, `separator_fg = "#1e1e2e"`).
