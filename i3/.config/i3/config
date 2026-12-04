@@ -179,7 +179,7 @@ bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ to
 #bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 ## wallpapers stuff
 # bindsym $mod+shift+w exec nitrogen --set-scaled --random ~/Pictures/wallpapers-stuff2/
-bindsym $mod+n exec redshift -P -O 2500
+bindsym $mod+n exec redshift -P -O 3000
 bindsym $mod+shift+n exec redshift -x
 ## Screenshots (opens KDE Spectacle UI without taking automatic screenshots)
 bindsym --release Print exec --no-startup-id spectacle -l
