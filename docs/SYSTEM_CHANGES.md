@@ -198,7 +198,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **What changed**: Updated `i3/.config/i3/config` `assign` rules to route Antigravity IDE (`antigravity-ide`), VS Code (`com.microsoft.VSCode` / `Code`), Zed (`dev.zed.Zed`), Cursor, Windsurf, JetBrains suite (`jetbrains-*`, `idea`), and Sublime Text automatically to `$ws3`, moved browsers (`Brave`, `Firefox`, `Floorp`, `Chrome`) to `$ws2`, and added `dolphin` to `$ws4`.
 - **Why**: Keeps all IDEs pinned to Workspace 3 automatically, matching the macOS `yabai` workspace layout.
 
-### 8.18 i3 Screenshots, `$mod+space` Rofi & Rofi Workspace Apps Launcher
+### 8.18 i3 Screenshots, `$mod+space` Rofi & Rofi Workspace Apps Launcher (`c813bbe`)
+- **Commit**: `c813bbe`
 - **What changed**:
   - Added `i3/.config/i3/scripts/screenshot.sh` (`maim` + `xclip` clipboard copy + `notify-send` + `~/Pictures/Screenshots/`) and wired `Print`, `$mod+Print`, `Shift+Print`, and `Ctrl+*Print` with `--release` in `i3/.config/i3/config`.
   - Changed Rofi launcher binding to `$mod+space` (moving `focus mode_toggle` to `$mod+Shift+t` to avoid conflict).
