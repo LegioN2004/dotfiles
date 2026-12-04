@@ -95,23 +95,48 @@ if pgrep -x "LuLu" >/dev/null 2>&1; then
     fi
 fi
 
-# Kill any lingering Antigravity (agy) processes (matches both `agy` and full-path invocations)
-find_agy_pids() {
-    ps -axo pid=,args= | awk -v self="$$" '$1 != self && $2 ~ /(^|\/)agy$/ { print $1 }'
+# Note: com.objective-see.lulu.extension is a root-owned macOS Network System Extension
+# managed by launchd; an unprivileged Raycast script cannot terminate it (and launchd
+# respawns active SystemExtensions if killed), so only the user-space LuLu menu bar app is quit here.
+
+# Kill any lingering Antigravity (`agy`), Java, or LSP processes (including node/python-wrapped LSPs)
+find_lingering_dev_pids() {
+    ps -u "$USER" -o pid=,ppid=,args= | /usr/bin/awk -v self="$$" -v parent="$PPID" '
+    {
+        pid = $1
+        ppid = $2
+        if (pid == self || pid == parent) next
+
+        cmd = $0
+        sub(/^[[:space:]]*[0-9]+[[:space:]]+[0-9]+[[:space:]]+/, "", cmd)
+
+        # Skip this matcher/script, macOS system daemons, and Raycast itself
+        if (cmd ~ /(^|\/)awk[[:space:]]+-v[[:space:]]+self=/ || cmd ~ /raycast-sleep\.sh/) next
+        if (cmd ~ /^(\/System\/|\/usr\/libexec\/|\/usr\/sbin\/|\/Applications\/Raycast\.app\/)/) next
+
+        if (cmd ~ /(^|[[:space:]\/])(agy|java|jdtls|clangd|rust-analyzer|gopls|pyright|pyright-langserver|basedpyright-langserver|pylsp|ruff-lsp|marksman|emmet-ls|eslint_d|zls|taplo|tinymist|texlab|nil|nixd|solargraph|ruby-lsp|sourcekit-lsp|lua-language-server|vscode-(css|html|json|eslint|markdown)-language-server|[A-Za-z0-9._-]+-(language-server|languageserver|langserver))([[:space:]]|$)/ ||
+            cmd ~ /\/Applications\/Antigravity\.app\// ||
+            cmd ~ /\/\.gemini\/(bin\/agy|antigravity\/)/ ||
+            cmd ~ /language_server_/ ||
+            cmd ~ /\/mason\/packages\/(deno\/deno[[:space:]]+lsp|[^[:space:]]*lsp|[^[:space:]]*language-server)/ ||
+            cmd ~ /(^|[[:space:]\/])(deno[[:space:]]+lsp|ruff[[:space:]]+server)([[:space:]]|$)/) {
+            print pid
+        }
+    }'
 }
 
-agy_pids="$(find_agy_pids || true)"
-if [ -n "$agy_pids" ]; then
-    echo "Stopping agy processes..."
-    echo "$agy_pids" | xargs kill -TERM 2>/dev/null || true
+lingering_pids="$(find_lingering_dev_pids || true)"
+if [ -n "$lingering_pids" ]; then
+    echo "Stopping lingering agy, java, and LSP processes..."
+    echo "$lingering_pids" | xargs kill -TERM 2>/dev/null || true
     for _ in {1..10}; do
-        agy_pids="$(find_agy_pids || true)"
-        [ -z "$agy_pids" ] && break
+        lingering_pids="$(find_lingering_dev_pids || true)"
+        [ -z "$lingering_pids" ] && break
         sleep 0.2
     done
-    agy_pids="$(find_agy_pids || true)"
-    if [ -n "$agy_pids" ]; then
-        echo "$agy_pids" | xargs kill -KILL 2>/dev/null || true
+    lingering_pids="$(find_lingering_dev_pids || true)"
+    if [ -n "$lingering_pids" ]; then
+        echo "$lingering_pids" | xargs kill -KILL 2>/dev/null || true
     fi
 fi
 
