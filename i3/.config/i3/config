@@ -246,7 +246,7 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 ## sxhkd stuff added here spawn stuff with keybinds using mod4 as the launcher mod
-bindsym $mod2+g exec zen-browser
+bindsym $mod2+g exec floorp
 bindsym $mod2+t exec kitty
 bindsym $mod2+f exec dolphin
 bindsym $mod2+r exec kitty -e ranger

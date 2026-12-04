@@ -136,3 +136,9 @@ This document records, in chronological order, the changes made to this `dotfile
   - Updated `zsh/.zshenv` and `fish/.config/fish/config.fish` to normalize `LANG`/`LC_CTYPE` with `.UTF-8` when `LANG` lacks a UTF-8 suffix, and aliased `tmux` to `tmux -u`.
   - Updated live `systemd --user` / D-Bus session environment (`LANG=en_IN.UTF-8`, `LC_CTYPE=en_IN.UTF-8`).
 - **Why**: System `/etc/locale.conf` sets `LANG=en_IN` (without `.UTF-8`), causing `tmux` clients to omit the `UTF-8` flag (`#{client_flags}` lacked `UTF-8`) and replace every multi-byte Nerd Font icon and Powerline glyph (``, ``, ``) with `_`. Adding `.UTF-8` restores `UTF-8` client mode in `tmux` across all sessions.
+
+### 8.9 Browser Cleanup & Floorp Migration
+- **What changed**:
+  - Deleted Waterfox, Zen Browser, and leftover ML4W user-space profiles/caches (~2.8 GB across `~/.waterfox`, `~/Waterfox`, `~/.config/zen`, `~/.cache/{waterfox,zen,yay/waterfox-bin,yay/zen-browser*,awww,cliphist,elephant,ml4w,oh-my-posh,pip,pipx,quickshell,wal}`).
+  - Updated `i3/.config/i3/config` (`$mod2+g` -> `floorp`) and `scripts-laptop/arch-cleanup-and-setup.sh` to remove `waterfox-bin` and `zen-browser-bin`, install `floorp-bin` via `yay`, and prune pacman/yay caches (`pacman -Sc`, `yay -Sc`).
+- **Why**: Replaced unused Waterfox and Zen Browser installations and reclaimed ~2.8 GB of stale browser and ML4W caches.

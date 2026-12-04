@@ -41,6 +41,8 @@ ML4W_REMOVE_PKGS=(
   tumbler
   python-pipx
   python-pip
+  waterfox-bin
+  zen-browser-bin
 )
 
 # Filter to only currently installed packages so pacman -Rns never aborts
@@ -88,12 +90,17 @@ MINIMAL_INSTALL_PKGS=(
 echo "==> Installing minimal i3wm, Emacs, Fish, and CLI packages..."
 sudo pacman -S --needed "${MINIMAL_INSTALL_PKGS[@]}"
 
-# Clean up any leftover orphaned dependencies
+echo "==> Installing Floorp browser from AUR..."
+yay -S --needed floorp-bin
+
+# Clean up any leftover orphaned dependencies and uninstalled package caches
 ORPHANS=$(pacman -Qdtq || true)
 if [ -n "$ORPHANS" ]; then
   echo "==> Removing orphaned dependencies..."
   sudo pacman -Rns $ORPHANS
 fi
+sudo pacman -Sc --noconfirm || true
+yay -Sc --noconfirm || true
 
 # Sync Doom Emacs now that emacs is installed
 if [ -x "$HOME/.config/emacs/bin/doom" ]; then
