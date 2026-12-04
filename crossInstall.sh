@@ -174,6 +174,20 @@ if command -v systemctl >/dev/null 2>&1; then
   systemctl --user mask dunst.service >/dev/null 2>&1 || true
 fi
 
+# Bootstrap Tmux Plugin Manager (TPM) & resurrect plugins
+if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
+  echo "==> Cloning Tmux Plugin Manager (TPM)..."
+  git clone --depth 1 https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+fi
+if [ ! -e "$HOME/.config/tmux/plugins" ]; then
+  mkdir -p "$HOME/.config/tmux"
+  ln -s "$HOME/.tmux/plugins" "$HOME/.config/tmux/plugins"
+fi
+if [ -x "$HOME/.tmux/plugins/tpm/bin/install_plugins" ]; then
+  echo "==> Installing tmux plugins..."
+  TMUX_PLUGIN_MANAGER_PATH="$HOME/.tmux/plugins/" "$HOME/.tmux/plugins/tpm/bin/install_plugins" || true
+fi
+
 # Bootstrap Doom Emacs
 if [ ! -d "$HOME/.config/emacs" ]; then
   echo "==> Cloning Doom Emacs..."
