@@ -11,6 +11,11 @@ set -g fish_greeting ""
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 command -q delta; and set -gx GIT_PAGER delta
+if not string match -qi "*utf-8*" -- "$LANG"; and not string match -qi "*utf8*" -- "$LANG"
+    set -gx LANG (test -n "$LANG"; and echo "$LANG"; or echo "en_IN")".UTF-8"
+end
+set -gx LC_CTYPE "$LANG"
+abbr -a tmux 'tmux -u'
 
 # PATH setup (only append if exists and not already in PATH)
 for p in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin"

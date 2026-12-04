@@ -182,6 +182,7 @@ bindkey -s '\eh' "tmux-sessionizer -s 0\n"
 bindkey -s '\et' "tmux-sessionizer -s 1\n"
 bindkey -s '\en' "tmux-sessionizer -s 2\n"
 bindkey -s '\es' "tmux-sessionizer -s 3\n"
+alias tmux="tmux -u"
 alias cleartmux="tmux clearhist"
 
 # Reload ~/.zshrc across all active interactive zsh shells via `reloadzsh`
