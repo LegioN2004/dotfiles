@@ -144,7 +144,8 @@ This document records, in chronological order, the changes made to this `dotfile
   - Updated `i3/.config/i3/config` (`$mod2+g` -> `floorp`) and `scripts-laptop/arch-cleanup-and-setup.sh` to remove `waterfox-bin` and `zen-browser-bin`, install `floorp-bin` via `yay`, and prune pacman/yay caches (`pacman -Sc`, `yay -Sc`).
 - **Why**: Replaced unused Waterfox and Zen Browser installations and reclaimed ~2.8 GB of stale browser and ML4W caches.
 
-### 8.10 Full Arch Bootstrap Script & Cross-Distro Nix Setup
+### 8.10 Full Arch Bootstrap Script & Cross-Distro Nix Setup (`29da88c`)
+- **Commit**: `29da88c`
 - **What changed**:
   - Rewrote [`scripts-laptop/arch-cleanup-and-setup.sh`](../scripts-laptop/arch-cleanup-and-setup.sh) from a one-time ML4W removal script into a full, idempotent Arch Linux bootstrap script covering all currently used base, shell, editor, dev, i3wm X11, font, repo, and AUR (`yay` + `floorp-bin`, `brave-bin`, `visual-studio-code-bin`, `antigravity-ide`, `localsend-bin`, `freedownloadmanager`) packages, plus Stow, Doom Emacs, and Zsh setup.
   - Added [`nix/`](../nix/README.md) (`packages.nix`, `shell.nix`, `default.nix`, `flake.nix`, `setup-nix.sh`) providing a distro-independent Nix package bundle (`nix profile` / `nix-env`), temporary `nix-shell`, and NixOS `configuration.nix` reuse, plus Nix profile `PATH` guards in `zsh/.zprofile` and `fish/.config/fish/config.fish`.
