@@ -253,3 +253,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `f6cb15f`
 - **What changed**: Added `Del` (delete selected entry, tracking deleted/ignored keys in `ignored.json` and clearing matching live X11 clipboard content) and `Shift+Del` (clear clipboard history) keybinds plus a `-mesg` hint bar in `i3/.config/i3/scripts/clipboard.py` (remapped `kb-remove-char-forward` to `Control+d` to avoid `Delete` conflict); added `i3/.config/environment.d/90-kde-dark.conf` (`QT_QPA_PLATFORMTHEME=kde`) and passed `env QT_QPA_PLATFORMTHEME=kde` to Rofi, Dolphin, and Spectacle bindings in `i3/.config/i3/config`.
 - **Why**: Lets you remove or wipe clipboard items directly from `Super+v` Rofi, and ensures KDE/Qt6 apps launched in the live i3 session (whose root `i3` process started before `.xprofile` existed) inherit `QT_QPA_PLATFORMTHEME=kde` and load `KDEPlasmaPlatformTheme6.so` + `kdeglobals` dark colors immediately.
+
+### 8.28 Switch Launcher & Clipboard to Vicinae (Keep Rofi on Side) (`cec61d8`)
+- **Commit**: `cec61d8`
+- **What changed**: Replaced `clipboard.py watch` startup in `i3/.config/i3/config` with `vicinae server` (with `QT_QPA_PLATFORMTHEME=kde`), rebound `$mod+space` (`Alt+Space`) to `vicinae toggle`, rebound `$mod2+v` (`Super+v`) to `vicinae cmd launch clipboard:history`, kept `$mod+d` (`Alt+d`) bound to Rofi, stopped the background `clipboard.py watch` daemon, and restarted `i3`.
+- **Why**: Uses Vicinae's native launcher and clipboard history UI while keeping Rofi configured and accessible on `$mod+d`.
