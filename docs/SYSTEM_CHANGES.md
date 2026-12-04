@@ -218,3 +218,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `82ab571`
 - **What changed**: Replaced ``/`` glyph caps in `i3/.config/i3/scripts/i3bar-status.py` with uniform-height `#1e1e2e` Catppuccin Mocha badges (`border: #313244`, 1px border, `separator_block_width: 3`) and tightened `i3bar` padding to `3px 6px` (`tray_padding 3`).
 - **Why**: In `i3bar` with vertical padding, font-height `\ue0b6`/`\ue0b4` glyphs rendered shorter than the padded block background, creating protruding side tabs and overly wide gaps. Uniform bordered blocks align cleanly with workspace buttons and keep spacing tight.
+
+### 8.21 Fix `tmux` Session Saving (`tmux-resurrect`, `tmux-continuum`, TPM) (`1b5d30f`)
+- **Commit**: `1b5d30f`
+- **What changed**: Fixed `@ressurect-strategy-nvim` typo to `@resurrect-strategy-nvim 'session'` in `tmux/.tmux.conf`, replaced macOS-only `@continuum-boot 'on'` / `@continuum-boot-options 'iterm'` with `@continuum-restore 'on'`, set `run '~/.tmux/plugins/tpm/tpm'`, installed TPM (`~/.tmux/plugins/tpm`) + plugins (`tmux-resurrect`, `tmux-continuum`, `tmux-sensible`) with `~/.config/tmux/plugins -> ~/.tmux/plugins`, and added TPM/plugin installation to `crossInstall.sh` and `nix/.config/nix/setup-nix.sh`.
+- **Why**: Session saving was broken on Linux because TPM and `tmux-resurrect`/`tmux-continuum` were never installed, and `@ressurect-strategy-nvim` had a typo alongside macOS `iterm` boot options.
