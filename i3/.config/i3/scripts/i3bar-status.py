@@ -11,6 +11,7 @@ import time
 from datetime import datetime
 
 BG = "#1e1e2e"
+BORDER = "#313244"
 TRANS = "#00000000"
 TEXT = "#cdd6f4"
 BLUE = "#89b4fa"
@@ -20,9 +21,6 @@ YELLOW = "#f9e2af"
 PEACH = "#fab387"
 RED = "#f38ba8"
 TEAL = "#94e2d5"
-
-CAP_L = "\ue0b6"
-CAP_R = "\ue0b4"
 
 SHOW_NET_IP = False
 SHOW_MEM_GIB = False
@@ -161,9 +159,19 @@ def get_battery():
 
 def pill(name, text, fg):
     return [
-        {"name": name, "full_text": CAP_L, "color": BG, "background": TRANS, "separator": False, "separator_block_width": 0},
-        {"name": name, "full_text": f" {text} ", "color": fg, "background": BG, "separator": False, "separator_block_width": 0},
-        {"name": name, "full_text": CAP_R, "color": BG, "background": TRANS, "separator": False, "separator_block_width": 6},
+        {
+            "name": name,
+            "full_text": f" {text} ",
+            "color": fg,
+            "background": BG,
+            "border": BORDER,
+            "border_top": 1,
+            "border_bottom": 1,
+            "border_left": 1,
+            "border_right": 1,
+            "separator": False,
+            "separator_block_width": 3,
+        }
     ]
 
 

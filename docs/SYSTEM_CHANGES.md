@@ -213,3 +213,7 @@ This document records, in chronological order, the changes made to this `dotfile
   - Replaced `i3status-rs` (uninstalled) with zero-dependency `i3/.config/i3/scripts/i3bar-status.py` (Python 3 stdlib JSON protocol emitting Catppuccin Mocha floating pill islands with click/scroll controls for `nmcli`, `brightnessctl`, `pactl`/`pavucontrol`), and removed `i3status-rust` from `crossInstall.sh` / `nix/.config/nix/packages.nix` / `i3/.config/i3status-rust/`.
   - Added `i3/.config/i3/scripts/clipboard.py` (background X11 watcher + Rofi picker reading KDE Klipper's `~/.local/share/klipper/history3.sqlite` alongside i3 copies) bound to `$mod2+v` (`Super+v`, matching KDE's `Meta+V`).
 - **Why**: Fixes `status_command not found` immediately without needing extra packages, stops unwanted automatic screenshot files, and brings KDE's clipboard history workflow to i3wm.
+
+### 8.20 Fix `i3bar` Pill Cap Alignment & Tighten Spacing
+- **What changed**: Replaced ``/`` glyph caps in `i3/.config/i3/scripts/i3bar-status.py` with uniform-height `#1e1e2e` Catppuccin Mocha badges (`border: #313244`, 1px border, `separator_block_width: 3`) and tightened `i3bar` padding to `3px 6px` (`tray_padding 3`).
+- **Why**: In `i3bar` with vertical padding, font-height `\ue0b6`/`\ue0b4` glyphs rendered shorter than the padded block background, creating protruding side tabs and overly wide gaps. Uniform bordered blocks align cleanly with workspace buttons and keep spacing tight.
