@@ -228,3 +228,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `e648b53`
 - **What changed**: Initialized the missing `sources/doom+` git submodule (`https://github.com/doomemacs/modules`) in `~/.config/emacs`, ran `doom sync --force` and `doom sync --env` (building all 168 module packages and generating `05-doom-env.load.el` for GUI launches outside interactive shells), and updated `crossInstall.sh` and `nix/.config/nix/setup-nix.sh` to clone Doom Emacs with `--recursive`, initialize `sources/doom+/modules` when missing, and run `doom sync --env`.
 - **Why**: Doom Emacs v3 keeps core modules under the `sources/doom+` submodule, which was empty after a non-recursive shallow clone. Launching `emacs` from Rofi failed on `Unable to find theme file for 'doom-one'` with `&nopath` across all 44 modules.
+
+### 8.23 Harden i3wm Polkit Agent & Screen Locking (`3cd74bb`)
+- **Commit**: `3cd74bb`
+- **What changed**: Enabled `/usr/lib/polkit-kde-authentication-agent-1` autostart in `i3/.config/i3/config`, replaced undefined `$i3lockwall` and bare `i3lock` in `$mode_system` (`l`, `s`, `h`) with `loginctl lock-session` (triggering `xss-lock`), and added `exec_always --no-startup-id sh -c 'xset s 300 5 && xset dpms 300 300 300'` for 5-minute idle blanking/auto-lock.
+- **Why**: Ensures GUI privilege prompts use a Polkit agent, fixes suspend/hibernate locking in `$mode_system`, and enables idle screen locking via `xss-lock` + DPMS.
