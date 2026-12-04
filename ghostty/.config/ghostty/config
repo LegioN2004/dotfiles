@@ -86,3 +86,6 @@ background-opacity = 0.8
 background-blur = 80
 
 confirm-close-surface = false
+
+# Launch/attach tmux only on Ghostty's initial startup tab; new tabs open a plain shell
+initial-command = /bin/zsh -lc 'if command -v tmux >/dev/null 2>&1; then if tmux has-session 2>/dev/null; then tmux attach-session; else tmux new-session; fi; fi; exec "${SHELL:-/bin/zsh}" -li'
