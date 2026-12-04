@@ -233,3 +233,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `3cd74bb`
 - **What changed**: Enabled `/usr/lib/polkit-kde-authentication-agent-1` autostart in `i3/.config/i3/config`, replaced undefined `$i3lockwall` and bare `i3lock` in `$mode_system` (`l`, `s`, `h`) with `loginctl lock-session` (triggering `xss-lock`), and added `exec_always --no-startup-id sh -c 'xset s 300 5 && xset dpms 300 300 300'` for 5-minute idle blanking/auto-lock.
 - **Why**: Ensures GUI privilege prompts use a Polkit agent, fixes suspend/hibernate locking in `$mode_system`, and enables idle screen locking via `xss-lock` + DPMS.
+
+### 8.24 Remove i3 Window Top Bars & Configure Antigravity `kwallet6` Keyring (`2723913`)
+- **Commit**: `2723913`
+- **What changed**: Switched `workspace_layout tabbed` to `workspace_layout default` and added `hide_edge_borders smart` in `i3/.config/i3/config`; created `~/.config/antigravity-ide-flags.conf` with `--password-store=kwallet6`.
+- **Why**: `workspace_layout tabbed` forced i3 to draw a top tab/title bar on every workspace, and `/usr/bin/antigravity-ide` needed `--password-store=kwallet6` to use the unlocked KWallet6 keyring instead of prompting for weaker encryption.
