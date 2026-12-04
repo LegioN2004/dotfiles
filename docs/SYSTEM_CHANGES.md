@@ -238,3 +238,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `2723913`
 - **What changed**: Switched `workspace_layout tabbed` to `workspace_layout default` and added `hide_edge_borders smart` in `i3/.config/i3/config`; created `~/.config/antigravity-ide-flags.conf` with `--password-store=kwallet6`.
 - **Why**: `workspace_layout tabbed` forced i3 to draw a top tab/title bar on every workspace, and `/usr/bin/antigravity-ide` needed `--password-store=kwallet6` to use the unlocked KWallet6 keyring instead of prompting for weaker encryption.
+
+### 8.25 Fix i3 Clipboard Watcher (Text + Images), KDE Dark Mode, & Stow Antigravity Flags (`3b43a0a`)
+- **Commit**: `3b43a0a`
+- **What changed**: Upgraded `i3/.config/i3/scripts/clipboard.py` to track both text and `image/png` clipboard items in `~/.local/state/i3-clipboard/` (with Rofi image thumbnail previews and PID-file replacement), switched `i3/.config/i3/config` to `exec_always` for `clipboard.py watch`, added `i3/.xprofile` (`QT_QPA_PLATFORMTHEME=kde`) and `dbus-update-activation-environment --systemd QT_QPA_PLATFORMTHEME=kde` in `i3/config`, and moved `antigravity-ide-flags.conf` into `brave/.config/` and stowed `i3` and `brave`.
+- **Why**: `clipboard.py watch` wasn't running on reload and only tracked text; `QT_QPA_PLATFORMTHEME` was unset in i3wm causing KDE/Qt apps to fall back to light mode despite `kdeglobals` using `CatppuccinMochaSaphhire` / `breezedark`.
