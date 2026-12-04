@@ -33,7 +33,7 @@ Modular, high-performance dotfiles tailored for Arch / EndeavourOS Linux systems
 
 **Option A — Arch / EndeavourOS (`pacman` + `yay`)**
 
-Run the full Arch bootstrap script [`scripts-laptop/arch-cleanup-and-setup.sh`](./scripts-laptop/arch-cleanup-and-setup.sh), or install manually:
+Run the unified cross-distro bootstrap script [`crossInstall.sh`](./crossInstall.sh) (uses `pacman` + `yay` on Arch/EndeavourOS, or Nix on other distros / with `--nix`), or install manually:
 
 ```bash
 # Core base tools
