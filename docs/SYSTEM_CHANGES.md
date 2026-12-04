@@ -193,6 +193,7 @@ This document records, in chronological order, the changes made to this `dotfile
 - **What changed**: Commented out `glx-no-stencil = true` and changed `"_GTK_FRAME_EXTENTS@:c"` to `"_GTK_FRAME_EXTENTS@"` in `picom/.config/picom/picom.conf.main`.
 - **Why**: `picom 13-2` deprecated `glx-no-stencil` and the `:c` target type specifier, causing startup warnings/errors in i3.
 
-### 8.17 Automatic Workspace 3 Routing for Antigravity & IDEs
+### 8.17 Automatic Workspace 3 Routing for Antigravity & IDEs (`8649376`)
+- **Commit**: `8649376`
 - **What changed**: Updated `i3/.config/i3/config` `assign` rules to route Antigravity IDE (`antigravity-ide`), VS Code (`com.microsoft.VSCode` / `Code`), Zed (`dev.zed.Zed`), Cursor, Windsurf, JetBrains suite (`jetbrains-*`, `idea`), and Sublime Text automatically to `$ws3`, moved browsers (`Brave`, `Firefox`, `Floorp`, `Chrome`) to `$ws2`, and added `dolphin` to `$ws4`.
 - **Why**: Keeps all IDEs pinned to Workspace 3 automatically, matching the macOS `yabai` workspace layout.
