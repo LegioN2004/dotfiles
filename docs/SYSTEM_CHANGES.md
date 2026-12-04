@@ -173,7 +173,8 @@ This document records, in chronological order, the changes made to this `dotfile
   - Created Stow-managed `brave/.config/brave-flags.conf` and `brave/.config/brave-origin-flags.conf` with `--password-store=kwallet6` (stowed into `~/.config/`), and added `kwallet-pam` + `brave` Stow package to `crossInstall.sh` and `setup-nix.sh`.
 - **Why**: Without `/usr/lib/pam_kwallet_init` and `--password-store=kwallet6`, Chromium/Brave falls back to a different encryption backend in i3wm than KDE Plasma, invalidating Google session cookies when switching between sessions.
 
-### 8.14 Native `i3bar` + `i3status-rust` Status Bar
+### 8.14 Native `i3bar` + `i3status-rust` Status Bar (`a1dd167`)
+- **Commit**: `a1dd167`
 - **What changed**:
   - Added Stow-managed `i3/.config/i3status-rust/config.toml` with a Catppuccin Mocha theme (`plain` + color overrides), FontAwesome/Nerd Font icons, Wi-Fi/wired network (`net`), CPU, memory, thermal sensor, `amdgpu_bl1` backlight (`brightnessctl` scroll), PipeWire sound (`pavucontrol` right-click), `BAT0` battery, and date/time.
   - Switched `i3/.config/i3/config` from `polybar/launch.sh` to native `i3bar` (`status_command i3status-rs ~/.config/i3status-rust/config.toml`) with matching Catppuccin Mocha workspace colors.
