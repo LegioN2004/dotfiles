@@ -118,8 +118,8 @@ This document records, in chronological order, the major changes made to this `d
 
 ### 8.7 Kitty Wayland/KWin Background Blur & Default Zsh Shell (Kitty, Tmux, Antigravity IDE)
 - **What changed**:
-  - Updated `kitty/.config/kitty/kitty.conf` to set `background_opacity 0.78`, `background_blur 32`, `font_family JetBrainsMono Nerd Font`, and `shell zsh`.
-  - Updated `tmux/.tmux.conf` to set `set -g default-shell /usr/bin/zsh`.
+  - Updated `kitty/.config/kitty/kitty.conf` to set `background_opacity 0.78`, `background_blur 32`, `font_family JetBrainsMono Nerd Font`, `shell zsh`, and removed the broken `symbol_map ... Symbols Nerd Font Mono` rule (which resolved to `Noto Sans Mono` on Arch Linux and turned Nerd Font / tmux Powerline glyphs into `_`).
+  - Updated `tmux/.tmux.conf` to set `set -g default-shell /usr/bin/zsh` and guard TPM's path (`~/.tmux/plugins/tpm/tpm`) instead of hardcoded macOS `/Users/milinda/...`.
   - Updated `~/.config/Antigravity IDE/User/settings.json` to use `JetBrainsMono Nerd Font` and `"terminal.integrated.defaultProfile.linux": "zsh"`.
   - Updated `systemd --user` / D-Bus session environment `SHELL=/usr/bin/zsh`.
 - **Why**: Transparent Kitty (`0.7`) without compositor blur made text hard to read on KDE Plasma Wayland (`kwin_wayland`), and the active Plasma session still carried `SHELL=/bin/bash` from before `chsh`, causing Kitty and Tmux to spawn Bash until explicitly configured.
