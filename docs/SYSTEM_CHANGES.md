@@ -128,3 +128,11 @@ This document records, in chronological order, the changes made to this `dotfile
   - `7826ee9`: Added `set -g default-shell /usr/bin/zsh` to `tmux/.tmux.conf`.
   - `1c14707`: Removed broken `symbol_map ... Symbols Nerd Font Mono` in `kitty/.config/kitty/kitty.conf` (which matched `NotoSansMono-Regular.ttf` in fontconfig and turned Nerd Font / tmux Powerline glyphs into `_`) and guarded TPM path (`~/.tmux/plugins/tpm/tpm`) in `tmux/.tmux.conf`.
 - **Why**: Transparent Kitty (`0.7`) without compositor blur made text hard to read on KDE Plasma Wayland (`kwin_wayland`), the active Plasma session still carried `SHELL=/bin/bash` from before `chsh`, and the mismatched `symbol_map` broke `eza` and `tmux` Powerline glyphs.
+
+### 8.8 Tmux UTF-8 Locale Fix (`391dee7`)
+- **Commit**: `391dee7`
+- **What changed**:
+  - Added `env LANG=en_IN.UTF-8` and `env LC_CTYPE=en_IN.UTF-8` to `kitty/.config/kitty/kitty.conf`.
+  - Updated `zsh/.zshenv` and `fish/.config/fish/config.fish` to normalize `LANG`/`LC_CTYPE` with `.UTF-8` when `LANG` lacks a UTF-8 suffix, and aliased `tmux` to `tmux -u`.
+  - Updated live `systemd --user` / D-Bus session environment (`LANG=en_IN.UTF-8`, `LC_CTYPE=en_IN.UTF-8`).
+- **Why**: System `/etc/locale.conf` sets `LANG=en_IN` (without `.UTF-8`), causing `tmux` clients to omit the `UTF-8` flag (`#{client_flags}` lacked `UTF-8`) and replace every multi-byte Nerd Font icon and Powerline glyph (``, ``, ``) with `_`. Adding `.UTF-8` restores `UTF-8` client mode in `tmux` across all sessions.
