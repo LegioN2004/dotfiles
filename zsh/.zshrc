@@ -140,10 +140,10 @@ bindkey -s '\es' "tmux-sessionizer -s 3\n"
 # tmux alias
 alias cleartmux="tmux clearhist"
 
-# Auto-attach to existing tmux session on Ghostty/Herdr startup (once per shell)
+# Auto-attach to existing tmux session on Herdr startup (Ghostty handles initial tab via initial-command)
 if [[ -z "$_TMUX_AUTO_ATTACHED" ]]; then
   typeset -g _TMUX_AUTO_ATTACHED=1
-  if [[ -z "$TMUX" ]] && [[ "$TERM_PROGRAM" == "ghostty" || "$TERM_PROGRAM" == "herdr" ]] && [[ -t 0 ]] && [[ -z "$VSCODE_PID" ]] && [[ -z "$ANTIGRAVITY_PID" ]]; then
+  if [[ -z "$TMUX" ]] && [[ "$TERM_PROGRAM" == "herdr" ]] && [[ -t 0 ]] && [[ -z "$VSCODE_PID" ]] && [[ -z "$ANTIGRAVITY_PID" ]]; then
     if tmux has-session 2>/dev/null; then
       tmux attach-session 2>/dev/null
     fi
