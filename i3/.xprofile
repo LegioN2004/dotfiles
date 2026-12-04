@@ -1,0 +1,4 @@
+# Ensure Qt/KDE apps use KDE's dark theme (kdeglobals) when running i3wm
+if [ "$XDG_CURRENT_DESKTOP" = "i3" ] || [ "$XDG_SESSION_DESKTOP" = "i3" ]; then
+  export QT_QPA_PLATFORMTHEME=kde
+fi
