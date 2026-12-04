@@ -165,7 +165,8 @@ This document records, in chronological order, the changes made to this `dotfile
   - Removed the temporary `scripts-laptop/arch-cleanup-and-setup.sh` script and updated [`README.md`](../README.md).
 - **Why**: `crossInstall.sh` at the repo root is the canonical cross-distro entry point rather than maintaining a duplicate setup script in `scripts-laptop/`.
 
-### 8.13 Shared KWallet6 Auto-Unlock Across KDE Plasma & i3wm
+### 8.13 Shared KWallet6 Auto-Unlock Across KDE Plasma & i3wm (`85e5550`)
+- **Commit**: `85e5550`
 - **What changed**:
   - Verified `kwallet-pam` (`6.8.3-1`), `/usr/lib/pam_kwallet_init`, `/usr/bin/socat`, and SDDM's `/etc/pam.d/sddm` (`pam_kwallet5.so` auth + session `auto_start`).
   - Backed up `~/.config/i3/config` to `~/.local/state/i3-config.bak-20261204` and added `exec --no-startup-id /usr/lib/pam_kwallet_init` before browser startup in `i3/.config/i3/config`.
