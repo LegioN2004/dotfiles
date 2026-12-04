@@ -138,8 +138,35 @@
 (add-hook 'window-size-change-functions #'+vterm-zero-padding-h -10)
 (+vterm-zero-padding-h)
 
+(defun +vterm/toggle-bottom (arg)
+  "Toggle `vterm' popup horizontally along the bottom edge.
+If currently open on another side (e.g. the right sidebar), move it to the bottom.
+With prefix ARG, recreate the vterm buffer in the current project root."
+  (interactive "P")
+  ;; Ensure `vterm' and its `(after! vterm (set-popup-rule! ...))' run before let-binding
+  ;; `display-buffer-alist', otherwise `set-popup-rule!' overwrites the let-bound value.
+  (require 'vterm)
+  (let* ((buffer-name (format "*doom:vterm-popup:%s*"
+                              (if (bound-and-true-p persp-mode)
+                                  (safe-persp-name (get-current-persp))
+                                "main")))
+         (win (get-buffer-window buffer-name)))
+    (if (and (not arg) win (eq (window-parameter win 'window-side) 'bottom))
+        (delete-window win)
+      (when (window-live-p win)
+        (delete-window win))
+      (let ((display-buffer-alist
+             (cons (+popup-make-rule "^\\*\\(?:doom:\\)?vterm"
+                                     '(:side bottom :size 0.35 :vslot -5
+                                       :select t :modeline nil :quit nil :ttl nil))
+                   display-buffer-alist)))
+        (+vterm/toggle arg)))))
+
+(map! :leader
+      :desc "Toggle vterm (bottom)" "o h" #'+vterm/toggle-bottom)
+
 (after! vterm
-  (set-popup-rule! "^\\*\\(?:doom:\\)?vterm" :size 0.35 :vslot -5 :select t :modeline nil :quit nil :ttl nil))
+  (set-popup-rule! "^\\*\\(?:doom:\\)?vterm" :side 'right :size 0.4 :vslot -5 :select t :modeline nil :quit nil :ttl nil))
 
 ;; Java LSP (`lsp-java` + Eclipse JDT.LS)
 ;; JDT.LS 1.57+ requires Java 21+ to launch the server, while system `java` is 17.
