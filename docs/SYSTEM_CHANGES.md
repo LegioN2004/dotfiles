@@ -223,3 +223,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `1b5d30f`
 - **What changed**: Fixed `@ressurect-strategy-nvim` typo to `@resurrect-strategy-nvim 'session'` in `tmux/.tmux.conf`, replaced macOS-only `@continuum-boot 'on'` / `@continuum-boot-options 'iterm'` with `@continuum-restore 'on'`, set `run '~/.tmux/plugins/tpm/tpm'`, installed TPM (`~/.tmux/plugins/tpm`) + plugins (`tmux-resurrect`, `tmux-continuum`, `tmux-sensible`) with `~/.config/tmux/plugins -> ~/.tmux/plugins`, and added TPM/plugin installation to `crossInstall.sh` and `nix/.config/nix/setup-nix.sh`.
 - **Why**: Session saving was broken on Linux because TPM and `tmux-resurrect`/`tmux-continuum` were never installed, and `@ressurect-strategy-nvim` had a typo alongside macOS `iterm` boot options.
+
+### 8.22 Fix Doom Emacs Modules Submodule & Rofi GUI Launch (`e648b53`)
+- **Commit**: `e648b53`
+- **What changed**: Initialized the missing `sources/doom+` git submodule (`https://github.com/doomemacs/modules`) in `~/.config/emacs`, ran `doom sync --force` and `doom sync --env` (building all 168 module packages and generating `05-doom-env.load.el` for GUI launches outside interactive shells), and updated `crossInstall.sh` and `nix/.config/nix/setup-nix.sh` to clone Doom Emacs with `--recursive`, initialize `sources/doom+/modules` when missing, and run `doom sync --env`.
+- **Why**: Doom Emacs v3 keeps core modules under the `sources/doom+` submodule, which was empty after a non-recursive shallow clone. Launching `emacs` from Rofi failed on `Unable to find theme file for 'doom-one'` with `&nopath` across all 44 modules.
