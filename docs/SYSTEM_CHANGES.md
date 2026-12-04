@@ -390,7 +390,7 @@ git -C ~/dotfiles checkout ede4b0d~1 -- raycast/.local/bin/raycast-sleep.sh
 * **`doom/.config/doom/config.el`**:
   - Removed left/right popup margins (`(setq +popup-margin-width nil)`), set `(setq window-resize-pixelwise nil)`, zeroed `internal-border-width` (`default-frame-alist` and live frames), and guarded recursive resizes with `+vterm--adjusting-p`.
   - Added `+vterm-zero-padding-h` (calling `+vterm--apply-zero-padding`) on `+popup-create-window-hook` (depth `90`, overriding `+popup-adjust-fringes-h`), `vterm-mode-hook` (depth `90`), and `window-size-change-functions` (depth `-10`): sets 1px left/right fringes (`window-max-chars-per-line` requires both non-zero with `overflow-newline-into-fringe` to avoid losing a right-hand text column), zero margins, and trims remainder pixels below `(frame-char-height)` from bottom `vterm` windows.
-  - Added a 35% persistent bottom popup rule matching both `*vterm*` and `*doom:vterm-popup*`.
+  - Changed default `vterm` popup (`SPC o t` / `*doom:vterm-popup*`) to a persistent 40% right sidebar (`:side 'right :size 0.4`) like VS Code's right panel, and added `+vterm/toggle-bottom` on `SPC o h` (35% horizontal bottom split, moving from right to bottom seamlessly without creating a prefix conflict with `SPC o t`).
 
 ### How to Revert
 1. Remove the zero-padding / `vterm` settings from `doom/.config/doom/config.el`.
