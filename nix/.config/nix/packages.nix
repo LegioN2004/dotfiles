@@ -74,7 +74,6 @@ in
   # i3wm & X11 / Desktop Utilities
   i3
   i3lock
-  i3status-rust
   xss-lock
   polybar
   picom
