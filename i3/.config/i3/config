@@ -300,16 +300,14 @@ set $ws9 "9"
 set $ws10 "10"
 
 # assining apps to individual workspaces
-#following 3 lines are custom
+# Workspace 1: Terminals
 assign [class="kitty"] $ws1
-assign [class="Brave-browser"] $ws2
-# assign [class="Min"] $ws3
-# assign [class="xfce4-terminal"] $ws3
-assign [class="Thunar"] $ws4
-assign [class="nautilus"] $ws4
-assign [class="pcmanfm"] $ws4
-assign [class="firefox"] $ws3
-assign [class="Google-chrome"] $ws3
+# Workspace 2: Browsers
+assign [class="(?i)^(brave-browser|brave-origin|firefox|floorp|google-chrome)$"] $ws2
+# Workspace 3: IDEs & Code Editors
+assign [class="(?i)(antigravity|com\.microsoft\.vscode|^code(-oss)?$|dev\.zed\.zed|^zed$|cursor|windsurf|jetbrains-.*|^idea$|sublime_text|^subl$)"] $ws3
+# Workspace 4: File Managers
+assign [class="(?i)^(dolphin|thunar|pcmanfm)$"] $ws4
 assign [class="Github-desktop"] $ws5
 assign [class="Protonvpn"] $ws5
 assign [class="Sysmontask"] $ws5
@@ -319,9 +317,6 @@ assign [class="vlc"] $ws6
 assign [class="obs"] $ws6
 # assign [class="neovide"] $ws7
 assign [class="Emacs"] $ws7
-assign [class="code"] $ws8
-# assign [class="Subl"] $ws8
-assign [class="idea"] $ws8
 assign [class="TelegramDesktop"] $ws9
 assign [class="discord"] $ws9
 assign [class="kdenlive"] $ws9
