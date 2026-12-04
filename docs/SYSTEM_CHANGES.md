@@ -206,7 +206,8 @@ This document records, in chronological order, the changes made to this `dotfile
   - Removed automatic browser startup (`exec --no-startup-id brave`) from `i3/.config/i3/config` and added Stow-managed `i3/.config/i3/scripts/start-workspace.sh` + `i3/.local/share/applications/workspace-apps.desktop` (**Start Workspace Apps** in Rofi) to launch `kitty`, `brave-origin`, and `emacs` on demand.
 - **Why**: Prevents X11 keygrab races on `Print`, matches `$mod+space` launcher muscle memory, and avoids auto-opening a browser until triggered from Rofi.
 
-### 8.19 Spectacle Screenshot UI, Zero-Dependency `i3bar` Pill Status & KDE Klipper Clipboard in i3
+### 8.19 Spectacle Screenshot UI, Zero-Dependency `i3bar` Pill Status & KDE Klipper Clipboard in i3 (`602ef3b`)
+- **Commit**: `602ef3b`
 - **What changed**:
   - Replaced `maim` auto-screenshot script (`screenshot.sh` removed) with `bindsym --release Print exec --no-startup-id spectacle -l` so Spectacle's interactive UI opens without auto-saving screenshots.
   - Replaced `i3status-rs` (uninstalled) with zero-dependency `i3/.config/i3/scripts/i3bar-status.py` (Python 3 stdlib JSON protocol emitting Catppuccin Mocha floating pill islands with click/scroll controls for `nmcli`, `brightnessctl`, `pactl`/`pavucontrol`), and removed `i3status-rust` from `crossInstall.sh` / `nix/.config/nix/packages.nix` / `i3/.config/i3status-rust/`.
