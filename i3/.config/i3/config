@@ -39,6 +39,8 @@ exec --no-startup-id kitty
 font pango:JetBrainsMono Nerd Font 9
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the screen before suspend. Use loginctl lock-session to lock your screen.
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -i ~/dotfiles/assets/wallpapers/wall_editied.jpg --nofork
+# Idle screen blanking & auto-lock after 5 minutes (300s) via xss-lock + DPMS
+exec_always --no-startup-id sh -c 'xset s 300 5 && xset dpms 300 300 300'
 # script for changing wallpapers randomly from dotfiles wallpapers
 exec --no-startup-id ~/dotfiles/watch
 # master stack layout python script
@@ -51,8 +53,8 @@ exec_always --no-startup-id xinput set-prop "ETPS/2 Elantech Touchpad" "libinput
 exec_always --no-startup-id xinput set-prop "ETPS/2 Elantech Touchpad" "libinput Natural Scrolling Enabled" 1
 ## sxhkd autostart,  probably won't ever need this, since I can set more bindings with more mod keys by defining them at startup
 # exec_always sxhkd -c ~/.config/sxhkd/sxhkdrc
-# gnome's authorization agent to mount drives and adding passwords whenever required
-# exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+# KDE Polkit authentication agent for GUI privilege elevation prompts
+exec --no-startup-id /usr/lib/polkit-kde-authentication-agent-1
 # keyboard repeat delay in ms
 exec_always xset r rate 300 50
 # drop down terminal F12
@@ -204,10 +206,10 @@ bindsym $mod+minus scratchpad show; move position center
 ## mode_system for these following power options using a binding
 set $mode_system System (l) lock, (e) logout, (s) suspend, (h) hibernate, (r) reboot, (p) poweroff
 mode "$mode_system" {
-    bindsym l exec --no-startup-id i3lock, mode "default"
+    bindsym l exec --no-startup-id loginctl lock-session, mode "default"
     bindsym e exec --no-startup-id i3-msg exit, mode "default"
-    bindsym s exec --no-startup-id $i3lockwall && systemctl suspend, mode "default"
-    bindsym h exec --no-startup-id $i3lockwall && systemctl hibernate, mode "default"
+    bindsym s exec --no-startup-id loginctl lock-session && systemctl suspend, mode "default"
+    bindsym h exec --no-startup-id loginctl lock-session && systemctl hibernate, mode "default"
     bindsym r exec --no-startup-id systemctl reboot, mode "default"
     bindsym p exec --no-startup-id systemctl poweroff , mode "default"
 
