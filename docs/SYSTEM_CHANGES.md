@@ -164,3 +164,10 @@ This document records, in chronological order, the changes made to this `dotfile
   - Rewrote root [`crossInstall.sh`](../crossInstall.sh) with the full Arch (`pacman` + `yay`) bootstrap, Stow linking, Doom Emacs setup, and Zsh setup, plus `--nix` / automatic non-Arch fallback to [`nix/.config/nix/setup-nix.sh`](../nix/.config/nix/setup-nix.sh).
   - Removed the temporary `scripts-laptop/arch-cleanup-and-setup.sh` script and updated [`README.md`](../README.md).
 - **Why**: `crossInstall.sh` at the repo root is the canonical cross-distro entry point rather than maintaining a duplicate setup script in `scripts-laptop/`.
+
+### 8.13 Shared KWallet6 Auto-Unlock Across KDE Plasma & i3wm
+- **What changed**:
+  - Verified `kwallet-pam` (`6.8.3-1`), `/usr/lib/pam_kwallet_init`, `/usr/bin/socat`, and SDDM's `/etc/pam.d/sddm` (`pam_kwallet5.so` auth + session `auto_start`).
+  - Backed up `~/.config/i3/config` to `~/.local/state/i3-config.bak-20261204` and added `exec --no-startup-id /usr/lib/pam_kwallet_init` before browser startup in `i3/.config/i3/config`.
+  - Created Stow-managed `brave/.config/brave-flags.conf` and `brave/.config/brave-origin-flags.conf` with `--password-store=kwallet6` (stowed into `~/.config/`), and added `kwallet-pam` + `brave` Stow package to `crossInstall.sh` and `setup-nix.sh`.
+- **Why**: Without `/usr/lib/pam_kwallet_init` and `--password-store=kwallet6`, Chromium/Brave falls back to a different encryption backend in i3wm than KDE Plasma, invalidating Google session cookies when switching between sessions.

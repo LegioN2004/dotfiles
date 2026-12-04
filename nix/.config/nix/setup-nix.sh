@@ -8,7 +8,7 @@ set -euo pipefail
 
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
 NIX_DIR="$DOTFILES_DIR/nix/.config/nix"
-STOW_PKGS=(zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux nix)
+STOW_PKGS=(zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux nix brave)
 
 echo "==> Checking environment..."
 if [ -f /etc/NIXOS ]; then

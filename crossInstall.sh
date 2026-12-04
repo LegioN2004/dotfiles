@@ -13,7 +13,7 @@ set -euo pipefail
 #   ./crossInstall.sh --arch   # Force Arch pacman+yay setup
 
 DOTFILES_DIR="${DOTFILES_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
-STOW_PKGS=(zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux nix)
+STOW_PKGS=(zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux nix brave)
 
 MODE="auto"
 for arg in "$@"; do
@@ -114,6 +114,7 @@ I3_X11_PKGS=(
   nm-connection-editor
   python-i3ipc
   pavucontrol
+  kwallet-pam
 )
 
 FONT_PKGS=(

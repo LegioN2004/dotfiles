@@ -26,6 +26,8 @@ floating_modifier $mod
 #start a terminal
 set $term kitty
 ## start at startup the following
+# Unlock KDE Wallet (KWallet) from SDDM PAM credentials before launching browsers
+exec --no-startup-id /usr/lib/pam_kwallet_init
 # NetworkManager is the most popular way to manage wireless networks on Linux, and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
 exec --no-startup-id dunst
