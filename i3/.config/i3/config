@@ -350,24 +350,26 @@ client.urgent           $urgent-bg-color    $urgent-bg-color   $text-color      
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
 for_window [title=".*"] title_format | %title
-# Native i3bar + i3status-rust (Catppuccin Mocha)
+# Native i3bar + i3status-rust (Catppuccin Mocha Floating Pill Islands)
 bar {
+    i3bar_command i3bar --transparency
     status_command i3status-rs ~/.config/i3status-rust/config.toml
     position top
+    padding 4px 8px
     tray_output primary
-    tray_padding 2
+    tray_padding 4
     font pango:JetBrainsMono Nerd Font 9.5
     separator_symbol " "
 
     colors {
-        background #1e1e2e
+        background #00000000
         statusline #cdd6f4
-        separator  #45475a
+        separator  #00000000
 
         #                  border  backgr. text
-        focused_workspace  #cba6f7 #313244 #cdd6f4
-        active_workspace   #45475a #1e1e2e #cdd6f4
-        inactive_workspace #1e1e2e #1e1e2e #6c7086
+        focused_workspace  #cba6f7 #cba6f7 #1e1e2e
+        active_workspace   #45475a #313244 #cdd6f4
+        inactive_workspace #1e1e2e #1e1e2e #9399b2
         urgent_workspace   #f38ba8 #f38ba8 #1e1e2e
         binding_mode       #f9e2af #f9e2af #1e1e2e
     }

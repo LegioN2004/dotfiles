@@ -1,5 +1,5 @@
-# i3status-rust configuration (Catppuccin Mocha, tailored for AMD laptop)
-# Docs: https://github.com/greshake/i3status-rust/blob/master/doc/blocks.md
+# i3status-rust configuration — Catppuccin Mocha Floating Pill Islands
+# Paired with `i3bar_command i3bar --transparency` in ~/.config/i3/config
 
 icons_format = "{icon}"
 
@@ -7,6 +7,7 @@ icons_format = "{icon}"
 theme = "plain"
 
 [theme.overrides]
+# All pills share Base (#1e1e2e) background so rounded caps blend cleanly over transparent i3bar
 idle_bg = "#1e1e2e"
 idle_fg = "#cdd6f4"
 info_bg = "#1e1e2e"
@@ -19,9 +20,13 @@ critical_bg = "#1e1e2e"
 critical_fg = "#f38ba8"
 alternating_tint_bg = "#1e1e2e"
 alternating_tint_fg = "#1e1e2e"
-separator = " │ "
-separator_bg = "#1e1e2e"
-separator_fg = "#45475a"
+
+# Rounded pill caps (U+E0B6 / U+E0B4) over transparent gap
+start_separator = "\ue0b6"
+end_separator = "\ue0b4"
+separator = "\ue0b4 \ue0b6"
+separator_bg = "#00000000"
+separator_fg = "#1e1e2e"
 
 [icons]
 icons = "awesome6"
