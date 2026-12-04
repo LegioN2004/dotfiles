@@ -97,11 +97,14 @@ fi
 # 6. Bootstrap Doom Emacs
 if [ ! -d "$HOME/.config/emacs" ] && command -v git >/dev/null 2>&1; then
   echo "==> Cloning Doom Emacs..."
-  git clone --depth 1 https://github.com/doomemacs/doomemacs "$HOME/.config/emacs"
+  git clone --depth 1 --recursive https://github.com/doomemacs/doomemacs "$HOME/.config/emacs"
+elif [ -d "$HOME/.config/emacs/.git" ] && [ ! -d "$HOME/.config/emacs/sources/doom+/modules" ] && command -v git >/dev/null 2>&1; then
+  echo "==> Initializing Doom Emacs modules submodule..."
+  git -C "$HOME/.config/emacs" submodule update --init --recursive --depth 1 || true
 fi
 if [ -x "$HOME/.config/emacs/bin/doom" ] && command -v emacs >/dev/null 2>&1; then
-  echo "==> Running doom sync..."
-  "$HOME/.config/emacs/bin/doom" sync
+  echo "==> Running doom sync --env..."
+  "$HOME/.config/emacs/bin/doom" sync --env
 fi
 
 cat <<EOF
