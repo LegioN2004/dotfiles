@@ -1,4 +1,5 @@
-# Ensure PATH includes user binaries
+# Ensure PATH includes user binaries (global unique flag so reloads preserve PATH)
+typeset -gU path
 export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
 # History Configuration
@@ -24,25 +25,52 @@ fi
 # Load Git Aliases (Standalone, 100% compatible with Oh My Zsh git plugin)
 [ -f "$HOME/.zsh_git_aliases" ] && source "$HOME/.zsh_git_aliases"
 
+# Optional: Load autosuggestions & syntax-highlighting if installed
+[ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
 # User Aliases
-alias zshconfig="nvim ~/.zshrc"
+alias zshconfig="nvim ~/dotfiles/zsh/.zshrc"
+alias fishconfig="nvim ~/dotfiles/fish/.config/fish/config.fish"
+alias nvimconfig="nvim ~/dotfiles/nvim/.config/nvim/init.lua"
+alias doomconfig="nvim ~/dotfiles/doom/.config/doom/config.el"
+alias tmuxconfig="nvim ~/dotfiles/tmux/.tmux.conf"
 alias sshconfig="nvim ~/.ssh/config"
 alias sourcez="source ~/.zshrc"
 alias v="nvim"
-alias nv="neovide"
 alias icogni-zsh="fc -p"
 
-alias projs='cd "$(fd . --type directory -d=5 ~/ghq/ 2>/dev/null | fzf)"'
-alias allFolders="cd (fd . --type directory -d=3 ~ 2>/dev/null | fzf)"
-alias folders="cd (fd --type directory -d=3 2>/dev/null | fzf)"
-alias ff="nvim (fzf)"
+projs() {
+  local target
+  target="$(fd . --type directory -d=5 ~/ghq/ 2>/dev/null | fzf)"
+  [ -n "$target" ] && cd "$target"
+}
+allFolders() {
+  local target
+  target="$(fd . --type directory -d=3 ~ 2>/dev/null | fzf)"
+  [ -n "$target" ] && cd "$target"
+}
+folders() {
+  local target
+  target="$(fd --type directory -d=3 2>/dev/null | fzf)"
+  [ -n "$target" ] && cd "$target"
+}
+ff() {
+  local target
+  target="$(fzf)"
+  [ -n "$target" ] && nvim "$target"
+}
 
-# eza aliases
-alias ll="eza -al --color=always --group-directories-first --icons"
-alias la="eza -l --color=always --group-directories-first --icons"
-alias lt="eza -aT --color=always --group-directories-first --icons"
-alias l="eza -lah --color=always --group-directories-first --icons"
-alias tree="eza --tree -g"
+# eza aliases (only if eza is installed)
+if command -v eza >/dev/null 2>&1; then
+  alias ls="eza -aG --color=always --group-directories-first --icons"
+  alias ll="eza -al --color=always --group-directories-first --icons"
+  alias la="eza -l --color=always --group-directories-first --icons"
+  alias lt="eza -aT --color=always --group-directories-first --icons"
+  alias l="eza -lah --color=always --group-directories-first --icons"
+  alias tree="eza --tree -g"
+  alias lr="eza -aR --color=always --group-directories-first --icons"
+fi
 alias srcvenv="source venv/bin/activate"
 
 # rust aliases
@@ -51,14 +79,11 @@ alias cr="cargo run"
 # Linux Desktop & Window Manager Configs
 alias kittyconfig="nvim ~/dotfiles/kitty/.config/kitty/kitty.conf"
 alias i3config="nvim ~/dotfiles/i3/.config/i3/config"
-alias hyprlconfig="nvim ~/dotfiles/hyprland/.config/hypr/hyprland.conf"
-alias waybarconf="nvim ~/dotfiles/waybar/.config/waybar/config"
-alias polybarconfig="nvim ~/dotfiles/polybar/.config/polybar/config"
-alias picomconfig="nvim ~/dotfiles/picom/.config/picom/picom.conf"
+alias polybarconfig="nvim ~/dotfiles/polybar/.config/polybar/config.ini"
+alias picomconfig="nvim ~/dotfiles/picom/.config/picom/picom.conf.main"
 alias sxhkdrc="nvim ~/dotfiles/sxhkd/.config/sxhkd/sxhkdrc"
 alias tlpconfig="sudo nvim /etc/tlp.conf"
-alias grimblast="~/dotfiles/hyprland/.config/hypr/scripts/grimblast"
-alias ex="nautilus &"
+alias ex="dolphin &"
 
 # Linux System & Power Management
 alias sus="systemctl suspend"
@@ -101,15 +126,19 @@ fi
 export BUN_INSTALL="$HOME/.bun"
 [ -d "$BUN_INSTALL/bin" ] && export PATH="$BUN_INSTALL/bin:$PATH"
 
-# select fzf to work in zsh
-source <(fzf --zsh)
+# fzf keybindings & completion
+command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
 
-# select pure as the prompt style
-autoload -U promptinit; promptinit
-prompt pure
+# Prompt (use pure if available in $prompt_themes, otherwise clean two-line prompt so long paths stay above the arrow)
+autoload -Uz promptinit && promptinit
+if (( ${prompt_themes[(Ie)pure]} )); then
+  prompt pure
+else
+  PROMPT=$'%F{blue}%~%f\n%F{magenta}❯%f '
+fi
 
-# initialize zoxide
-eval "$(zoxide init zsh)"
+# initialize zoxide if installed
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 
 # initialize linuxbrew if present
 if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
@@ -154,6 +183,49 @@ bindkey -s '\et' "tmux-sessionizer -s 1\n"
 bindkey -s '\en' "tmux-sessionizer -s 2\n"
 bindkey -s '\es' "tmux-sessionizer -s 3\n"
 alias cleartmux="tmux clearhist"
+
+# Reload ~/.zshrc across all active interactive zsh shells via `reloadzsh`
+typeset -g _ZSH_PID_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh-pids"
+if [[ -o interactive ]]; then
+  mkdir -p "$_ZSH_PID_DIR" 2>/dev/null
+  : > "$_ZSH_PID_DIR/$$"
+  TRAPUSR1() {
+    source ~/.zshrc
+    { zle && zle reset-prompt; } 2>/dev/null || true
+  }
+  _zsh_cleanup_pid() {
+    rm -f "$_ZSH_PID_DIR/$$" 2>/dev/null
+  }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook zshexit _zsh_cleanup_pid
+fi
+
+reloadzsh() {
+  local pid_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh-pids"
+  local count=1 pidfile pid pane_id pane_pid pane_cmd
+  for pidfile in "$pid_dir"/*(N); do
+    pid="${pidfile:t}"
+    [[ "$pid" == "$$" ]] && continue
+    if kill -0 "$pid" 2>/dev/null && ps -p "$pid" -o comm= 2>/dev/null | grep -qE 'zsh$'; then
+      kill -USR1 "$pid" 2>/dev/null && ((count++))
+    else
+      rm -f "$pidfile" 2>/dev/null
+    fi
+  done
+
+  if command -v tmux >/dev/null 2>&1 && tmux list-sessions >/dev/null 2>&1; then
+    while read -r pane_id pane_pid pane_cmd; do
+      [[ "$pane_cmd" == "zsh" ]] || continue
+      [[ "$pane_pid" == "$$" ]] && continue
+      if [[ ! -f "$pid_dir/$pane_pid" ]]; then
+        tmux send-keys -t "$pane_id" 'source ~/.zshrc' Enter 2>/dev/null && ((count++))
+      fi
+    done < <(tmux list-panes -a -F '#{pane_id} #{pane_pid} #{pane_current_command}' 2>/dev/null)
+  fi
+
+  source ~/.zshrc
+  echo "Reloaded ~/.zshrc in $count active zsh shell(s)."
+}
 
 # go path
 export GOPATH=$HOME/go

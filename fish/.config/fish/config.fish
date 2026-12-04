@@ -10,7 +10,7 @@ end
 set -g fish_greeting ""
 set -gx EDITOR nvim
 set -gx VISUAL nvim
-set -gx GIT_PAGER delta
+command -q delta; and set -gx GIT_PAGER delta
 
 # PATH setup (only append if exists and not already in PATH)
 for p in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin"
@@ -27,13 +27,13 @@ set -gx fzf_directory_opts --bind "ctrl-o:execute($EDITOR {} &> /dev/tty)"
 # Fast Fish Abbreviations (expanded on space/enter, zero startup overhead)
 # -----------------------------------------------------------------------------
 
-# Core utilities
-abbr -a rm 'trash'
+# Core utilities (guarded so missing optional tools don't break builtins)
+command -q trash; and abbr -a rm 'trash'
 abbr -a v 'nvim'
-abbr -a nv 'neovide'
-abbr -a ran 'ranger'
-abbr -a lg 'lazygit'
-abbr -a cat 'bat'
+command -q neovide; and abbr -a nv 'neovide'
+command -q ranger; and abbr -a ran 'ranger'
+command -q lazygit; and abbr -a lg 'lazygit'
+command -q bat; and abbr -a cat 'bat'
 abbr -a cr 'cargo run'
 abbr -a srcvenv 'source venv/bin/activate.fish'
 abbr -a ide './ide'
@@ -83,17 +83,16 @@ abbr -a gsc 'git stash clear'
 abbr -a gr 'git restore'
 abbr -a grv 'git remote -v'
 
-# Config shortcuts (Linux / Kitty / Window Managers)
+# Config shortcuts (Linux / Kitty / i3wm / Doom Emacs)
 abbr -a zshconfig 'nvim ~/dotfiles/zsh/.zshrc'
 abbr -a fishconfig 'nvim ~/dotfiles/fish/.config/fish/config.fish'
 abbr -a nvimconfig 'nvim ~/dotfiles/nvim/.config/nvim/init.lua'
+abbr -a doomconfig 'nvim ~/dotfiles/doom/.config/doom/config.el'
 abbr -a tmuxconfig 'nvim ~/dotfiles/tmux/.tmux.conf'
 abbr -a kittyconfig 'nvim ~/dotfiles/kitty/.config/kitty/kitty.conf'
 abbr -a i3config 'nvim ~/dotfiles/i3/.config/i3/config'
-abbr -a hyprlconfig 'nvim ~/dotfiles/hyprland/.config/hypr/hyprland.conf'
-abbr -a waybarconf 'nvim ~/dotfiles/waybar/.config/waybar/config'
-abbr -a polybarconfig 'nvim ~/dotfiles/polybar/.config/polybar/config'
-abbr -a picomconfig 'nvim ~/dotfiles/picom/.config/picom/picom.conf'
+abbr -a polybarconfig 'nvim ~/dotfiles/polybar/.config/polybar/config.ini'
+abbr -a picomconfig 'nvim ~/dotfiles/picom/.config/picom/picom.conf.main'
 abbr -a sxhkdrc 'nvim ~/dotfiles/sxhkd/.config/sxhkd/sxhkdrc'
 abbr -a tlpconfig 'sudo nvim /etc/tlp.conf'
 abbr -a sourcef 'source ~/.config/fish/config.fish'
@@ -133,8 +132,7 @@ abbr -a gpg-check "gpg2 --keyserver-options auto-key-retrieve --verify"
 abbr -a gpg-retrieve "gpg2 --keyserver-options auto-key-retrieve --receive-keys"
 
 # Desktop utils
-abbr -a grimblast "~/dotfiles/hyprland/.config/hypr/scripts/grimblast"
-abbr -a ex "nautilus &"
+abbr -a ex "dolphin &"
 
 # -----------------------------------------------------------------------------
 # Functions

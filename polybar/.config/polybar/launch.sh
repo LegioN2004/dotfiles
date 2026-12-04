@@ -5,9 +5,9 @@ killall -q polybar
 # If all your bars have ipc enabled, you can also use 
 # polybar-msg cmd quit
 
-# Launch bar1 and bar2
-echo "---" | tee -a /tmp/polybar1.log /tmp/polybar2.log
-polybar alg-example 2>&1 | tee -a /tmp/polybar1.log & disown
+# Launch bar
+echo "---" | tee -a /tmp/polybar1.log
+polybar -c "$HOME/.config/polybar/config.ini" alg-example 2>&1 | tee -a /tmp/polybar1.log & disown
 
 echo "Bars launched..."
 
