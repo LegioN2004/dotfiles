@@ -158,58 +158,64 @@ def replace_existing_watcher():
         f.write(str(os.getpid()))
 
 
+def entry_key(entry):
+    return (entry.get("type"), entry.get("path") if entry.get("type") == "image" else entry.get("text"))
+
+
+def prepend_entry(entry):
+    key = entry_key(entry)
+    items = [x for x in load_state() if entry_key(x) != key]
+    items.insert(0, entry)
+    save_state(items)
+
+
+def capture_current_clipboard(last_sig=None):
+    ensure_dirs()
+    targets = get_clipboard_targets()
+    if "image/png" in targets:
+        img = get_clipboard_image()
+        if img:
+            digest = hashlib.sha256(img).hexdigest()
+            sig = ("image", digest)
+            if sig != last_sig:
+                img_path = os.path.join(IMAGES_DIR, f"{digest[:16]}.png")
+                with open(img_path, "wb") as f:
+                    f.write(img)
+                prepend_entry({"type": "image", "path": img_path, "size": len(img)})
+            return sig
+    else:
+        cur = get_clipboard_text()
+        if cur and cur.strip():
+            sig = ("text", cur)
+            if sig != last_sig:
+                prepend_entry({"type": "text", "text": cur})
+            return sig
+    return last_sig
+
+
 def watch_loop():
     replace_existing_watcher()
     last_sig = None
     while True:
-        targets = get_clipboard_targets()
-        if "image/png" in targets:
-            img = get_clipboard_image()
-            if img:
-                digest = hashlib.sha256(img).hexdigest()
-                sig = ("image", digest)
-                if sig != last_sig:
-                    last_sig = sig
-                    img_path = os.path.join(IMAGES_DIR, f"{digest[:16]}.png")
-                    with open(img_path, "wb") as f:
-                        f.write(img)
-                    entry = {"type": "image", "path": img_path, "size": len(img)}
-                    items = [
-                        x for x in load_state()
-                        if not (x.get("type") == "image" and x.get("path") == img_path)
-                    ]
-                    items.insert(0, entry)
-                    save_state(items)
-        else:
-            cur = get_clipboard_text()
-            if cur and cur.strip():
-                sig = ("text", cur)
-                if sig != last_sig:
-                    last_sig = sig
-                    entry = {"type": "text", "text": cur}
-                    items = [
-                        x for x in load_state()
-                        if not (x.get("type") == "text" and x.get("text") == cur)
-                    ]
-                    items.insert(0, entry)
-                    save_state(items)
+        last_sig = capture_current_clipboard(last_sig)
         time.sleep(0.5)
 
 
 def show_menu():
-    seen_text = set()
-    seen_img = set()
+    capture_current_clipboard()
+    seen = set()
     combined = []
     for item in load_state() + read_klipper_items():
+        key = entry_key(item)
         if item["type"] == "image":
             p = item.get("path", "")
-            if p and os.path.exists(p) and p not in seen_img:
-                seen_img.add(p)
+            if p and os.path.exists(p) and key not in seen:
+                seen.add(key)
                 combined.append(item)
         else:
             t = item.get("text", "")
-            if t and t.strip() and t not in seen_text:
-                seen_text.add(t)
+            if t and t.strip() and key not in seen:
+                seen.add(key)
                 combined.append(item)
 
     if not combined:
@@ -217,7 +223,7 @@ def show_menu():
         return
 
     rofi_rows = []
-    for idx, item in enumerate(combined[:MAX_ITEMS]):
+    for item in combined[:MAX_ITEMS]:
         if item["type"] == "image":
             kb = max(1, item.get("size", os.path.getsize(item["path"])) // 1024)
             rofi_rows.append(f"Image ({kb} KB)\0icon\x1f{item['path']}")
@@ -238,7 +244,7 @@ def show_menu():
             "-format",
             "i",
             "-theme-str",
-            "window { width: 45%; } element-icon { size: 42; }",
+            "window { width: 48%; } element { padding: 8 10; spacing: 10; } element-icon { size: 44; }",
         ],
         input="\n".join(rofi_rows),
         text=True,
@@ -250,19 +256,7 @@ def show_menu():
         if 0 <= idx < len(combined):
             chosen = combined[idx]
             set_clipboard(chosen)
-            items = load_state()
-            if chosen["type"] == "image":
-                items = [
-                    x for x in items
-                    if not (x.get("type") == "image" and x.get("path") == chosen["path"])
-                ]
-            else:
-                items = [
-                    x for x in items
-                    if not (x.get("type") == "text" and x.get("text") == chosen["text"])
-                ]
-            items.insert(0, chosen)
-            save_state(items)
+            prepend_entry(chosen)
 
 
 if __name__ == "__main__":
