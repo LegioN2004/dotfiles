@@ -32,7 +32,6 @@ exec --no-startup-id /usr/lib/pam_kwallet_init
 exec --no-startup-id nm-applet
 exec --no-startup-id dunst
 exec --no-startup-id kitty
-exec --no-startup-id brave
 ## Status bar: native i3bar + i3status-rust (commented polybar below)
 # exec_always --no-startup-id ~/.config/polybar/launch.sh
 # i3 font for all the titles, tabs etc
@@ -80,8 +79,9 @@ bindsym $mod+Return exec $term
 # kill focused window
 bindsym $mod+q kill
 # app launcher
-bindsym $mod+d exec  rofi -show drun -columns 2
-bindsym $mod+p exec  dmenu_run -i
+bindsym $mod+space exec --no-startup-id rofi -show drun -columns 2
+bindsym $mod+d exec --no-startup-id rofi -show drun -columns 2
+bindsym $mod+p exec --no-startup-id dmenu_run -i
 ## change focus
 bindsym $mod+h focus left
 bindsym $mod+j focus down
@@ -121,7 +121,7 @@ bindsym $mod+e layout toggle split
 ## toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
 ## change focus between tiling / floating windows
-bindsym $mod+space focus mode_toggle
+bindsym $mod+Shift+t focus mode_toggle
 ## focus the parent container
 bindsym $mod+a focus parent
 ## focus the child container
@@ -180,14 +180,14 @@ bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ to
 # bindsym $mod+shift+w exec nitrogen --set-scaled --random ~/Pictures/wallpapers-stuff2/
 bindsym $mod+n exec redshift -P -O 2500
 bindsym $mod+shift+n exec redshift -x
-## Screenshots
-bindsym Print exec --no-startup-id sh -c 'mkdir -p "$HOME/Pictures/Screenshots" && maim "$HOME/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"'
-bindsym $mod+Print exec --no-startup-id sh -c 'mkdir -p "$HOME/Pictures/Screenshots" && maim --window "$(xdotool getactivewindow)" "$HOME/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"'
-bindsym Shift+Print exec --no-startup-id sh -c 'mkdir -p "$HOME/Pictures/Screenshots" && maim --select "$HOME/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"'
-## Clipboard Screenshots
-bindsym Ctrl+Print exec --no-startup-id maim | xclip -selection clipboard -t image/png
-bindsym Ctrl+$mod+Print exec --no-startup-id maim --window "$(xdotool getactivewindow)" | xclip -selection clipboard -t image/png
-bindsym Ctrl+Shift+Print exec --no-startup-id maim --select | xclip -selection clipboard -t image/png
+## Screenshots (saves to ~/Pictures/Screenshots and copies to clipboard)
+bindsym --release Print exec --no-startup-id ~/.config/i3/scripts/screenshot.sh full
+bindsym --release $mod+Print exec --no-startup-id ~/.config/i3/scripts/screenshot.sh window
+bindsym --release Shift+Print exec --no-startup-id ~/.config/i3/scripts/screenshot.sh select
+## Clipboard-only Screenshots
+bindsym --release Ctrl+Print exec --no-startup-id ~/.config/i3/scripts/screenshot.sh clip-full
+bindsym --release Ctrl+$mod+Print exec --no-startup-id ~/.config/i3/scripts/screenshot.sh clip-window
+bindsym --release Ctrl+Shift+Print exec --no-startup-id ~/.config/i3/scripts/screenshot.sh clip-select
 ## alt tab switcher for i3
 # bindsym $mod+Tab exec  ~/ghq/github.com/yoshimoto/i3-alt-tab.py next all
 # bindsym $mod+Shift+Tab exec ~/ghq/github.com/yoshimoto/i3-alt-tab.py all
@@ -252,7 +252,7 @@ bindsym $mod2+g exec floorp
 bindsym $mod2+t exec kitty
 bindsym $mod2+f exec dolphin
 bindsym $mod2+r exec kitty -e ranger
-bindsym $mod2+b exec brave
+bindsym $mod2+b exec brave-origin
 bindsym $mod2+m exec firefox
 bindsym $mod2+e exec emacs
 bindsym $mod2+c exec code

@@ -197,3 +197,10 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `8649376`
 - **What changed**: Updated `i3/.config/i3/config` `assign` rules to route Antigravity IDE (`antigravity-ide`), VS Code (`com.microsoft.VSCode` / `Code`), Zed (`dev.zed.Zed`), Cursor, Windsurf, JetBrains suite (`jetbrains-*`, `idea`), and Sublime Text automatically to `$ws3`, moved browsers (`Brave`, `Firefox`, `Floorp`, `Chrome`) to `$ws2`, and added `dolphin` to `$ws4`.
 - **Why**: Keeps all IDEs pinned to Workspace 3 automatically, matching the macOS `yabai` workspace layout.
+
+### 8.18 i3 Screenshots, `$mod+space` Rofi & Rofi Workspace Apps Launcher
+- **What changed**:
+  - Added `i3/.config/i3/scripts/screenshot.sh` (`maim` + `xclip` clipboard copy + `notify-send` + `~/Pictures/Screenshots/`) and wired `Print`, `$mod+Print`, `Shift+Print`, and `Ctrl+*Print` with `--release` in `i3/.config/i3/config`.
+  - Changed Rofi launcher binding to `$mod+space` (moving `focus mode_toggle` to `$mod+Shift+t` to avoid conflict).
+  - Removed automatic browser startup (`exec --no-startup-id brave`) from `i3/.config/i3/config` and added Stow-managed `i3/.config/i3/scripts/start-workspace.sh` + `i3/.local/share/applications/workspace-apps.desktop` (**Start Workspace Apps** in Rofi) to launch `kitty`, `brave-origin`, and `emacs` on demand.
+- **Why**: Prevents X11 keygrab races on `Print`, matches `$mod+space` launcher muscle memory, and avoids auto-opening a browser until triggered from Rofi.

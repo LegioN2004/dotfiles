@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Start Workspace Apps
+GenericName=Workspace Launcher
+Comment=Launch Kitty terminal, Brave Origin browser, and Emacs
+Exec=/home/mili/.config/i3/scripts/start-workspace.sh
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;
+Keywords=workspace;startup;kitty;brave;emacs;dev;
