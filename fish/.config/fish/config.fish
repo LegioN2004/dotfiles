@@ -18,7 +18,7 @@ set -gx LC_CTYPE "$LANG"
 abbr -a tmux 'tmux -u'
 
 # PATH setup (only append if exists and not already in PATH)
-for p in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin"
+for p in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin" "$HOME/.nix-profile/bin" "/nix/var/nix/profiles/default/bin"
     if test -d $p; and not contains $p $PATH
         set -gx PATH $p $PATH
     end

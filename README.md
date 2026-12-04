@@ -31,7 +31,9 @@ Modular, high-performance dotfiles tailored for Arch / EndeavourOS Linux systems
 
 ### 1. Packages
 
-Core base + minimal i3wm, Doom Emacs, Fish, and CLI packages (or run the audited helper script [`scripts-laptop/arch-cleanup-and-setup.sh`](./scripts-laptop/arch-cleanup-and-setup.sh) if migrating off an ML4W Hyprland install):
+**Option A — Arch / EndeavourOS (`pacman` + `yay`)**
+
+Run the full Arch bootstrap script [`scripts-laptop/arch-cleanup-and-setup.sh`](./scripts-laptop/arch-cleanup-and-setup.sh), or install manually:
 
 ```bash
 # Core base tools
@@ -43,6 +45,10 @@ sudo pacman -S --needed i3-wm i3lock xss-lock polybar picom dunst rofi feh maim 
 # Shells, Terminal, Editors & CLI Utilities
 sudo pacman -S --needed fish zsh kitty neovim emacs tmux zoxide eza fzf ripgrep fd tree-sitter-cli ttf-jetbrains-mono-nerd
 ```
+
+**Option B — Any Linux Distro / NixOS (`nix/`)**
+
+Use [`nix/setup-nix.sh`](./nix/setup-nix.sh) and [`nix/packages.nix`](./nix/packages.nix) for a distro-agnostic Nix environment (see [`nix/README.md`](./nix/README.md) for `nix-shell`, `nix profile`, and NixOS `configuration.nix` usage).
 
 ### 2. Clone the Repository
 

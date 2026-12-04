@@ -143,3 +143,9 @@ This document records, in chronological order, the changes made to this `dotfile
   - Deleted Waterfox, Zen Browser, and leftover ML4W user-space profiles/caches (~2.8 GB across `~/.waterfox`, `~/Waterfox`, `~/.config/zen`, `~/.cache/{waterfox,zen,yay/waterfox-bin,yay/zen-browser*,awww,cliphist,elephant,ml4w,oh-my-posh,pip,pipx,quickshell,wal}`).
   - Updated `i3/.config/i3/config` (`$mod2+g` -> `floorp`) and `scripts-laptop/arch-cleanup-and-setup.sh` to remove `waterfox-bin` and `zen-browser-bin`, install `floorp-bin` via `yay`, and prune pacman/yay caches (`pacman -Sc`, `yay -Sc`).
 - **Why**: Replaced unused Waterfox and Zen Browser installations and reclaimed ~2.8 GB of stale browser and ML4W caches.
+
+### 8.10 Full Arch Bootstrap Script & Cross-Distro Nix Setup
+- **What changed**:
+  - Rewrote [`scripts-laptop/arch-cleanup-and-setup.sh`](../scripts-laptop/arch-cleanup-and-setup.sh) from a one-time ML4W removal script into a full, idempotent Arch Linux bootstrap script covering all currently used base, shell, editor, dev, i3wm X11, font, repo, and AUR (`yay` + `floorp-bin`, `brave-bin`, `visual-studio-code-bin`, `antigravity-ide`, `localsend-bin`, `freedownloadmanager`) packages, plus Stow, Doom Emacs, and Zsh setup.
+  - Added [`nix/`](../nix/README.md) (`packages.nix`, `shell.nix`, `default.nix`, `flake.nix`, `setup-nix.sh`) providing a distro-independent Nix package bundle (`nix profile` / `nix-env`), temporary `nix-shell`, and NixOS `configuration.nix` reuse, plus Nix profile `PATH` guards in `zsh/.zprofile` and `fish/.config/fish/config.fish`.
+- **Why**: Allows reproducing the exact same environment cleanly on a fresh Arch Linux install or across any Linux distribution (including NixOS) without distro-specific package-manager differences.

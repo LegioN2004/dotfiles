@@ -1,99 +1,162 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Audited against /var/log/pacman.log (2026-11-08 ML4W install) and pactree -r.
-# Keeps KDE Plasma intact and retains shared utilities used by i3/terminal
-# (rofi, kitty, xclip, brightnessctl, network-manager-applet, eza, fastfetch, fonts).
+# Arch Linux / EndeavourOS bootstrap script for LegioN2004's Linux dotfiles.
+# Safe to re-run at any time (--needed skips already-installed packages).
+# Designed to coexist with KDE Plasma without overwriting Plasma settings.
 
-ML4W_REMOVE_PKGS=(
-  hyprland
-  hyprpaper
-  hyprlock
-  hypridle
-  hyprpicker
-  hyprsunset
-  hyprshutdown
-  hyprpolkitagent
-  xdg-desktop-portal-hyprland
-  waybar
-  swaync
-  quickshell
-  matugen
-  awww
-  nwg-displays
-  nwg-look
-  qt6ct
-  grim
-  slurp
-  cliphist
-  uwsm
-  loupe
-  nautilus
-  gnome-text-editor
-  polkit-gnome
-  udiskie
-  blueman
-  vlc
-  figlet
-  gum
-  tesseract-data-eng
-  gnome-themes-extra
-  tumbler
-  python-pipx
-  python-pip
-  waterfox-bin
-  zen-browser-bin
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
+
+BASE_PKGS=(
+  base-devel
+  git
+  stow
+  curl
+  wget
+  unzip
+  unrar
+  jq
+  rsync
+  cmake
+  libtool
+  libvterm
+  inotify-tools
 )
 
-# Filter to only currently installed packages so pacman -Rns never aborts
-TO_REMOVE=()
-for pkg in "${ML4W_REMOVE_PKGS[@]}"; do
-  if pacman -Qq "$pkg" >/dev/null 2>&1; then
-    TO_REMOVE+=("$pkg")
-  fi
-done
+SHELL_TERM_PKGS=(
+  zsh
+  fish
+  kitty
+  tmux
+)
 
-if [ "${#TO_REMOVE[@]}" -gt 0 ]; then
-  echo "==> Removing ML4W / Hyprland packages (${#TO_REMOVE[@]})..."
-  sudo pacman -Rns "${TO_REMOVE[@]}"
-else
-  echo "==> No ML4W / Hyprland packages left to remove."
-fi
+EDITOR_DEV_PKGS=(
+  neovim
+  emacs
+  tree-sitter-cli
+  github-cli
+  ghq
+  jdk25-openjdk
+  ripgrep
+  fd
+  fzf
+  zoxide
+  eza
+  btop
+  fastfetch
+  htop
+  tldr
+  meld
+)
 
-# Remove extra font folders copied directly to /usr/share/fonts by ML4W setup/_fonts.sh
-for fdir in FiraCode Fira_Sans Material-Icons; do
-  if [ -d "/usr/share/fonts/$fdir" ]; then
-    echo "==> Removing ML4W font folder /usr/share/fonts/$fdir..."
-    sudo rm -rf "/usr/share/fonts/$fdir"
-  fi
-done
-sudo fc-cache -f >/dev/null 2>&1 || true
-
-# Minimal packages for i3wm, Doom Emacs, Fish, and Neovim/Zsh
-MINIMAL_INSTALL_PKGS=(
+I3_X11_PKGS=(
+  xorg-server
+  xorg-xinit
+  xorg-xrandr
+  xorg-xinput
+  xorg-xkill
   i3-wm
   i3lock
   xss-lock
   polybar
   picom
   dunst
+  rofi
   feh
   maim
   xdotool
-  emacs
-  fish
-  zoxide
-  tree-sitter-cli
-  ttf-jetbrains-mono-nerd
+  xclip
+  wl-clipboard
+  brightnessctl
+  network-manager-applet
+  nm-connection-editor
+  python-i3ipc
+  pavucontrol
 )
 
-echo "==> Installing minimal i3wm, Emacs, Fish, and CLI packages..."
-sudo pacman -S --needed "${MINIMAL_INSTALL_PKGS[@]}"
+FONT_PKGS=(
+  ttf-jetbrains-mono-nerd
+  ttf-firacode-nerd
+  ttf-nerd-fonts-symbols
+  otf-font-awesome
+  woff2-font-awesome
+  noto-fonts
+  noto-fonts-emoji
+  noto-fonts-cjk
+)
 
-echo "==> Installing Floorp browser from AUR..."
-yay -S --needed floorp-bin
+REPO_APP_PKGS=(
+  firefox
+  zed
+  timeshift
+)
 
-# Clean up any leftover orphaned dependencies and uninstalled package caches
+AUR_PKGS=(
+  floorp-bin
+  brave-bin
+  visual-studio-code-bin
+  antigravity-ide
+  localsend-bin
+  freedownloadmanager
+)
+
+echo "==> Installing official Arch repository packages..."
+sudo pacman -Syu --needed \
+  "${BASE_PKGS[@]}" \
+  "${SHELL_TERM_PKGS[@]}" \
+  "${EDITOR_DEV_PKGS[@]}" \
+  "${I3_X11_PKGS[@]}" \
+  "${FONT_PKGS[@]}" \
+  "${REPO_APP_PKGS[@]}"
+
+# Bootstrap yay if not already installed
+if ! command -v yay >/dev/null 2>&1; then
+  echo "==> Installing yay AUR helper..."
+  TMP_YAY="$(mktemp -d)"
+  git clone --depth 1 https://aur.archlinux.org/yay-bin.git "$TMP_YAY/yay-bin"
+  (cd "$TMP_YAY/yay-bin" && makepkg -si --needed)
+  rm -rf "$TMP_YAY"
+fi
+
+echo "==> Installing AUR packages..."
+yay -S --needed "${AUR_PKGS[@]}"
+
+# Symlink dotfiles with GNU Stow
+if [ -d "$DOTFILES_DIR" ]; then
+  echo "==> Stowing dotfiles from $DOTFILES_DIR..."
+  cd "$DOTFILES_DIR"
+  stow -t "$HOME" zsh fish kitty nvim doom i3 polybar picom rofi dunst tmux
+  mkdir -p "$HOME/.local/bin"
+  ln -sf "$DOTFILES_DIR/bin/.local/bin/tmux-sessionizer" "$HOME/.local/bin/tmux-sessionizer"
+  ln -sf "$DOTFILES_DIR/bin/.local/bin/tmux-cht.sh" "$HOME/.local/bin/tmux-cht.sh"
+fi
+
+# Prevent D-Bus from auto-launching dunst inside KDE Plasma (i3 launches dunst directly)
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user mask dunst.service >/dev/null 2>&1 || true
+fi
+
+# Bootstrap Doom Emacs
+if [ ! -d "$HOME/.config/emacs" ]; then
+  echo "==> Cloning Doom Emacs..."
+  git clone --depth 1 https://github.com/doomemacs/doomemacs "$HOME/.config/emacs"
+fi
+if [ -x "$HOME/.config/emacs/bin/doom" ]; then
+  echo "==> Running doom sync..."
+  "$HOME/.config/emacs/bin/doom" sync
+fi
+
+# Set Zsh as default login shell if needed
+if command -v zsh >/dev/null 2>&1; then
+  ZSH_PATH="$(command -v zsh)"
+  CURRENT_SHELL="$(getent passwd "$USER" | cut -d: -f7 || true)"
+  if [ "$CURRENT_SHELL" != "$ZSH_PATH" ]; then
+    echo "==> Setting default login shell to $ZSH_PATH..."
+    chsh -s "$ZSH_PATH" || true
+  fi
+fi
+
+# Clean orphaned packages and old caches
 ORPHANS=$(pacman -Qdtq || true)
 if [ -n "$ORPHANS" ]; then
   echo "==> Removing orphaned dependencies..."
@@ -102,11 +165,4 @@ fi
 sudo pacman -Sc --noconfirm || true
 yay -Sc --noconfirm || true
 
-# Sync Doom Emacs now that emacs is installed
-if [ -x "$HOME/.config/emacs/bin/doom" ]; then
-  echo "==> Running doom sync..."
-  "$HOME/.config/emacs/bin/doom" sync
-fi
-
-echo "==> Done! KDE Plasma remains intact; select 'i3' or 'Plasma' at your login screen."
-
+echo "==> Arch Linux setup complete!"
