@@ -45,6 +45,7 @@ return {
                 -- "eslint",
                 "marksman",
                 "clangd",
+                "jdtls",
             },
 
         })
