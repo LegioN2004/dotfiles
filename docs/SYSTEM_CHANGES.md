@@ -267,3 +267,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `6b19030`
 - **What changed**: Updated `xss-lock` in `i3/.config/i3/config` to use `i3lock -c 1e1e2e -i "$HOME/dotfiles/assets/wallpapers/landscapes (5).png" -F -e --nofork`, pointed `$mod+shift+x` to `loginctl lock-session`, and changed `$mode_system` `s`/`h` to call `systemctl suspend` / `systemctl hibernate` directly (letting `xss-lock` handle pre-sleep locking).
 - **Why**: `i3lock` only supports PNG images, so `.jpg` failed silently and fell back to a plain white screen; calling `loginctl lock-session && systemctl suspend` together raced with `xss-lock --transfer-sleep-lock`.
+
+### 8.31 Switch Locker to `xsecurelock` & Screenshots to `flameshot` (`9eb19c5`)
+- **Commit**: `9eb19c5`
+- **What changed**: Switched `xss-lock` in `i3/.config/i3/config` from `i3lock` to `xsecurelock`, rebound `Print` to `flameshot gui`, and added `Shift+Print` for quick full-screen screenshots (`flameshot full -c -p ~/Pictures/Screenshots`), keeping `spectacle` installed.
+- **Why**: Replaces `i3lock` with a reliable dark prompt locker (`xsecurelock`), fixes media keys via `playerctl`, and provides fast interactive/full screenshots via `flameshot`.
