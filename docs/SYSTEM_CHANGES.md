@@ -287,3 +287,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `64fb780`
 - **What changed**: Updated `watch` to switch `feh --bg-scale` to `feh --bg-fill`, filter only `.jpg`/`.jpeg`/`.png` files while excluding `*_lock.*` and subdirectories, and use `/tmp/dotfiles-watch.pid` for clean replacement; switched `i3/.config/i3/config` to `exec_always --no-startup-id ~/dotfiles/watch`.
 - **Why**: `--bg-scale` stretched ultrawide wallpapers (`1365x586` like `ktm10`–`ktm12`) disproportionately to `1366x768`, and globbing `*` included subdirectories and the blurred lockscreen image. `--bg-fill` fills the screen cleanly while preserving original aspect ratio.
+
+### 8.35 Remove Blurred Center Box from Lockscreen (`ca09c7c`)
+- **Commit**: `ca09c7c`
+- **What changed**: Removed `assets/wallpapers/ktm2_lock.png` and updated `i3/.config/i3/scripts/lock-saver.sh` to display `assets/wallpapers/ktm2.png` directly without the blurred center panel.
+- **Why**: Uses the clean, unblurred `ktm2.png` image for both manual (`Alt+Shift+x`) and suspend lockscreens.
