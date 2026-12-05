@@ -282,3 +282,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `3c22a93`
 - **What changed**: Generated `assets/wallpapers/ktm2_lock.png` (`1366x768`) from `assets/wallpapers/ktm2.png` using ImageMagick with a sharp full-screen background and a frosted/blurred dark center panel (`560x250`, rounded border), added `i3/.config/i3/scripts/lock-saver.sh` rendering it inside `xsecurelock` via `mpv --wid="${XSCREENSAVER_WINDOW}"`, and updated `xss-lock` in `i3/.config/i3/config` (`XSECURELOCK_SAVER=~/.config/i3/scripts/lock-saver.sh`, `JetBrainsMono Nerd Font:size=11`, Catppuccin prompt colors) for both manual (`Alt+Shift+x`) and suspend/sleep locks.
 - **Why**: Displays `ktm2.png` clearly on the lockscreen with a blurred center lock panel so the prompt text stands out while keeping both manual and suspend locks unified through `xss-lock`.
+
+### 8.34 Fix Wallpaper Scaling & Aspect Distortion (`64fb780`)
+- **Commit**: `64fb780`
+- **What changed**: Updated `watch` to switch `feh --bg-scale` to `feh --bg-fill`, filter only `.jpg`/`.jpeg`/`.png` files while excluding `*_lock.*` and subdirectories, and use `/tmp/dotfiles-watch.pid` for clean replacement; switched `i3/.config/i3/config` to `exec_always --no-startup-id ~/dotfiles/watch`.
+- **Why**: `--bg-scale` stretched ultrawide wallpapers (`1365x586` like `ktm10`–`ktm12`) disproportionately to `1366x768`, and globbing `*` included subdirectories and the blurred lockscreen image. `--bg-fill` fills the screen cleanly while preserving original aspect ratio.
