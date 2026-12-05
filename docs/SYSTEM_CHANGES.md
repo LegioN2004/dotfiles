@@ -258,3 +258,7 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `cec61d8`
 - **What changed**: Replaced `clipboard.py watch` startup in `i3/.config/i3/config` with `vicinae server` (with `QT_QPA_PLATFORMTHEME=kde`), rebound `$mod+space` (`Alt+Space`) to `vicinae toggle`, rebound `$mod2+v` (`Super+v`) to `vicinae cmd launch clipboard:history`, kept `$mod+d` (`Alt+d`) bound to Rofi, stopped the background `clipboard.py watch` daemon, and restarted `i3`.
 - **Why**: Uses Vicinae's native launcher and clipboard history UI while keeping Rofi configured and accessible on `$mod+d`.
+
+### 8.29 Fix Immediate `tmux` Exit Caused by Empty `tmux-resurrect` Snapshot
+- **What changed**: Removed the empty 8-byte `~/.local/share/tmux/resurrect/tmux_resurrect_20261205T001729.txt` (`state__`-only) snapshot and repointed `~/.local/share/tmux/resurrect/last` to `tmux_resurrect_20261205T001539.txt`.
+- **Why**: With `@continuum-restore 'on'`, `tmux` auto-restored the empty `last` snapshot on startup (0 sessions/windows) and exited immediately upon opening in Kitty.
