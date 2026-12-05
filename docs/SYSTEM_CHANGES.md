@@ -277,3 +277,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `ee289a6`
 - **What changed**: Changed `xss-lock` in `i3/.config/i3/config` to `exec_always` (killing any stale `xss-lock` before starting with `XSECURELOCK_PAM_SERVICE=system-auth`, `XSECURELOCK_PASSWORD_PROMPT=asterisks`, `XSECURELOCK_SHOW_DATETIME=1`, and Catppuccin dark colors), expanded `playerctl` bindings with `--no-startup-id` plus `XF86AudioForward`/`XF86AudioRewind`/`XF86AudioStop`, and added `Sys_Req`, `Shift+Sys_Req`, and `$mod2+Print` alongside `Shift+Print` for full Flameshot screenshots (`env QT_QPA_PLATFORMTHEME=kde`).
 - **Why**: `exec` didn't restart `xss-lock` on `i3-msg restart` (leaving sleep/lock disabled), `Shift+Print` translates to `Sys_Req` on X11, and some keyboards emit `XF86AudioForward`/`Rewind` for media navigation.
+
+### 8.33 Custom `ktm2` Blurred-Center Lockscreen for Manual & Suspend Locks (`3c22a93`)
+- **Commit**: `3c22a93`
+- **What changed**: Generated `assets/wallpapers/ktm2_lock.png` (`1366x768`) from `assets/wallpapers/ktm2.png` using ImageMagick with a sharp full-screen background and a frosted/blurred dark center panel (`560x250`, rounded border), added `i3/.config/i3/scripts/lock-saver.sh` rendering it inside `xsecurelock` via `mpv --wid="${XSCREENSAVER_WINDOW}"`, and updated `xss-lock` in `i3/.config/i3/config` (`XSECURELOCK_SAVER=~/.config/i3/scripts/lock-saver.sh`, `JetBrainsMono Nerd Font:size=11`, Catppuccin prompt colors) for both manual (`Alt+Shift+x`) and suspend/sleep locks.
+- **Why**: Displays `ktm2.png` clearly on the lockscreen with a blurred center lock panel so the prompt text stands out while keeping both manual and suspend locks unified through `xss-lock`.
