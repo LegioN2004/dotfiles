@@ -262,3 +262,8 @@ This document records, in chronological order, the changes made to this `dotfile
 ### 8.29 Fix Immediate `tmux` Exit Caused by Empty `tmux-resurrect` Snapshot
 - **What changed**: Removed the empty 8-byte `~/.local/share/tmux/resurrect/tmux_resurrect_20261205T001729.txt` (`state__`-only) snapshot and repointed `~/.local/share/tmux/resurrect/last` to `tmux_resurrect_20261205T001539.txt`.
 - **Why**: With `@continuum-restore 'on'`, `tmux` auto-restored the empty `last` snapshot on startup (0 sessions/windows) and exited immediately upon opening in Kitty.
+
+### 8.30 Fix `i3lock` White Screen & Suspend Race (`6b19030`)
+- **Commit**: `6b19030`
+- **What changed**: Updated `xss-lock` in `i3/.config/i3/config` to use `i3lock -c 1e1e2e -i "$HOME/dotfiles/assets/wallpapers/landscapes (5).png" -F -e --nofork`, pointed `$mod+shift+x` to `loginctl lock-session`, and changed `$mode_system` `s`/`h` to call `systemctl suspend` / `systemctl hibernate` directly (letting `xss-lock` handle pre-sleep locking).
+- **Why**: `i3lock` only supports PNG images, so `.jpg` failed silently and fell back to a plain white screen; calling `loginctl lock-session && systemctl suspend` together raced with `xss-lock --transfer-sleep-lock`.
