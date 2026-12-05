@@ -272,3 +272,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `9eb19c5`
 - **What changed**: Switched `xss-lock` in `i3/.config/i3/config` from `i3lock` to `xsecurelock`, rebound `Print` to `flameshot gui`, and added `Shift+Print` for quick full-screen screenshots (`flameshot full -c -p ~/Pictures/Screenshots`), keeping `spectacle` installed.
 - **Why**: Replaces `i3lock` with a reliable dark prompt locker (`xsecurelock`), fixes media keys via `playerctl`, and provides fast interactive/full screenshots via `flameshot`.
+
+### 8.32 Fix `xss-lock` `exec_always`, `xsecurelock` Asterisks, Media Keys, & `Sys_Req` (`ee289a6`)
+- **Commit**: `ee289a6`
+- **What changed**: Changed `xss-lock` in `i3/.config/i3/config` to `exec_always` (killing any stale `xss-lock` before starting with `XSECURELOCK_PAM_SERVICE=system-auth`, `XSECURELOCK_PASSWORD_PROMPT=asterisks`, `XSECURELOCK_SHOW_DATETIME=1`, and Catppuccin dark colors), expanded `playerctl` bindings with `--no-startup-id` plus `XF86AudioForward`/`XF86AudioRewind`/`XF86AudioStop`, and added `Sys_Req`, `Shift+Sys_Req`, and `$mod2+Print` alongside `Shift+Print` for full Flameshot screenshots (`env QT_QPA_PLATFORMTHEME=kde`).
+- **Why**: `exec` didn't restart `xss-lock` on `i3-msg restart` (leaving sleep/lock disabled), `Shift+Print` translates to `Sys_Req` on X11, and some keyboards emit `XF86AudioForward`/`Rewind` for media navigation.
