@@ -38,8 +38,8 @@ exec --no-startup-id kitty
 # exec_always --no-startup-id ~/.config/polybar/launch.sh
 # i3 font for all the titles, tabs etc
 font pango:JetBrainsMono Nerd Font 9
-# xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -c 1e1e2e -i "$HOME/dotfiles/assets/wallpapers/landscapes (5).png" -F -e --nofork
+# xss-lock grabs a logind suspend inhibit lock and will use xsecurelock to lock the screen before suspend. Use loginctl lock-session to lock your screen.
+exec --no-startup-id xss-lock --transfer-sleep-lock -- xsecurelock
 # Idle screen blanking & auto-lock after 5 minutes (300s) via xss-lock + DPMS
 exec_always --no-startup-id sh -c 'xset s 300 5 && xset dpms 300 300 300'
 # script for changing wallpapers randomly from dotfiles wallpapers
@@ -184,8 +184,9 @@ bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ to
 # bindsym $mod+shift+w exec nitrogen --set-scaled --random ~/Pictures/wallpapers-stuff2/
 bindsym $mod+n exec redshift -P -O 3000
 bindsym $mod+shift+n exec redshift -x
-## Screenshots (opens KDE Spectacle UI without taking automatic screenshots)
-bindsym --release Print exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde spectacle -l
+## Screenshots (Flameshot: Print = interactive GUI, Shift+Print = quick full screenshot; Spectacle kept installed)
+bindsym --release Print exec --no-startup-id flameshot gui
+bindsym --release Shift+Print exec --no-startup-id flameshot full -c -p ~/Pictures/Screenshots
 ## Clipboard history (Vicinae clipboard via Super+v)
 bindsym $mod2+v exec --no-startup-id vicinae cmd launch clipboard:history
 ## alt tab switcher for i3
