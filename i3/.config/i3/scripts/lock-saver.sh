@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LOCK_IMG="${LOCK_IMG:-$HOME/dotfiles/assets/wallpapers/ktm2_lock.png}"
-[ -f "$LOCK_IMG" ] || LOCK_IMG="$HOME/dotfiles/assets/wallpapers/ktm2.png"
+LOCK_IMG="${LOCK_IMG:-$HOME/dotfiles/assets/wallpapers/ktm2.png}"
 
 exec /usr/bin/mpv \
   --no-config \
