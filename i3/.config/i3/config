@@ -43,7 +43,7 @@ exec_always --no-startup-id sh -c 'pkill -x xss-lock 2>/dev/null || true; sleep 
 # Idle screen blanking & auto-lock after 5 minutes (300s) via xss-lock + DPMS
 exec_always --no-startup-id sh -c 'xset s 300 5 && xset dpms 300 300 300'
 # script for changing wallpapers randomly from dotfiles wallpapers
-exec --no-startup-id ~/dotfiles/watch
+exec_always --no-startup-id ~/dotfiles/watch
 # master stack layout python script
 exec_always --no-startup-id ~/.config/i3/autotiling/alternating_layouts.py
 ## compositor for blur, rounded-corners, effects, shadows, etc.

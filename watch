@@ -1,6 +1,15 @@
 #!/bin/bash
+PID_FILE="/tmp/dotfiles-watch.pid"
+if [ -f "$PID_FILE" ]; then
+    old_pid="$(cat "$PID_FILE" 2>/dev/null || true)"
+    if [ -n "$old_pid" ] && [ "$old_pid" != "$$" ]; then
+        kill "$old_pid" 2>/dev/null || true
+    fi
+fi
+echo "$$" > "$PID_FILE"
+
 while true; do
-    feh --randomize --bg-scale "$HOME/dotfiles/assets/wallpapers/"*
+    mapfile -d '' imgs < <(find "$HOME/dotfiles/assets/wallpapers" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) ! -name '*_lock.*' -print0)
+    [ "${#imgs[@]}" -gt 0 ] && feh --randomize --bg-fill "${imgs[@]}"
     sleep 300
 done
-
