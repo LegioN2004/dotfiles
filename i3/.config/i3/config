@@ -39,7 +39,7 @@ exec --no-startup-id kitty
 # i3 font for all the titles, tabs etc
 font pango:JetBrainsMono Nerd Font 9
 # xss-lock grabs a logind suspend inhibit lock and will use xsecurelock to lock the screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- xsecurelock
+exec_always --no-startup-id sh -c 'pkill -x xss-lock 2>/dev/null || true; sleep 0.2; exec xss-lock --transfer-sleep-lock -- env XSECURELOCK_PAM_SERVICE=system-auth XSECURELOCK_PASSWORD_PROMPT=asterisks XSECURELOCK_SHOW_DATETIME=1 XSECURELOCK_AUTH_BACKGROUND_COLOR=#1e1e2e XSECURELOCK_AUTH_FOREGROUND_COLOR=#cdd6f4 xsecurelock'
 # Idle screen blanking & auto-lock after 5 minutes (300s) via xss-lock + DPMS
 exec_always --no-startup-id sh -c 'xset s 300 5 && xset dpms 300 300 300'
 # script for changing wallpapers randomly from dotfiles wallpapers
@@ -174,19 +174,25 @@ bindsym XF86TouchpadToggle exec ~/.config/i3/toggletouchpad.sh # toggle touchpad
 set $refresh_i3status killall -SIGUSR1 i3status
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status
 bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status
-bindsym XF86AudioPlay exec playerctl play-pause
-bindsym XF86AudioPause exec playerctl play-pause
-bindsym XF86AudioNext exec playerctl next
-bindsym XF86AudioPrev exec playerctl previous
+bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+bindsym XF86AudioPause exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext exec --no-startup-id playerctl next
+bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+bindsym XF86AudioForward exec --no-startup-id playerctl position 10+
+bindsym XF86AudioRewind exec --no-startup-id playerctl position 10-
+bindsym XF86AudioStop exec --no-startup-id playerctl stop
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
 #bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 ## wallpapers stuff
 # bindsym $mod+shift+w exec nitrogen --set-scaled --random ~/Pictures/wallpapers-stuff2/
 bindsym $mod+n exec redshift -P -O 3000
 bindsym $mod+shift+n exec redshift -x
-## Screenshots (Flameshot: Print = interactive GUI, Shift+Print = quick full screenshot; Spectacle kept installed)
-bindsym --release Print exec --no-startup-id flameshot gui
-bindsym --release Shift+Print exec --no-startup-id flameshot full -c -p ~/Pictures/Screenshots
+## Screenshots (Flameshot: Print = interactive GUI, Shift+Print / Super+Print = quick full screenshot; Spectacle kept installed)
+bindsym --release Print exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde flameshot gui
+bindsym --release Shift+Print exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde flameshot full -c -p ~/Pictures/Screenshots
+bindsym --release Sys_Req exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde flameshot full -c -p ~/Pictures/Screenshots
+bindsym --release Shift+Sys_Req exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde flameshot full -c -p ~/Pictures/Screenshots
+bindsym --release $mod2+Print exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde flameshot full -c -p ~/Pictures/Screenshots
 ## Clipboard history (Vicinae clipboard via Super+v)
 bindsym $mod2+v exec --no-startup-id vicinae cmd launch clipboard:history
 ## alt tab switcher for i3
