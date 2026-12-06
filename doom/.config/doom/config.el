@@ -219,3 +219,12 @@ With prefix ARG, recreate the vterm buffer in the current project root."
         (push `(:name "JavaSE-21" :path ,jdk21-home) runtimes))
       (when runtimes
         (setq lsp-java-configuration-runtimes (vconcat (nreverse runtimes)))))))
+
+;; TeX Live / BasicTeX PATH for GUI Emacs + full Org-mode export formats (including PDF/Beamer/Pandoc)
+(when (file-directory-p "/Library/TeX/texbin")
+  (add-to-list 'exec-path "/Library/TeX/texbin")
+  (setenv "PATH" (concat "/Library/TeX/texbin:" (getenv "PATH"))))
+
+(after! ox
+  (dolist (backend '(ascii beamer html icalendar latex man md odt org texinfo))
+    (add-to-list 'org-export-backends backend)))
