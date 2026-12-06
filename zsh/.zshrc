@@ -1,6 +1,8 @@
 # Ensure PATH includes user binaries (global unique flag so function reloads preserve PATH)
 typeset -gU path
-export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+[ -d "$HOME/bin" ] && export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+[ -d "/Library/TeX/texbin" ] && export PATH="$PATH:/Library/TeX/texbin"
 
 # History Configuration
 HISTFILE="$HOME/.zsh_history"
