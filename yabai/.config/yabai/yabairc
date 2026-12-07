@@ -82,11 +82,8 @@ yabai -m rule --add app="^universalAccessAuthWarn$" manage=off
 # Automatically focus the active window when switching to a space without launching closed apps
 yabai -m signal --add event=space_changed action="~/.config/yabai/focus_space.sh \"\$YABAI_SPACE_INDEX\""
 
-# Route and keep Finder strictly on Space 4 when activated or clicked in Dock
-yabai -m signal --add event=application_activated app="^Finder$" action="~/.config/yabai/route_finder.sh"
-
-# Enforce Space 3 for Emacs and Space 10 for Time Out even when unhidden, re-focused, or spawned asynchronously
-for ev in window_created window_focused application_visible application_activated; do
+# Enforce Space 3 for Emacs and Space 10 for Time Out when created or unhidden
+for ev in window_created application_visible; do
     yabai -m signal --add event="$ev" app="^[Ee]macs.*$" action="~/.config/yabai/route_app.sh '^[Ee]macs.*$' 3"
     yabai -m signal --add event="$ev" app="^Time Out$" action="~/.config/yabai/route_app.sh '^Time Out$' 10"
 done
