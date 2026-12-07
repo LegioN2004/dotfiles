@@ -16,6 +16,7 @@ This document tracks system configurations, power management tweaks, window mana
 9. [🛡️ Raycast Sleep: Quit LuLu & Lingering `agy` Processes](#9--raycast-sleep-quit-lulu--lingering-agy-processes)
 10. [☕ Doom Emacs: Java LSP (`lsp-java` + JDT.LS) & Clipboard Isolation](#10--doom-emacs-java-lsp-lsp-java--jdtls--clipboard-isolation)
 11. [🎨 Doom Emacs: Tree-sitter Highlighting & Zero-Padding `vterm`](#11--doom-emacs-tree-sitter-highlighting--zero-padding-vterm)
+12. [🐟 Fish: Guard Tide `kubectl` Prompt Item & Add OrbStack `PATH`](#12--fish-guard-tide-kubectl-prompt-item--add-orbstack-path)
 
 ---
 
@@ -395,3 +396,24 @@ git -C ~/dotfiles checkout ede4b0d~1 -- raycast/.local/bin/raycast-sleep.sh
 ### How to Revert
 1. Remove the zero-padding / `vterm` settings from `doom/.config/doom/config.el`.
 2. Revert module flags in `doom/.config/doom/init.el` and run `~/.config/emacs/bin/doom sync`.
+
+---
+
+## 12. 🐟 Fish: Guard Tide `kubectl` Prompt Item & Add OrbStack `PATH`
+
+### Problem
+Running commands in Fish (e.g., `javac` / `java` when Tide refreshes the prompt) printed `fish: Unknown command: kubectl` from `~/.config/fish/functions/_tide_item_kubectl.fish` line 2. OrbStack created `~/.kube` and installed `kubectl` in `~/.orbstack/bin`, which wasn't in Fish's `PATH` for existing sessions, and `_tide_item_kubectl` invoked `kubectl` without checking `command -q kubectl`.
+
+### Changes Made
+* **`fish/.config/fish/functions/_tide_item_kubectl.fish`** (synced to `~/.config/fish/functions/_tide_item_kubectl.fish`):
+  - Added `command -q kubectl; or return` before running `kubectl config view ...`.
+* **`fish/.config/fish/config.fish`**:
+  - Added `"$HOME/.orbstack/bin"` to the `PATH` setup loop.
+
+### Verification
+- `fish -n` passed on both modified Fish files.
+- Verified `_tide_item_kubectl` under a minimal `PATH=/usr/bin:/bin` (without `kubectl`) returns cleanly with exit `0` and no stderr.
+
+### How to Revert
+1. Remove `command -q kubectl; or return` from `_tide_item_kubectl.fish`.
+2. Remove `"$HOME/.orbstack/bin"` from `fish/.config/fish/config.fish`.
