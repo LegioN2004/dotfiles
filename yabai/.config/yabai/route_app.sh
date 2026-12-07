@@ -14,11 +14,14 @@ misplaced=$(yabai -m query --windows 2>/dev/null | jq -r --arg re "$app_regex" -
   .[] | select((.app | test($re)) and (.subrole == "AXStandardWindow") and (."is-sticky" == false) and (.space != $sp)) | .id
 ')
 
+moved=0
 for wid in $misplaced; do
-    yabai -m window "$wid" --space "$target_space" 2>/dev/null
+    if yabai -m window "$wid" --space "$target_space" 2>/dev/null; then
+        moved=1
+    fi
 done
 
-if [ "$follow_focus" = "--focus" ]; then
+if [ "$follow_focus" = "--focus" ] && [ "$moved" -eq 1 ]; then
     curr_space=$(yabai -m query --spaces --space 2>/dev/null | jq -r '.index')
     if [ "$curr_space" != "$target_space" ]; then
         yabai -m space --focus "$target_space" 2>/dev/null
