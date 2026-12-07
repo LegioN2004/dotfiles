@@ -13,7 +13,7 @@ set -gx VISUAL nvim
 set -gx GIT_PAGER delta
 
 # PATH setup (only append if exists and not already in PATH)
-for p in "$HOME/.local/bin" "$HOME/bin" "$HOME/.lmstudio/bin" "$HOME/.antigravity-ide/antigravity-ide/bin"
+for p in "$HOME/.local/bin" "$HOME/bin" "$HOME/.orbstack/bin" "$HOME/.lmstudio/bin" "$HOME/.antigravity-ide/antigravity-ide/bin"
     if test -d $p; and not contains $p $PATH
         set -gx PATH $p $PATH
     end
