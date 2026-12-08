@@ -12,12 +12,21 @@ local function build_run_command(ft, file_path)
 	local q_base = vim.fn.shellescape(base)
 	local q_bin = vim.fn.shellescape("./" .. base)
 
+	-- Use the resolved binary path so interactive shell abbreviations/aliases (e.g. `abbr rm trash` in Fish)
+	-- do not intercept `rm -f` when sent to a terminal pane.
+	local rm_bin = vim.fn.exepath("rm")
+	if rm_bin == "" then
+		rm_bin = "/bin/rm"
+	elseif rm_bin:match("%s") then
+		rm_bin = vim.fn.shellescape(rm_bin)
+	end
+
 	local runners = {
-		java = string.format("javac %s && java %s && rm -f %s", q_name, q_base, vim.fn.shellescape(base .. ".class")),
-		cpp = string.format("g++ -std=c++20 -O2 %s -o %s && %s && rm -f %s", q_name, q_base, q_bin, q_base),
-		c = string.format("gcc -O2 %s -o %s && %s && rm -f %s", q_name, q_base, q_bin, q_base),
+		java = string.format("javac %s && java %s && %s -f %s", q_name, q_base, rm_bin, vim.fn.shellescape(base .. ".class")),
+		cpp = string.format("g++ -std=c++20 -O2 %s -o %s && %s && %s -f %s", q_name, q_base, q_bin, rm_bin, q_base),
+		c = string.format("gcc -O2 %s -o %s && %s && %s -f %s", q_name, q_base, q_bin, rm_bin, q_base),
 		go = string.format("go run %s", q_name),
-		rust = string.format("rustc %s -o %s && %s && rm -f %s", q_name, q_base, q_bin, q_base),
+		rust = string.format("rustc %s -o %s && %s && %s -f %s", q_name, q_base, q_bin, rm_bin, q_base),
 		javascript = string.format("node %s", q_name),
 	}
 
