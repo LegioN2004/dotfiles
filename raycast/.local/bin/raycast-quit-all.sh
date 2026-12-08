@@ -78,4 +78,19 @@ repeat with attempt from 1 to 10
 end repeat
 APPLESCRIPT
 
+# Quit Handy dictation app (menu-bar/accessory apps or worker children can be skipped by System Events)
+if pgrep -f "/Applications/Handy.app/Contents/MacOS/handy" >/dev/null 2>&1; then
+    echo "Quitting Handy..."
+    osascript -e 'tell application id "com.pais.handy" to quit' >/dev/null 2>&1 || true
+    for _ in {1..10}; do
+        pgrep -f "/Applications/Handy.app/Contents/MacOS/handy" >/dev/null 2>&1 || break
+        sleep 0.2
+    done
+    if pgrep -f "/Applications/Handy.app/Contents/MacOS/handy" >/dev/null 2>&1; then
+        pkill -TERM -f "/Applications/Handy.app/Contents/MacOS/handy" 2>/dev/null || true
+        sleep 0.5
+        pkill -KILL -f "/Applications/Handy.app/Contents/MacOS/handy" 2>/dev/null || true
+    fi
+fi
+
 echo "All applications closed."
