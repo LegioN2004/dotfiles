@@ -50,7 +50,7 @@ return {
 				vim.keymap.set("n", "K", vim.lsp.buf.hover, opts) -- show documentation for what is under cursor
 
 				opts.desc = "Restart LSP"
-				vim.keymap.set("n", "<leader>rs", ":LspRestart<CR>", opts) -- mapping to restart lsp if necessary
+				vim.keymap.set("n", "<leader>rs", "<cmd>lsp restart<CR>", opts) -- mapping to restart lsp if necessary
 
 				vim.keymap.set("i", "<C-h>", function()
 					vim.lsp.buf.signature_help()
@@ -212,8 +212,28 @@ return {
 			},
 		})
 
-		-- jdtls
+		-- jdtls requires Java 25+ runtime; point it to Homebrew OpenJDK without changing the shell's default Java
+		local jdtls_java_home
+		for _, candidate in ipairs({
+			"/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home",
+			"/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home",
+			"/usr/local/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home",
+			"/usr/local/opt/openjdk/libexec/openjdk.jdk/Contents/Home",
+		}) do
+			if vim.uv.fs_stat(candidate .. "/bin/java") then
+				jdtls_java_home = candidate
+				break
+			end
+		end
+
 		vim.lsp.config("jdtls", {
+			cmd_env = jdtls_java_home and { JAVA_HOME = jdtls_java_home } or nil,
+			-- Force single-file mode so jdtls never scans parent monorepo/.git trees (e.g. Android projects)
+			root_markers = {},
+			root_dir = function(_, on_dir)
+				on_dir(nil)
+			end,
+			workspace_required = false,
 			init_options = {
 				preferences = {
 					includeCompletionsWithSnippetText = true,
@@ -224,11 +244,13 @@ return {
 
 		-- Robust clangd setup for C/C++/ObjC
 		-- Notes:
-		-- - offsetEncoding utf-16 avoids position mismatches with completion plugins
+		-- - positionEncodings utf-16 avoids position mismatches with completion plugins (LSP 3.17)
 		-- - background-index and clang-tidy provide better diagnostics and xref
 		-- - root_dir/root_markers looks for compile_commands.json/compile_flags.txt or a git repo
 		-- - compilationDatabasePath allows using build/compile_commands.json without symlink
-		local clangd_capabilities = vim.tbl_deep_extend("force", capabilities, { offsetEncoding = { "utf-16" } })
+		local clangd_capabilities = vim.tbl_deep_extend("force", capabilities, {
+			general = { positionEncodings = { "utf-16" } },
+		})
 		vim.lsp.config("clangd", {
 			capabilities = clangd_capabilities,
 			cmd = {
