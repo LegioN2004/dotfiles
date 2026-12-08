@@ -1,55 +1,58 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
-		event = { "BufReadPre", "BufNewFile" },
+		branch = "main",
+		lazy = false,
 		build = ":TSUpdate",
 		config = function()
-			-- import nvim-treesitter plugin
-			local treesitter = require("nvim-treesitter.config")
+			local ts = require("nvim-treesitter")
+			ts.setup()
 
-			-- configure treesitter
-			treesitter.setup({ -- enable syntax highlighting
-				highlight = {
-					enable = true,
-				},
-				-- enable indentation
-				indent = { enable = true },
+			local ensure_installed = {
+				"json",
+				"javascript",
+				"typescript",
+				"tsx",
+				"go",
+				"yaml",
+				"html",
+				"css",
+				"python",
+				"http",
+				"prisma",
+				"markdown",
+				"markdown_inline",
+				"bash",
+				"lua",
+				"vim",
+				"dockerfile",
+				"gitignore",
+				"query",
+				"vimdoc",
+				"c",
+				"cpp",
+				"java",
+				"rust",
+			}
 
-				-- ensure these languages parsers are installed
-				ensure_installed = {
-					"json",
-					"javascript",
-					"typescript",
-					"tsx",
-					"go",
-					"yaml",
-					"html",
-					"css",
-					"python",
-					"http",
-					"prisma",
-					"markdown",
-					"markdown_inline",
-					"bash",
-					"lua",
-					"vim",
-					"dockerfile",
-					"gitignore",
-					"query",
-					"vimdoc",
-					"c",
-					"java",
-					"rust",
-				},
-				incremental_selection = {
-					enable = true,
-					keymaps = {
-						init_selection = "<C-space>",
-						node_incremental = "<C-space>",
-						scope_incremental = false,
-					},
-				},
-				additional_vim_regex_highlighting = false,
+			local installed = {}
+			for _, lang in ipairs(ts.get_installed("parsers")) do
+				installed[lang] = true
+			end
+
+			local missing = vim.tbl_filter(function(lang)
+				return not installed[lang]
+			end, ensure_installed)
+
+			if #missing > 0 then
+				ts.install(missing)
+			end
+
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("UserTreesitterHighlight", { clear = true }),
+				callback = function(ev)
+					pcall(vim.treesitter.start, ev.buf)
+				end,
 			})
 		end,
 	},
