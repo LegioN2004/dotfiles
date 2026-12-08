@@ -26,17 +26,17 @@ return {
 					default = wilder.make_hl(
 						"WilderPopupMenu",
 						"Pmenu",
-						{ { a = 1 }, { a = 1 }, { background = "#1E212B" } } -- Adjust background color
+						{ { a = 1 }, { a = 1 }, { background = "NONE" } }
 					),
 					accent = wilder.make_hl(
 						"WilderAccent",
 						"Pmenu",
-						{ { a = 1 }, { a = 1 }, { foreground = "#58FFD6", background = "#1e1e2e" } }
+						{ { a = 1 }, { a = 1 }, { foreground = "#58FFD6", background = "NONE" } }
 					),
 				},
 				-- 'single', 'double', 'rounded' or 'solid'
 				-- can also be a list of 8 characters, see :h wilder#popupmenu_border_theme() for more details
-				border = "single",
+				border = "rounded",
 			}))
 		)
 	end,

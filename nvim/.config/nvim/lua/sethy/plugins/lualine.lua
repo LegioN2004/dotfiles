@@ -9,7 +9,7 @@ return {
             color0 = "#092236",
             color1 = "#ff5874",
             color2 = "#c3ccdc",
-			color3 = "#1c1e26",
+			color3 = "NONE",
 			color6 = "#a1aab8",
 			color7 = "#828697",
 			color8 = "#ae81ff",

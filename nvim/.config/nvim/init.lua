@@ -1,6 +1,7 @@
 require("sethy.core")
 require("sethy.lazy")
 require("current-theme")
+require("sethy.core.transparency").apply()
 require("sethy.terminalpop")
 require("sethy.cp")
 require("sethy.runner")

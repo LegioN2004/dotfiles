@@ -21,9 +21,11 @@ return {
                 highlight_groups = {
                     ColorColumn = { bg = "#1C1C21" },
                     Normal = { bg = "none" },                      -- Main background remains transparent
-                    Pmenu = { bg = "", fg = "#e0def4" },           -- Completion menu background
+                    NormalFloat = { bg = "none" },
+                    FloatBorder = { bg = "none" },
+                    Pmenu = { bg = "none", fg = "#e0def4" },       -- Completion menu background
                     PmenuSel = { bg = "#4a465d", fg = "#f8f5f2" }, -- Highlighted completion item
-                    PmenuSbar = { bg = "#191724" },                -- Scrollbar background
+                    PmenuSbar = { bg = "none" },                   -- Scrollbar background
                     PmenuThumb = { bg = "#9ccfd8" },               -- Scrollbar thumb
                 },
                 enable = {
@@ -106,20 +108,15 @@ return {
                         NormalFloat = { bg = "none" },
                         FloatBorder = { bg = "none" },
                         FloatTitle = { bg = "none" },
-                        Pmenu = { fg = theme.ui.shade0, bg = "NONE", blend = vim.o.pumblend }, -- add `blend = vim.o.pumblend` to enable transparency
+                        Pmenu = { fg = theme.ui.shade0, bg = "none" },
                         PmenuSel = { fg = "NONE", bg = theme.ui.bg_p2 },
-                        PmenuSbar = { bg = theme.ui.bg_m1 },
+                        PmenuSbar = { bg = "none" },
                         PmenuThumb = { bg = theme.ui.bg_p2 },
 
-                        -- Save an hlgroup with dark background and dimmed foreground
-                        -- so that you can use it where your still want darker windows.
-                        -- E.g.: autocmd TermOpen * setlocal winhighlight=Normal:NormalDark
-                        NormalDark = { fg = theme.ui.fg_dim, bg = theme.ui.bg_m3 },
+                        NormalDark = { fg = theme.ui.fg_dim, bg = "none" },
 
-                        -- Popular plugins that open floats will link to NormalFloat by default;
-                        -- set their background accordingly if you wish to keep them dark and borderless
-                        LazyNormal = { bg = theme.ui.bg_m3, fg = theme.ui.fg_dim },
-                        MasonNormal = { bg = theme.ui.bg_m3, fg = theme.ui.fg_dim },
+                        LazyNormal = { bg = "none", fg = theme.ui.fg_dim },
+                        MasonNormal = { bg = "none", fg = theme.ui.fg_dim },
                         TelescopeTitle = { fg = theme.ui.special, bold = true },
                         TelescopePromptBorder = { fg = theme.ui.special, },
                         TelescopeResultsNormal = { fg = theme.ui.fg_dim, },
@@ -150,8 +147,8 @@ return {
                     functions = {},
                     variables = {},
                     -- Background styles. Can be "dark", "transparent" or "normal"
-                    sidebars = "dark",            -- style for sidebars, see below
-                    floats = "dark",              -- style for floating windows
+                    sidebars = "transparent",     -- style for sidebars, see below
+                    floats = "transparent",       -- style for floating windows
                 },
                 sidebars = { "qf", "help" },      -- Set a darker background on sidebar-like windows. For example: `["qf", "vista_kind", "terminal", "packer"]`
                 day_brightness = 0.3,             -- Adjusts the brightness of the colors of the **Day** style. Number between 0 and 1, from dull to vibrant colors
@@ -159,33 +156,35 @@ return {
                 dim_inactive = false,             -- dims inactive windows
                 lualine_bold = false,             -- When `true`, section headers in the lualine theme will be bold
                 on_highlights = function(hl, c)
-                    local prompt = "#2d3149"
                     hl.TelescopeNormal = {
-                        bg = c.bg_dark,
-                        fg = c.fg_dark,
+                        bg = c.none,
+                        fg = c.fg,
                     }
                     hl.TelescopeBorder = {
-                        bg = c.bg_dark,
-                        fg = c.bg_dark,
+                        bg = c.none,
+                        fg = c.base01,
                     }
                     hl.TelescopePromptNormal = {
-                        bg = c.bg_dark,
+                        bg = c.none,
                     }
                     hl.TelescopePromptBorder = {
-                        bg = c.bg_dark,
-                        fg = c.bg_dark,
+                        bg = c.none,
+                        fg = c.base01,
                     }
                     hl.TelescopePromptTitle = {
-                        bg = prompt,
-                        fg = "#2C94DD",
+                        bg = c.none,
+                        fg = c.cyan,
+                        bold = true,
                     }
                     hl.TelescopePreviewTitle = {
-                        bg = c.bg_dark,
-                        fg = c.bg_dark,
+                        bg = c.none,
+                        fg = c.cyan,
+                        bold = true,
                     }
                     hl.TelescopeResultsTitle = {
-                        bg = c.bg_dark,
-                        fg = c.bg_dark,
+                        bg = c.none,
+                        fg = c.cyan,
+                        bold = true,
                     }
                 end,
             })
@@ -223,7 +222,7 @@ return {
                     colors.bg_dark = transparent and colors.none or bg_dark
                     colors.bg_float = transparent and colors.none or bg_dark
                     colors.bg_highlight = bg_highlight
-                    colors.bg_popup = bg_dark
+                    colors.bg_popup = transparent and colors.none or bg_dark
                     colors.bg_search = bg_search
                     colors.bg_sidebar = transparent and colors.none or bg_dark
                     colors.bg_statusline = transparent and colors.none or bg_dark

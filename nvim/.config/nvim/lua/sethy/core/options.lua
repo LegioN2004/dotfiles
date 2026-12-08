@@ -39,6 +39,9 @@ vim.opt.inccommand = "split"
 vim.opt.background = "dark"
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
+vim.o.winborder = "rounded"
+vim.o.winblend = 0
+vim.o.pumblend = 0
 
 -- folding (for nvim-ufo)
 vim.o.foldenable = true
