@@ -110,6 +110,7 @@ vim.api.nvim_set_keymap("n", "<leader>tq", ":q!<CR>", { noremap = true, silent =
 vim.api.nvim_set_keymap("n", "<leader>tQ", ":qa!<CR>", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("n", "<leader>tW", ":wq!<CR>", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("n", "<leader>ts", ":so<CR>", { noremap = true, silent = true })
+vim.keymap.set("n", "<leader>R", "<cmd>confirm restart<CR>", { desc = "Restart Neovim and restore session" })
 
 -- Buffer movement (not present)
 vim.api.nvim_set_keymap("n", "<leader><tab>", ":bnext<Return>", { noremap = true, silent = true })
