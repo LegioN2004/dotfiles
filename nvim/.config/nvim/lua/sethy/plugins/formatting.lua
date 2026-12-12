@@ -98,7 +98,7 @@ return {
 			conform.format({
 				lsp_fallback = true,
 				async = false,
-				timeout_ms = 1000,
+				timeout_ms = 2500,
 			})
 		end, { desc = "Format whole file or range (in visual mode) with" })
 
@@ -110,7 +110,7 @@ return {
 			pattern = "*",
 			callback = function()
 				local ok, err = pcall(function()
-					conform.format({ lsp_fallback = true, async = false, timeout_ms = 1000 })
+					conform.format({ lsp_fallback = true, async = false, timeout_ms = 2500 })
 				end)
 				if not ok then
 					vim.notify("Format on save failed: " .. tostring(err), vim.log.levels.WARN)
