@@ -40,7 +40,6 @@ return {
                 "html",
                 "cssls",
                 "tailwindcss",
-                "emmet_ls",
                 "emmet_language_server",
                 -- "eslint",
                 "marksman",
