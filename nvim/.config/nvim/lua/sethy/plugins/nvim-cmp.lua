@@ -240,16 +240,6 @@ return {
                 if t == "jsx_expression" or t == "jsx_attribute" then
                     return true
                 end
-                if t == "jsx_opening_element" or t == "jsx_self_closing_element" then
-                    local tag_node = n:field("name")[1]
-                    if tag_node then
-                        local _, _, end_row, end_col = tag_node:range()
-                        local row, col = unpack(vim.api.nvim_win_get_cursor(0))
-                        if (row - 1) > end_row or ((row - 1) == end_row and col > end_col) then
-                            return true
-                        end
-                    end
-                end
                 n = n:parent()
             end
             return false
