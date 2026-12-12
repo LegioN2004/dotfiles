@@ -111,32 +111,18 @@ return {
 			},
 		})
 
-		-- emmet_ls
-		vim.lsp.config("emmet_ls", {
-			filetypes = {
-				"html",
-				"typescriptreact",
-				"javascriptreact",
-				"css",
-				"sass",
-				"scss",
-				"less",
-				"svelte",
-			},
-		})
-
-		-- emmet_language_server
+		-- emmet_language_server (keep a single Emmet server; exclude plain javascript)
 		vim.lsp.config("emmet_language_server", {
 			filetypes = {
 				"css",
 				"eruby",
 				"html",
-				"javascript",
 				"javascriptreact",
 				"less",
 				"sass",
 				"scss",
 				"pug",
+				"svelte",
 				"typescriptreact",
 			},
 			init_options = {
@@ -144,7 +130,7 @@ return {
 				excludeLanguages = {},
 				extensionsPath = {},
 				preferences = {},
-				showAbbreviationSuggestions = true,
+				showAbbreviationSuggestions = false,
 				showExpandedAbbreviation = "always",
 				showSuggestionsAsSnippets = false,
 				syntaxProfiles = {},
@@ -176,7 +162,8 @@ return {
 				"typescript",
 				"typescriptreact",
 			},
-			workspace_required = true,
+			root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+			workspace_required = false,
 			init_options = {
 				preferences = {
 					includeCompletionsForModuleExports = true,
@@ -275,7 +262,6 @@ return {
 			"html",
 			"cssls",
 			"tailwindcss",
-			"emmet_ls",
 			"emmet_language_server",
 			"denols",
 			"rust_analyzer",
