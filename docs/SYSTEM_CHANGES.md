@@ -293,12 +293,7 @@ This document records, in chronological order, the changes made to this `dotfile
 - **What changed**: Removed `assets/wallpapers/ktm2_lock.png` and updated `i3/.config/i3/scripts/lock-saver.sh` to display `assets/wallpapers/ktm2.png` directly without the blurred center panel.
 - **Why**: Uses the clean, unblurred `ktm2.png` image for both manual (`Alt+Shift+x`) and suspend lockscreens.
 
-### 8.34 Fix Wallpaper Scaling & Aspect Distortion (`64fb780`)
-- **Commit**: `64fb780`
-- **What changed**: Updated `watch` to switch `feh --bg-scale` to `feh --bg-fill`, filter only `.jpg`/`.jpeg`/`.png` files while excluding `*_lock.*` and subdirectories, and use `/tmp/dotfiles-watch.pid` for clean replacement; switched `i3/.config/i3/config` to `exec_always --no-startup-id ~/dotfiles/watch`.
-- **Why**: `--bg-scale` stretched ultrawide wallpapers (`1365x586` like `ktm10`–`ktm12`) disproportionately to `1366x768`, and globbing `*` included subdirectories and the blurred lockscreen image. `--bg-fill` fills the screen cleanly while preserving original aspect ratio.
-
-### 8.35 Remove Blurred Center Box from Lockscreen (`ca09c7c`)
-- **Commit**: `ca09c7c`
-- **What changed**: Removed `assets/wallpapers/ktm2_lock.png` and updated `i3/.config/i3/scripts/lock-saver.sh` to display `assets/wallpapers/ktm2.png` directly without the blurred center panel.
-- **Why**: Uses the clean, unblurred `ktm2.png` image for both manual (`Alt+Shift+x`) and suspend lockscreens.
+### 8.36 Configure Kiview Quick Preview for Dolphin (`823c0de`)
+- **Commit**: `823c0de`
+- **What changed**: Bound `Control+space` in `i3/.config/i3/config` to `env QT_QPA_PLATFORMTHEME=kde XDG_SESSION_TYPE=x11 kiview --shortcut` and added `for_window [class="(?i)kiview"] floating enable, resize set 960 640, move position center`.
+- **Why**: Enables quick file preview in Dolphin with `Ctrl+Space` without intercepting global typing on bare `Space`, keeps Kiview in dark mode, and floats/centers the preview window over Dolphin.
