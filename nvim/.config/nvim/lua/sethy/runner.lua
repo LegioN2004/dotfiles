@@ -1,5 +1,6 @@
--- Compile and run the current single file (<leader>cc) in the right tmux split,
--- falling back to Neovim's built-in bottom terminal when no right split exists.
+-- Compile and run the current single file (<leader>cc) in the right tmux split
+-- (auto-creating a 25% right split when inside tmux), falling back to
+-- Neovim's built-in bottom terminal only when running outside tmux.
 local terminalpop = require("sethy.terminalpop")
 
 local function build_run_command(ft, file_path)
@@ -90,6 +91,32 @@ local function find_right_tmux_pane()
 	return best_id
 end
 
+local function create_right_tmux_pane(dir)
+	if not vim.env.TMUX or not vim.env.TMUX_PANE then
+		return nil
+	end
+
+	local out = vim.fn.systemlist({
+		"tmux",
+		"split-window",
+		"-h",
+		"-d",
+		"-t",
+		vim.env.TMUX_PANE,
+		"-l",
+		"25%",
+		"-c",
+		dir,
+		"-P",
+		"-F",
+		"#{pane_id}",
+	})
+	if vim.v.shell_error == 0 and out and out[1] and out[1]:match("^%%%d+$") then
+		return out[1]
+	end
+	return nil
+end
+
 local function compile_and_run_single_file()
 	local file_path = vim.api.nvim_buf_get_name(0)
 	if file_path == "" then
@@ -107,13 +134,17 @@ local function compile_and_run_single_file()
 		vim.cmd("silent write")
 	end
 
-	local right_pane = find_right_tmux_pane()
-	if right_pane then
-		vim.fn.system({ "tmux", "send-keys", "-t", right_pane, "-l", "--", cmd })
-		vim.fn.system({ "tmux", "send-keys", "-t", right_pane, "Enter" })
-	else
-		terminalpop.run(cmd)
+	if vim.env.TMUX and vim.env.TMUX_PANE then
+		local right_pane = find_right_tmux_pane()
+			or create_right_tmux_pane(vim.fn.fnamemodify(file_path, ":h"))
+		if right_pane then
+			vim.fn.system({ "tmux", "send-keys", "-t", right_pane, "-l", "--", cmd })
+			vim.fn.system({ "tmux", "send-keys", "-t", right_pane, "Enter" })
+			return
+		end
 	end
+
+	terminalpop.run(cmd)
 end
 
 vim.keymap.set("n", "<leader>cc", compile_and_run_single_file, {
