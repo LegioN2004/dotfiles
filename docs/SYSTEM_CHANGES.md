@@ -297,3 +297,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `823c0de`
 - **What changed**: Bound `Control+space` in `i3/.config/i3/config` to `env QT_QPA_PLATFORMTHEME=kde XDG_SESSION_TYPE=x11 kiview --shortcut` and added `for_window [class="(?i)kiview"] floating enable, resize set 960 640, move position center`.
 - **Why**: Enables quick file preview in Dolphin with `Ctrl+Space` without intercepting global typing on bare `Space`, keeps Kiview in dark mode, and floats/centers the preview window over Dolphin.
+
+### 8.37 Fix Kiview `The name is not activatable` via `org.kde.klipper` D-Bus Shim (`8cde120`)
+- **Commit**: `8cde120`
+- **What changed**: Added `i3/.config/i3/scripts/klipper-dbus-shim.py` implementing `org.kde.klipper.klipper` (`/klipper`, `getClipboardContents` / `setClipboardContents` / `clearClipboardContents` backed by `xclip`), autostarted via `exec_always` in `i3/.config/i3/config`, and added `--release` to the `Control+space` binding.
+- **Why**: Kiview unconditionally queries `org.kde.klipper` over D-Bus on launch; outside Plasma `plasmashell` is not running, causing `The name is not activatable`. The shim satisfies that D-Bus contract cleanly in i3wm without conflicting with KDE Plasma or Vicinae.
