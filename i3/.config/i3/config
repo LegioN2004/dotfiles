@@ -33,6 +33,7 @@ exec --no-startup-id dbus-update-activation-environment --systemd QT_QPA_PLATFOR
 exec --no-startup-id nm-applet
 exec --no-startup-id dunst
 exec_always --no-startup-id sh -c 'pgrep -x vicinae-server >/dev/null || exec env QT_QPA_PLATFORMTHEME=kde vicinae server'
+exec_always --no-startup-id ~/.config/i3/scripts/klipper-dbus-shim.py
 exec --no-startup-id kitty
 ## Status bar: native i3bar + i3status-rust (commented polybar below)
 # exec_always --no-startup-id ~/.config/polybar/launch.sh
@@ -196,7 +197,7 @@ bindsym --release $mod2+Print exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde 
 ## Clipboard history (Vicinae clipboard via Super+v)
 bindsym $mod2+v exec --no-startup-id vicinae cmd launch clipboard:history
 ## Kiview quick file preview in Dolphin (Ctrl+Space)
-bindsym Control+space exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde XDG_SESSION_TYPE=x11 kiview --shortcut
+bindsym --release Control+space exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde XDG_SESSION_TYPE=x11 kiview --shortcut
 ## alt tab switcher for i3
 # bindsym $mod+Tab exec  ~/ghq/github.com/yoshimoto/i3-alt-tab.py next all
 # bindsym $mod+Shift+Tab exec ~/ghq/github.com/yoshimoto/i3-alt-tab.py all
