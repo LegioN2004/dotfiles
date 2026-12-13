@@ -195,6 +195,8 @@ bindsym --release Shift+Sys_Req exec --no-startup-id env QT_QPA_PLATFORMTHEME=kd
 bindsym --release $mod2+Print exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde flameshot full -c -p ~/Pictures/Screenshots
 ## Clipboard history (Vicinae clipboard via Super+v)
 bindsym $mod2+v exec --no-startup-id vicinae cmd launch clipboard:history
+## Kiview quick file preview in Dolphin (Ctrl+Space)
+bindsym Control+space exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde XDG_SESSION_TYPE=x11 kiview --shortcut
 ## alt tab switcher for i3
 # bindsym $mod+Tab exec  ~/ghq/github.com/yoshimoto/i3-alt-tab.py next all
 # bindsym $mod+Shift+Tab exec ~/ghq/github.com/yoshimoto/i3-alt-tab.py all
@@ -382,6 +384,7 @@ default_border pixel 1
 default_floating_border pixel 1
 hide_edge_borders smart
 for_window [class="^.*"] border pixel 1
+for_window [class="(?i)kiview"] floating enable, resize set 960 640, move position center
 
 ## gaps
 # Activate smart borders (always)
