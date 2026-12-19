@@ -312,3 +312,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `8e4b9f9`
 - **What changed**: Added `i3/.config/i3/scripts/sleep-down.sh` (powers off & rfkill-blocks Bluetooth, closes all i3 GUI windows except `kitty`/`ttrm`, then calls `systemctl suspend`), `i3/.config/i3/scripts/wake-up.sh` (opens Brave Origin, Helium wrapper, and dark-themed Dolphin without touching Bluetooth), and their stowed `.desktop` entries (`sleep-down.desktop`, `wake-up.desktop`).
 - **Why**: Provides one-shot sleep/resume app workflows directly from Vicinae (and Rofi).
+
+### 8.40 Switch i3 Default Layout Back to `tabbed` (`ecccf5e`)
+- **Commit**: `ecccf5e`
+- **What changed**: Changed `workspace_layout default` back to `workspace_layout tabbed` in `i3/.config/i3/config` and reloaded `i3`.
+- **Why**: Opens all new workspaces in tabbed mode by default.
