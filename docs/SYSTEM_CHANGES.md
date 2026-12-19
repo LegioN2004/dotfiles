@@ -327,3 +327,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `5e2ecb6`
 - **What changed**: Added `XSECURELOCK_BLANK_TIMEOUT=300` and `XSECURELOCK_BLANK_DPMS_STATE=off` to `xss-lock` in `i3/.config/i3/config`; added a wake-safe 600s suspend loop (60 × `sleep 10` ticks with cleanup `trap` on unlock) inside `i3/.config/i3/scripts/lock-saver.sh`, and restarted `i3`.
 - **Why**: Prevents `xsecurelock`'s default 5-second blank timeout from turning the screen black immediately after waking from suspend, keeping it visible for 5 minutes and suspending again after 10 minutes without unlock.
+
+### 8.43 Autostart `blueman-applet` in i3 System Tray (`27868c6`)
+- **Commit**: `27868c6`
+- **What changed**: Added `exec_always --no-startup-id sh -c 'pgrep -x blueman-applet >/dev/null || exec blueman-applet'` to `i3/.config/i3/config` and restarted `i3`.
+- **Why**: Launches the Bluetooth tray applet automatically in `i3bar` alongside `nm-applet`.
