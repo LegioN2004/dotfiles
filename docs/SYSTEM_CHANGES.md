@@ -322,3 +322,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `788a17d`
 - **What changed**: Added `assign [class="(?i)(pdfcraft|gridcraft)"] $ws5` to `i3/.config/i3/config` and reloaded `i3`.
 - **Why**: Routes `ai.storyteller.pdfcraft` and `ai.storyteller.gridcraft` (and case-insensitive variants) directly to Workspace 5.
+
+### 8.42 Keep Lockscreen Visible 5m & Auto-Suspend After 10m (`5e2ecb6`)
+- **Commit**: `5e2ecb6`
+- **What changed**: Added `XSECURELOCK_BLANK_TIMEOUT=300` and `XSECURELOCK_BLANK_DPMS_STATE=off` to `xss-lock` in `i3/.config/i3/config`; added a wake-safe 600s suspend loop (60 × `sleep 10` ticks with cleanup `trap` on unlock) inside `i3/.config/i3/scripts/lock-saver.sh`, and restarted `i3`.
+- **Why**: Prevents `xsecurelock`'s default 5-second blank timeout from turning the screen black immediately after waking from suspend, keeping it visible for 5 minutes and suspending again after 10 minutes without unlock.
