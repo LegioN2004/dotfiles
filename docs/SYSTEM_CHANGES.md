@@ -307,3 +307,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `a52f631`
 - **What changed**: Created `i3/.local/share/applications/helium.desktop` pointing to `helium-wrapper %U` and `product_logo_256.png`, stowed `i3`, updated desktop database, and added `helium` to the Workspace 2 `assign` rule in `i3/.config/i3/config`.
 - **Why**: Makes the tarball-extracted Helium browser show up properly with its icon and working window actions in both Rofi (`Alt+d`) and Vicinae (`Alt+Space`), and routes it to Workspace 2 automatically.
+
+### 8.39 Add `sleep-down` & `wake up` Launcher Scripts (`8e4b9f9`)
+- **Commit**: `8e4b9f9`
+- **What changed**: Added `i3/.config/i3/scripts/sleep-down.sh` (powers off & rfkill-blocks Bluetooth, closes all i3 GUI windows except `kitty`/`ttrm`, then calls `systemctl suspend`), `i3/.config/i3/scripts/wake-up.sh` (opens Brave Origin, Helium wrapper, and dark-themed Dolphin without touching Bluetooth), and their stowed `.desktop` entries (`sleep-down.desktop`, `wake-up.desktop`).
+- **Why**: Provides one-shot sleep/resume app workflows directly from Vicinae (and Rofi).
