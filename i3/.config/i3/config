@@ -195,8 +195,9 @@ bindsym --release Shift+Print exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde 
 bindsym --release Sys_Req exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde flameshot full -c -p ~/Pictures/Screenshots
 bindsym --release Shift+Sys_Req exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde flameshot full -c -p ~/Pictures/Screenshots
 bindsym --release $mod2+Print exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde flameshot full -c -p ~/Pictures/Screenshots
-## Clipboard history (Vicinae clipboard via Super+v)
+## Clipboard history (Vicinae clipboard via Super+v) & Do Not Disturb (Super+d)
 bindsym $mod2+v exec --no-startup-id vicinae cmd launch clipboard:history
+bindsym $mod2+d exec --no-startup-id ~/.config/i3/scripts/toggle-dnd.sh
 ## Kiview quick file preview in Dolphin (Ctrl+Space)
 bindsym --release Control+space exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde XDG_SESSION_TYPE=x11 kiview --shortcut
 ## alt tab switcher for i3

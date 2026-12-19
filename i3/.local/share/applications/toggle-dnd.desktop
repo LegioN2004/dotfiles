@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Do Not Disturb
+GenericName=Notification Toggle
+Comment=Toggle Do Not Disturb mode (pause/resume dunst notifications)
+Exec=/home/mili/.config/i3/scripts/toggle-dnd.sh
+Icon=notifications-disabled
+Terminal=false
+Categories=Utility;
+Keywords=dnd;do not disturb;mute;notifications;dunst;pause;quiet;
