@@ -294,8 +294,8 @@ bindsym $mod2+2 exec xrandr --output HDMI-1 --auto --output eDP-1 --off
 # set $ws8 "8."
 # set $ws9 "9"
 # set $ws10 "10"
-# Use default tiling layout so i3 does not draw a top tab bar on every workspace
-workspace_layout default
+# Default to tabbed layout across all workspaces
+workspace_layout tabbed
 
 ## workspace with no only
 set $ws1 "1" 
