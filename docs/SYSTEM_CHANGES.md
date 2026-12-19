@@ -332,3 +332,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `27868c6`
 - **What changed**: Added `exec_always --no-startup-id sh -c 'pgrep -x blueman-applet >/dev/null || exec blueman-applet'` to `i3/.config/i3/config` and restarted `i3`.
 - **Why**: Launches the Bluetooth tray applet automatically in `i3bar` alongside `nm-applet`.
+
+### 8.44 Enable Left-Click Actions in `dunst` Notifications (`52614f6`)
+- **Commit**: `52614f6`
+- **What changed**: Updated `dunst/.config/dunst/dunstrc` to set `mouse_left_click = do_action, close_current`, `mouse_middle_click = close_current`, and `browser = /usr/bin/xdg-open`, then reloaded `dunst`.
+- **Why**: Left-clicking a notification previously only dismissed it (`close_current`) instead of invoking the app's action (e.g., jumping to the WhatsApp chat in Brave Origin).
