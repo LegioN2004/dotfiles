@@ -220,6 +220,20 @@ return {
 					includeCompletionsForImportStatements = true,
 				},
 			},
+			settings = {
+				java = {
+					import = {
+						gradle = { enabled = false },
+						maven = { enabled = false },
+						exclusions = {
+							"**/AppDev/**",
+							"**/.gradle/**",
+							"**/build/**",
+						},
+					},
+					autobuild = { enabled = false },
+				},
+			},
 		})
 
 		-- Robust clangd setup for C/C++/ObjC
