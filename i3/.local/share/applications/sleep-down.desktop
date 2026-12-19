@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=sleep-down
+GenericName=Sleep Down
+Comment=Turn off Bluetooth, close all apps except terminal, and suspend
+Exec=/home/mili/.config/i3/scripts/sleep-down.sh
+Icon=system-suspend
+Terminal=false
+Categories=System;Utility;
+Keywords=sleep;suspend;shutdown;bluetooth;close;down;

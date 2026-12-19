@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=wake up
+GenericName=Wake Up
+Comment=Open Brave Origin, Helium browser, and Dolphin
+Exec=/home/mili/.config/i3/scripts/wake-up.sh
+Icon=system-reboot
+Terminal=false
+Categories=Utility;
+Keywords=wake;wakeup;start;brave;helium;dolphin;
