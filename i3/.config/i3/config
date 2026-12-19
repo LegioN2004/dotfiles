@@ -31,6 +31,7 @@ exec --no-startup-id /usr/lib/pam_kwallet_init
 exec --no-startup-id dbus-update-activation-environment --systemd QT_QPA_PLATFORMTHEME=kde
 # NetworkManager is the most popular way to manage wireless networks on Linux, and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
+exec_always --no-startup-id sh -c 'pgrep -x blueman-applet >/dev/null || exec blueman-applet'
 exec --no-startup-id dunst
 exec_always --no-startup-id sh -c 'pgrep -x vicinae-server >/dev/null || exec env QT_QPA_PLATFORMTHEME=kde vicinae server'
 exec_always --no-startup-id ~/.config/i3/scripts/klipper-dbus-shim.py
