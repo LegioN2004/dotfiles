@@ -302,3 +302,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `8cde120`
 - **What changed**: Added `i3/.config/i3/scripts/klipper-dbus-shim.py` implementing `org.kde.klipper.klipper` (`/klipper`, `getClipboardContents` / `setClipboardContents` / `clearClipboardContents` backed by `xclip`), autostarted via `exec_always` in `i3/.config/i3/config`, and added `--release` to the `Control+space` binding.
 - **Why**: Kiview unconditionally queries `org.kde.klipper` over D-Bus on launch; outside Plasma `plasmashell` is not running, causing `The name is not activatable`. The shim satisfies that D-Bus contract cleanly in i3wm without conflicting with KDE Plasma or Vicinae.
+
+### 8.38 Add Stowed `helium.desktop` & Assign Helium to Workspace 2 (`a52f631`)
+- **Commit**: `a52f631`
+- **What changed**: Created `i3/.local/share/applications/helium.desktop` pointing to `helium-wrapper %U` and `product_logo_256.png`, stowed `i3`, updated desktop database, and added `helium` to the Workspace 2 `assign` rule in `i3/.config/i3/config`.
+- **Why**: Makes the tarball-extracted Helium browser show up properly with its icon and working window actions in both Rofi (`Alt+d`) and Vicinae (`Alt+Space`), and routes it to Workspace 2 automatically.
