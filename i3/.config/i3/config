@@ -313,7 +313,7 @@ set $ws10 "10"
 # Workspace 1: Terminals
 assign [class="kitty"] $ws1
 # Workspace 2: Browsers
-assign [class="(?i)^(brave-browser|brave-origin|firefox|floorp|google-chrome)$"] $ws2
+assign [class="(?i)^(brave-browser|brave-origin|firefox|floorp|google-chrome|helium)$"] $ws2
 # Workspace 3: IDEs & Code Editors
 assign [class="(?i)(antigravity|com\.microsoft\.vscode|^code(-oss)?$|dev\.zed\.zed|^zed$|cursor|windsurf|jetbrains-.*|^idea$|sublime_text|^subl$)"] $ws3
 # Workspace 4: File Managers
