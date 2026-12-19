@@ -337,3 +337,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `52614f6`
 - **What changed**: Updated `dunst/.config/dunst/dunstrc` to set `mouse_left_click = do_action, close_current`, `mouse_middle_click = close_current`, and `browser = /usr/bin/xdg-open`, then reloaded `dunst`.
 - **Why**: Left-clicking a notification previously only dismissed it (`close_current`) instead of invoking the app's action (e.g., jumping to the WhatsApp chat in Brave Origin).
+
+### 8.45 Add Do Not Disturb (`DND`) Toggle (`5b8ab0b`)
+- **Commit**: `5b8ab0b`
+- **What changed**: Added `i3/.config/i3/scripts/toggle-dnd.sh` (toggles `dunstctl set-paused` with status notifications), stowed `i3/.local/share/applications/toggle-dnd.desktop` for Vicinae/Rofi, and bound `Super+d` (`$mod2+d`) in `i3/.config/i3/config`.
+- **Why**: Provides one-keystroke / launcher-accessible Do Not Disturb mode for `dunst`.
