@@ -317,3 +317,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `ecccf5e`
 - **What changed**: Changed `workspace_layout default` back to `workspace_layout tabbed` in `i3/.config/i3/config` and reloaded `i3`.
 - **Why**: Opens all new workspaces in tabbed mode by default.
+
+### 8.41 Assign PdfCraft & GridCraft to Workspace 5 (`788a17d`)
+- **Commit**: `788a17d`
+- **What changed**: Added `assign [class="(?i)(pdfcraft|gridcraft)"] $ws5` to `i3/.config/i3/config` and reloaded `i3`.
+- **Why**: Routes `ai.storyteller.pdfcraft` and `ai.storyteller.gridcraft` (and case-insensitive variants) directly to Workspace 5.
