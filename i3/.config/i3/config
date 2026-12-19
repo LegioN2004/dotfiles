@@ -323,6 +323,7 @@ assign [class="Protonvpn"] $ws5
 assign [class="Sysmontask"] $ws5
 assign [class="pamac-manager"] $ws5
 assign [class="gnome-system-monitor"] $ws5
+assign [class="(?i)(pdfcraft|gridcraft)"] $ws5
 assign [class="vlc"] $ws6
 assign [class="obs"] $ws6
 # assign [class="neovide"] $ws7
