@@ -357,3 +357,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `f431fb1`
 - **What changed**: Updated `crossInstall.sh` (official: `xsecurelock`, `xorg-xset`, `mpv`, `flameshot`, `playerctl`, `blueman`, `bluetui`, `python-gobject`; AUR: `brave-origin-bin`, `vicinae-bin`, `kiview`, `boomer-git`) and `nix/.config/nix/packages.nix` (`opt` entries for `xsecurelock`, `playerctl`, `flameshot`, `mpv`, `blueman`, `bluetui`, `boomer`, `vicinae`, `xset`, plus `ps.pygobject3`).
 - **Why**: Keeps both Arch and cross-distro Nix bootstrap configs aligned with the current desktop setup.
+
+### 8.49 Bind `Super+3` & `Super+4` to Flameshot (`b9dffdf`)
+- **Commit**: `b9dffdf`
+- **What changed**: Bound `$mod2+3` (`Super+3`) to `flameshot gui` (interactive area/sizing) and `$mod2+4` (`Super+4`) to `flameshot full -c -p ~/Pictures/Screenshots` (full screen, copied & saved) in `i3/.config/i3/config`, then reloaded `i3`.
+- **Why**: Provides convenient Super-number shortcuts for interactive and full-screen screenshots alongside `Print` / `Shift+Print`.
