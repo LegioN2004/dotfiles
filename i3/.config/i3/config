@@ -32,6 +32,8 @@ exec --no-startup-id dbus-update-activation-environment --systemd QT_QPA_PLATFOR
 # NetworkManager is the most popular way to manage wireless networks on Linux, and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
 exec_always --no-startup-id sh -c 'pgrep -x blueman-applet >/dev/null || exec blueman-applet'
+# Touchpad pinch-to-zoom daemon (runs once libinput-gestures is installed)
+exec_always --no-startup-id sh -c 'command -v libinput-gestures >/dev/null && (pgrep -x libinput-gestures >/dev/null || exec libinput-gestures)'
 exec --no-startup-id dunst
 exec_always --no-startup-id sh -c 'pgrep -x vicinae-server >/dev/null || exec env QT_QPA_PLATFORMTHEME=kde vicinae server'
 exec_always --no-startup-id ~/.config/i3/scripts/klipper-dbus-shim.py
@@ -200,6 +202,13 @@ bindsym $mod2+v exec --no-startup-id vicinae cmd launch clipboard:history
 bindsym $mod2+d exec --no-startup-id ~/.config/i3/scripts/toggle-dnd.sh
 ## Kiview quick file preview in Dolphin (Ctrl+Space)
 bindsym --release Control+space exec --no-startup-id env QT_QPA_PLATFORMTHEME=kde XDG_SESSION_TYPE=x11 kiview --shortcut
+## Zoom: Alt+Super+Scroll = global display scaling zoom; Super+Scroll = crisp app zoom
+bindsym --whole-window $mod+$mod2+button4 exec --no-startup-id ~/.config/i3/scripts/display-zoom.sh in
+bindsym --whole-window $mod+$mod2+button5 exec --no-startup-id ~/.config/i3/scripts/display-zoom.sh out
+bindsym $mod+$mod2+0 exec --no-startup-id ~/.config/i3/scripts/display-zoom.sh reset
+bindsym --whole-window $mod2+button4 exec --no-startup-id xdotool key --clearmodifiers ctrl+plus
+bindsym --whole-window $mod2+button5 exec --no-startup-id xdotool key --clearmodifiers ctrl+minus
+bindsym $mod2+0 exec --no-startup-id xdotool key --clearmodifiers ctrl+0
 ## alt tab switcher for i3
 # bindsym $mod+Tab exec  ~/ghq/github.com/yoshimoto/i3-alt-tab.py next all
 # bindsym $mod+Shift+Tab exec ~/ghq/github.com/yoshimoto/i3-alt-tab.py all
