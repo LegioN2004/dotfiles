@@ -347,3 +347,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `b3a5734`
 - **What changed**: Added `i3/.config/i3/scripts/display-zoom.sh` (`xrandr --scale` between `0.5` and `1.0`), bound `Alt+Super+Scroll` / `Alt+Super+0` for live display zoom and `Super+Scroll` / `Super+0` for crisp app-level zoom (`xdotool key ctrl+plus/minus/0`), stowed `i3/.config/libinput-gestures.conf` for 2-finger pinch-to-zoom, and added conditional `libinput-gestures` autostart in `i3/.config/i3/config`.
 - **Why**: Enables both global display scaling zoom and crisp native zoom via scroll wheel and touchpad pinch gestures.
+
+### 8.47 Replace `xrandr` Zoom with `boomer` & Set `Super+Scroll` to Fast Scroll (`c9b5a52`)
+- **Commit**: `c9b5a52`
+- **What changed**: Removed `i3/.config/i3/scripts/display-zoom.sh` and reset `eDP-1` scale to `1x1`; rebound `Alt+Super+Scroll` (and `Alt+Super+z`) to launch `boomer`; rebound `Super+Scroll Up/Down` to fast scrolling (`xdotool click --clearmodifiers --repeat 8 --delay 1 4/5`).
+- **Why**: `xrandr --scale` flickered heavily; `boomer` provides smooth, flicker-free zoom/pan/spotlight on X11, and `Super+Scroll` now scrolls 8× faster.
