@@ -342,3 +342,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `5b8ab0b`
 - **What changed**: Added `i3/.config/i3/scripts/toggle-dnd.sh` (toggles `dunstctl set-paused` with status notifications), stowed `i3/.local/share/applications/toggle-dnd.desktop` for Vicinae/Rofi, and bound `Super+d` (`$mod2+d`) in `i3/.config/i3/config`.
 - **Why**: Provides one-keystroke / launcher-accessible Do Not Disturb mode for `dunst`.
+
+### 8.46 Add Display Zoom, Crisp App Zoom, & Touchpad Pinch Config (`b3a5734`)
+- **Commit**: `b3a5734`
+- **What changed**: Added `i3/.config/i3/scripts/display-zoom.sh` (`xrandr --scale` between `0.5` and `1.0`), bound `Alt+Super+Scroll` / `Alt+Super+0` for live display zoom and `Super+Scroll` / `Super+0` for crisp app-level zoom (`xdotool key ctrl+plus/minus/0`), stowed `i3/.config/libinput-gestures.conf` for 2-finger pinch-to-zoom, and added conditional `libinput-gestures` autostart in `i3/.config/i3/config`.
+- **Why**: Enables both global display scaling zoom and crisp native zoom via scroll wheel and touchpad pinch gestures.
