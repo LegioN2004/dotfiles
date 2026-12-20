@@ -352,3 +352,8 @@ This document records, in chronological order, the changes made to this `dotfile
 - **Commit**: `c9b5a52`
 - **What changed**: Removed `i3/.config/i3/scripts/display-zoom.sh` and reset `eDP-1` scale to `1x1`; rebound `Alt+Super+Scroll` (and `Alt+Super+z`) to launch `boomer`; rebound `Super+Scroll Up/Down` to fast scrolling (`xdotool click --clearmodifiers --repeat 8 --delay 1 4/5`).
 - **Why**: `xrandr --scale` flickered heavily; `boomer` provides smooth, flicker-free zoom/pan/spotlight on X11, and `Super+Scroll` now scrolls 8× faster.
+
+### 8.48 Sync Newly Installed Tools to Arch & Nix Package Lists (`f431fb1`)
+- **Commit**: `f431fb1`
+- **What changed**: Updated `crossInstall.sh` (official: `xsecurelock`, `xorg-xset`, `mpv`, `flameshot`, `playerctl`, `blueman`, `bluetui`, `python-gobject`; AUR: `brave-origin-bin`, `vicinae-bin`, `kiview`, `boomer-git`) and `nix/.config/nix/packages.nix` (`opt` entries for `xsecurelock`, `playerctl`, `flameshot`, `mpv`, `blueman`, `bluetui`, `boomer`, `vicinae`, `xset`, plus `ps.pygobject3`).
+- **Why**: Keeps both Arch and cross-distro Nix bootstrap configs aligned with the current desktop setup.
