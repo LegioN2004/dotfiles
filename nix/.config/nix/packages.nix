@@ -87,8 +87,17 @@ in
   brightnessctl
   networkmanagerapplet
   pavucontrol
-  (python3.withPackages (ps: [ ps.i3ipc ]))
+  (python3.withPackages (ps: [ ps.i3ipc ps.pygobject3 ]))
 ])
+++ opt "xsecurelock"
+++ opt "playerctl"
+++ opt "flameshot"
+++ opt "mpv"
+++ opt "blueman"
+++ opt "bluetui"
+++ opt "boomer"
+++ opt "vicinae"
+++ opt "xset"
 ++ opt "gcc"
 ++ opt "unrar"
 ++ (if has "jdk25" then [ pkgs.jdk25 ] else opt "jdk21")

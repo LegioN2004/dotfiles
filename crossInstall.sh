@@ -99,20 +99,28 @@ I3_X11_PKGS=(
   xorg-xkill
   i3-wm
   i3lock
+  xsecurelock
   xss-lock
+  xorg-xset
   polybar
   picom
   dunst
   rofi
   feh
+  mpv
   maim
+  flameshot
   xdotool
   xclip
   wl-clipboard
+  playerctl
   brightnessctl
+  blueman
+  bluetui
   network-manager-applet
   nm-connection-editor
   python-i3ipc
+  python-gobject
   pavucontrol
   kwallet-pam
 )
@@ -137,10 +145,14 @@ REPO_APP_PKGS=(
 AUR_PKGS=(
   floorp-bin
   brave-bin
+  brave-origin-bin
   visual-studio-code-bin
   antigravity-ide
   localsend-bin
   freedownloadmanager
+  vicinae-bin
+  kiview
+  boomer-git
 )
 
 echo "==> Installing official Arch repository packages..."
