@@ -5,7 +5,7 @@ default_shell = "pwsh.exe"
 shell_mode = "non_login"
 
 [keys]
-prefix = "ctrl+t"
+prefix = ["ctrl+t", "ctrl+shift+t"]
 new_tab = ["prefix+c", "ctrl+alt+c"]
 split_vertical = ["prefix+v", "ctrl+alt+d"]
 split_horizontal = ["prefix+minus", "ctrl+alt+shift+d"]
