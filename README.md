@@ -1,3 +1,22 @@
+# 🪟 Windows Dotfiles
+
+Windows dotfiles derived from the macOS branch, managed with a Windows-compatible stow script.
+
+## Herdr
+
+The shared Herdr keybindings are stored in `herdr/herdr/config.toml`. Apply them with:
+
+```powershell
+# Run from the repository root
+powershell -ExecutionPolicy Bypass -File .\windows-stow.ps1 -Package herdr
+```
+
+This creates a symlink at `$env:APPDATA\herdr\config.toml` pointing into this repository. Existing configurations are backed up automatically.
+
+Keybindings use `Ctrl+B` as the prefix and safe direct `Ctrl+Alt` chords for pane/tab navigation. Herdr also supports the macOS and Windows branches sharing this same config path through this repository.
+
+---
+
 # 🍎 macOS Dotfiles
 
 Clean, blazing-fast dotfiles tailored for macOS (Apple Silicon), managed with [GNU Stow](https://www.gnu.org/software/stow/).
