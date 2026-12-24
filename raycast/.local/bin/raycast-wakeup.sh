@@ -23,6 +23,7 @@ echo "Bluetooth enabled."
 
 # Restore applications
 open -a "Brave Browser"
+open -a "Floorp"
 open -a "Time Out"
 open -a "Ghostty"
 open -a "Stats"
