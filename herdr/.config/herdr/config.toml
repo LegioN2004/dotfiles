@@ -1,0 +1,31 @@
+onboarding = false
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[keys]
+# Set prefix to Ctrl+t
+prefix = "ctrl+t"
+
+# Splits (tmux "%" for vertical split / right, '"' for horizontal split / down)
+split_vertical = ["prefix+percent", "prefix+v"]
+split_horizontal = ["prefix+double_quote", "prefix+minus"]
+
+# Tabs (tmux windows)
+new_tab = "prefix+c"
+rename_tab = "prefix+comma"
+next_tab = "prefix+n"
+previous_tab = "prefix+p"
+switch_tab = "prefix+1..9"
+
+# Panes
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+
+# Sessions / Workspaces & Config
+detach = "prefix+d"
+reload_config = ["prefix+r", "prefix+shift+r"]
+

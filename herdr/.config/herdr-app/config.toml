@@ -1,0 +1,8 @@
+onboarding = false
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[terminal]
+scrollback_lines = 1000000
