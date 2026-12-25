@@ -10,6 +10,24 @@ return {
 
 		wilder.setup({ modes = { ":", "/", "?" } })
 
+		-- Prevent Neovim's global `winborder` from adding a second border around wilder's
+		-- popupmenu (which causes double borders and pushes the menu over the cmdline).
+		local wilder_group = vim.api.nvim_create_augroup("WilderWinborderFix", { clear = true })
+		local saved_winborder = vim.o.winborder
+		vim.api.nvim_create_autocmd("CmdlineEnter", {
+			group = wilder_group,
+			callback = function()
+				saved_winborder = vim.o.winborder
+				vim.o.winborder = ""
+			end,
+		})
+		vim.api.nvim_create_autocmd("CmdlineLeave", {
+			group = wilder_group,
+			callback = function()
+				vim.o.winborder = saved_winborder
+			end,
+		})
+
 		-- Define custom highlight groups
 
 		wilder.set_option(
