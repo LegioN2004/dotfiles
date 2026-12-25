@@ -39,6 +39,19 @@ return {
                             winhighlight = { Normal = "Normal", FloatBorder = "DiagnosticInfo" },
                         },
                     },
+                    hover = {
+                        border = {
+                            style = "rounded",
+                            padding = { 0, 1 },
+                        },
+                        position = { row = 2, col = 2 },
+                        win_options = {
+                            winhighlight = {
+                                Normal = "NormalFloat",
+                                FloatBorder = "FloatBorder",
+                            },
+                        },
+                    },
                     mini = {
                         size = {
                             width = "auto",
@@ -87,7 +100,7 @@ return {
                     checker = true,
                 },
 				popupmenu = {
-					enabled = true,
+					enabled = false,
 				},
 				signature = {
 					enabled = true,
