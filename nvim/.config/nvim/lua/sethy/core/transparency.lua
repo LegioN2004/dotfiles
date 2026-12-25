@@ -93,6 +93,10 @@ function M.apply()
 	for _, group in ipairs(transparent_groups) do
 		clear_bg(group)
 	end
+	-- Keep floating borders crisp and clearly visible against transparent backgrounds
+	for _, border_hl in ipairs({ "FloatBorder", "NoicePopupBorder", "LspInfoBorder" }) do
+		vim.api.nvim_set_hl(0, border_hl, { fg = "#e2e8f0", bg = "none" })
+	end
 end
 
 local group = vim.api.nvim_create_augroup("UserTransparency", { clear = true })
